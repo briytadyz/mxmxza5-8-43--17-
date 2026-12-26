@@ -161,6 +161,7 @@ const BooksPage = () => {
   const [payingBillId, setPayingBillId] = useState<string | null>(null);
   const [activeTab, setActiveTab] = useState("overview");
   const [loading, setLoading] = useState(true);
+  const booksLoadedRef = useRef(false);
   const [saving, setSaving] = useState(false);
   const [documentItems, setDocumentItems] = useState<FullscreenMediaItem[]>([]);
   const [documentIndex, setDocumentIndex] = useState<number | null>(null);
@@ -189,7 +190,7 @@ const BooksPage = () => {
   const loadBooks = async () => {
     const operation: BooksOperation = "books.load";
     const correlationId = newCorrelationId();
-    setLoading(true);
+    if (!booksLoadedRef.current) setLoading(true);
     setCurrencyTotals([]);
     setCurrencyTotalsError(null);
     try {
@@ -314,6 +315,7 @@ const BooksPage = () => {
       reportBooksError(operation, correlationId, organizationId, null, error as SupabaseErrorLike);
       toast(operationToast("Books could not refresh your records", correlationId));
     } finally {
+      booksLoadedRef.current = true;
       setLoading(false);
     }
   };

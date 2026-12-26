@@ -140,6 +140,12 @@ const totalDiffers = (receipt: Receipt, draft: ReviewDraft) => {
   return scannedTotal != null && Math.abs(Number(draft.total || 0) - scannedTotal) > Math.max(1, scannedTotal * 0.005);
 };
 
+const taxDiffersFromRate = (subtotal: number, tax: number, ratePercentage: number, currency: string) => {
+  const digits = new Intl.NumberFormat(undefined, { style: "currency", currency }).resolvedOptions().maximumFractionDigits ?? 2;
+  const expectedTax = Math.round((subtotal * ratePercentage / 100) * 10000) / 10000;
+  return Math.abs(tax - expectedTax) > 0.5 * 10 ** -digits;
+};
+
 const BooksReceipts = ({ organizationId, baseCurrency, taxCountryCode, taxRates, vatRegistered, onApproved, onOpenTaxSettings }: { organizationId: string; baseCurrency: string; taxCountryCode: string; taxRates: TaxRate[]; vatRegistered: boolean; onApproved: () => Promise<void>; onOpenTaxSettings: () => void }) => {
   const { toast } = useToast();
   const [receipts, setReceipts] = useState<Receipt[]>([]);
@@ -292,6 +298,10 @@ const BooksReceipts = ({ organizationId, baseCurrency, taxCountryCode, taxRates,
     const selectedRate = applicableTaxRateForDraft(draft, taxRates);
     if (draft.taxRateId !== "custom" && draft.taxRateId !== "none" && !selectedRate) {
       toast({ title: "Tax rates changed", description: "Refresh the document list and select a rate that applies to this invoice date.", variant: "destructive" });
+      return;
+    }
+    if (selectedRate && taxDiffersFromRate(subtotal, tax, selectedRate.rate_percentage, draft.currency)) {
+      toast({ title: "Tax does not match the rate", description: `${selectedRate.name} at ${selectedRate.rate_percentage}% gives a different tax amount. Use the captured tax or choose a rate that matches.`, variant: "destructive" });
       return;
     }
     setApprovingId(receipt.id);
@@ -478,6 +488,8 @@ const BooksReceipts = ({ organizationId, baseCurrency, taxCountryCode, taxRates,
             const dateRates = ratesCovering(taxRates, draft.expenseDate);
             const applicableRates = dateRates.filter((rate) => rate.confirmed_at);
             const hasTax = Number(draft.tax || 0) > 0;
+            const selectedRate = applicableTaxRateForDraft(draft, taxRates);
+            const selectedRateMismatch = kind === "sales_invoice" && selectedRate !== undefined && taxDiffersFromRate(amountBeforeTax(draft), Number(draft.tax || 0), selectedRate.rate_percentage, draft.currency);
             const nextConfirmedRate = taxRates.filter((rate) => rate.confirmed_at && rate.effective_from > draft.expenseDate).sort((left, right) => left.effective_from.localeCompare(right.effective_from))[0];
             return (
               <div key={receipt.id} className="space-y-3 rounded-md border p-4">
@@ -546,6 +558,7 @@ const BooksReceipts = ({ organizationId, baseCurrency, taxCountryCode, taxRates,
                           {applicableRates.map((rate) => <option key={rate.id} value={rate.id}>{rate.name} ({rate.rate_percentage}%)</option>)}
                         </select>
                         {draft.taxRateId === "custom" && <div className="space-y-1"><label className="text-xs font-medium" htmlFor={`receipt-custom-tax-rate-${receipt.id}`}>One-off rate (%) · optional</label><Input id={`receipt-custom-tax-rate-${receipt.id}`} type="number" min="0" max="100" step="0.0001" value={draft.customTaxRate} onChange={(event) => updateDraft(receipt, { customTaxRate: event.target.value })} /><p className="text-xs text-muted-foreground">Enter the rate if known. The captured tax amount is saved as entered and this does not change Tax settings.</p></div>}
+                        {selectedRateMismatch && selectedRate && <div role="alert" className="space-y-2 text-xs text-amber-800"><p>{`${selectedRate.name} at ${selectedRate.rate_percentage}% gives ${formatAmount(roundCents(amountBeforeTax(draft) * selectedRate.rate_percentage / 100))} tax on a subtotal of ${formatAmount(amountBeforeTax(draft))}, but the captured tax is ${formatAmount(Number(draft.tax || 0))}. Books will not save until these agree.`}</p><Button type="button" variant="outline" size="sm" onClick={() => updateDraft(receipt, { taxRateId: "custom" })}>Use captured tax instead</Button></div>}
                         {hasTax && applicableRates.length === 0 && <div role="status" className="space-y-1 text-xs text-amber-800"><p>{dateRates.length > 0 ? "A rate covers this date but is not confirmed." : `No confirmed ${taxCountryCode} rate covers ${draft.expenseDate}.${nextConfirmedRate ? ` The next confirmed rate starts ${nextConfirmedRate.effective_from}.` : " No later confirmed rate is configured."}`} You can use the captured tax or enter a one-off rate for this invoice, save it as a draft, or approve it as captured after review.</p><Button type="button" variant="link" size="sm" className="h-auto p-0 text-amber-900" onClick={onOpenTaxSettings}>Fix in Tax Settings</Button></div>}
                       </div>
                     )}
