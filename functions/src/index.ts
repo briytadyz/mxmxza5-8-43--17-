@@ -569,11 +569,13 @@ type ReceiptExtraction = {
   total_amount: number | null;
 };
 
+class UnreadableReceiptError extends Error {}
+
 function receiptMimeType(storageKey: string): string {
   const extension = storageKey.split(".").pop()?.toLowerCase();
   const types: Record<string, string> = { jpg: "image/jpeg", jpeg: "image/jpeg", png: "image/png", webp: "image/webp", pdf: "application/pdf" };
   const mimeType = extension ? types[extension] : undefined;
-  if (!mimeType) throw new Error("Receipt must be a JPG, PNG, WEBP, or PDF file");
+  if (!mimeType) throw new UnreadableReceiptError("Receipt must be a JPG, PNG, WEBP, or PDF file");
   return mimeType;
 }
 
@@ -587,7 +589,10 @@ async function extractReceipt(model: string, file: Buffer, mimeType: string, kin
     }),
     signal: AbortSignal.timeout(45_000),
   });
-  if (!response.ok) throw new Error(`Receipt reading failed with status ${response.status}`);
+  if (!response.ok) {
+    if ([400, 413, 415].includes(response.status)) throw new UnreadableReceiptError(`Receipt reading rejected the file with status ${response.status}`);
+    throw new Error(`Receipt reading failed with status ${response.status}`);
+  }
   const body = await response.json() as { candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }> };
   const text = body.candidates?.[0]?.content?.parts?.[0]?.text;
   if (!text) throw new Error("Receipt reading returned no data");
@@ -599,6 +604,13 @@ function isTransientReceiptError(error: unknown): boolean {
   return error instanceof TypeError
     || (error instanceof Error && ["AbortError", "TimeoutError"].includes(error.name))
     || /status (408|425|429|5\d\d)\b/i.test(message);
+}
+
+type ReceiptFailureKind = "unreadable" | "transient" | "unknown";
+
+function receiptFailureKind(error: unknown): ReceiptFailureKind {
+  if (error instanceof UnreadableReceiptError) return "unreadable";
+  return isTransientReceiptError(error) ? "transient" : "unknown";
 }
 
 function receiptProblems(extraction: ReceiptExtraction, kind: DocumentKind): string[] {
@@ -616,8 +628,10 @@ function receiptProblems(extraction: ReceiptExtraction, kind: DocumentKind): str
 }
 
 const RECEIPT_RETRY_DELAYS_SECONDS = [10, 30, 60, 300] as const;
+const RECEIPT_UNKNOWN_RETRY_LIMIT = 2;
 const RECEIPT_RETRY_MESSAGE = "The receipt scanner is busy. Your file is safe and we’re automatically retrying; no need to upload it again.";
 const RECEIPT_FAILURE_MESSAGE = "We couldn’t read this document. You can retry reading or enter the details manually.";
+const RECEIPT_UNREADABLE_MESSAGE = "This file could not be read. Try a clearer photo or a PDF of the document, or enter the details manually.";
 
 async function processReceiptJob(payload: ReceiptPayload, correlation: string): Promise<void> {
   let claimed = false;
@@ -690,7 +704,11 @@ async function processReceiptJob(payload: ReceiptPayload, correlation: string): 
     logStage("receipt_update", correlation, { operation: "ocr_failed", receiptId: payload.receiptId, error: message });
     if (!claimed || !payload.receiptId || !payload.organizationId) return;
 
-    const retryDelay = isTransientReceiptError(error) && processingAttempts <= RECEIPT_RETRY_DELAYS_SECONDS.length
+    const failureKind = receiptFailureKind(error);
+    const retryLimit = failureKind === "transient"
+      ? RECEIPT_RETRY_DELAYS_SECONDS.length
+      : failureKind === "unknown" ? RECEIPT_UNKNOWN_RETRY_LIMIT : 0;
+    const retryDelay = processingAttempts >= 1 && processingAttempts <= retryLimit
       ? RECEIPT_RETRY_DELAYS_SECONDS[processingAttempts - 1]
       : null;
     const nextAttemptAt = retryDelay ? new Date(Date.now() + retryDelay * 1000).toISOString() : null;
@@ -701,7 +719,7 @@ async function processReceiptJob(payload: ReceiptPayload, correlation: string): 
         processing_token: null,
         retry_task_enqueued: Boolean(retryDelay),
         next_attempt_at: nextAttemptAt,
-        error_message: retryDelay ? RECEIPT_RETRY_MESSAGE : RECEIPT_FAILURE_MESSAGE,
+        error_message: retryDelay ? RECEIPT_RETRY_MESSAGE : failureKind === "unreadable" ? RECEIPT_UNREADABLE_MESSAGE : RECEIPT_FAILURE_MESSAGE,
       })
       .eq("id", payload.receiptId)
       .eq("organization_id", payload.organizationId)
