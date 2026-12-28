@@ -1,4 +1,5 @@
 import { ChangeEvent, useCallback, useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { supabase } from "../lib/supabase";
 import { uploadToB2 } from "../lib/b2Upload";
 import { downloadBooksDocument } from "../lib/attachmentDownload";
@@ -157,7 +158,7 @@ const readStoredEdits = (organizationId: string): Record<string, Partial<ReviewD
   }
 };
 
-const BooksReceipts = ({ organizationId, baseCurrency, taxCountryCode, taxRates, vatRegistered, onApproved, onOpenTaxSettings }: { organizationId: string; baseCurrency: string; taxCountryCode: string; taxRates: TaxRate[]; vatRegistered: boolean; onApproved: () => Promise<void>; onOpenTaxSettings: () => void }) => {
+const BooksReceipts = ({ organizationId, baseCurrency, taxCountryCode, taxRates, vatRegistered, onApproved, onOpenTaxSettings, section, target }: { organizationId: string; baseCurrency: string; taxCountryCode: string; taxRates: TaxRate[]; vatRegistered: boolean; onApproved: () => Promise<void>; onOpenTaxSettings: () => void; section: "invoices" | "expenses"; target: HTMLElement | null }) => {
   const { toast } = useToast();
   const [receipts, setReceipts] = useState<Receipt[]>([]);
   const [loading, setLoading] = useState(true);
@@ -178,16 +179,21 @@ const BooksReceipts = ({ organizationId, baseCurrency, taxCountryCode, taxRates,
   }, [edits, organizationId]);
 
   const loadReceipts = useCallback(async () => {
-    const { data, error } = await supabase
+    const results = await Promise.all([
+      ["sales_invoice"],
+      ["receipt", "supplier_invoice"],
+    ].map((kinds) => supabase
       .from("books_receipts")
       .select("id,file_name,receipt_url,status,retry_task_enqueued,error_message,document_kind,vendor,receipt_date,invoice_number,due_date,currency_code,subtotal_amount,tax_amount,tip_amount,total_amount,validation_notes,invoice_id,linked_invoice:books_invoices!books_receipts_invoice_id_fkey(tax_rate_id,tax_rate_percentage),ocr_total_amount,created_at")
       .eq("organization_id", organizationId)
+      .in("document_kind", kinds)
       .order("created_at", { ascending: false })
-      .limit(100);
+      .limit(100)));
+    const error = results.find((result) => result.error)?.error;
     if (error) {
       toast({ title: "Documents could not load", description: error.message, variant: "destructive" });
     } else {
-      const loaded = (data ?? []) as Receipt[];
+      const loaded = results.flatMap((result) => result.data ?? []) as Receipt[];
       setReceipts(loaded);
       const approvedIds = new Set(loaded.filter((item) => item.status === "approved").map((item) => item.id));
       setEdits((current) => {
@@ -223,6 +229,7 @@ const BooksReceipts = ({ organizationId, baseCurrency, taxCountryCode, taxRates,
       return;
     }
 
+    const documentKind = section === "invoices" ? "sales_invoice" : uploadKind;
     setUploading(true);
     try {
       const { data: userData, error: authError } = await supabase.auth.getUser();
@@ -252,7 +259,7 @@ const BooksReceipts = ({ organizationId, baseCurrency, taxCountryCode, taxRates,
         storage_key: uploaded.filename,
         receipt_url: uploaded.publicUrl,
         file_sha256: fileHash,
-        document_kind: uploadKind,
+        document_kind: documentKind,
         uploaded_by: userData.user.id,
         status: "pending",
       });
@@ -261,7 +268,7 @@ const BooksReceipts = ({ organizationId, baseCurrency, taxCountryCode, taxRates,
         throw error;
       }
 
-      toast({ title: `${documentKindLabel(uploadKind)} uploaded`, description: "It will appear for review once it has been read." });
+      toast({ title: `${documentKindLabel(documentKind)} uploaded`, description: "It will appear for review once it has been read." });
       await loadReceipts();
     } catch (error) {
       toast({ title: "Upload failed", description: error instanceof Error ? error.message : "Please try again.", variant: "destructive" });
@@ -477,24 +484,28 @@ const BooksReceipts = ({ organizationId, baseCurrency, taxCountryCode, taxRates,
       delete next[receipt.id];
       return next;
     });
-    await onApproved();
+    await Promise.all([loadReceipts(), onApproved()]);
   };
 
-  return (
+  const visibleReceipts = receipts.filter((receipt) => section === "invoices" ? receipt.document_kind === "sales_invoice" : receipt.document_kind !== "sales_invoice");
+  const attentionCount = visibleReceipts.filter((receipt) => receipt.status === "ready" || receipt.status === "failed").length;
+  const hasVisibleEdits = visibleReceipts.some((receipt) => edits[receipt.id]);
+
+  return target ? createPortal(
     <div className="space-y-6">
       <Card>
         <CardHeader>
-          <CardTitle>Upload document</CardTitle>
-          <p className="text-sm text-muted-foreground">Upload a receipt, supplier invoice, or sales invoice as a photo or PDF. It is read automatically; you review it before it is saved to Books.</p>
+          <CardTitle>{section === "invoices" ? "Upload sales invoice" : "Upload expense document"}</CardTitle>
+          <p className="text-sm text-muted-foreground">{section === "invoices" ? "Upload a sales invoice as a photo or PDF." : "Upload a receipt or supplier invoice as a photo or PDF."} It is read automatically; you review it before it is saved to Books.</p>
         </CardHeader>
         <CardContent className="space-y-3">
-          <div className="space-y-1">
+          {section === "expenses" ? <div className="space-y-1">
             <label className="text-xs font-medium" htmlFor="document-kind">Document type</label>
             <select id="document-kind" className="flex h-10 w-full max-w-xs rounded-md border border-input bg-background px-3 text-sm" value={uploadKind} disabled={uploading} onChange={(event) => setUploadKind(event.target.value as DocumentKind)}>
-              {DOCUMENT_KINDS.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
+              {DOCUMENT_KINDS.filter((option) => option.value !== "sales_invoice").map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
             </select>
-            {uploadKind === "sales_invoice" && <p className="text-xs text-muted-foreground">Sales invoices are saved as sent. Recording payment and sending to the customer stay in the invoice list.</p>}
-          </div>
+            <p className="text-xs text-muted-foreground">{uploadKind === "supplier_invoice" ? "Supplier invoices are recorded as unpaid bills until marked paid in Expenses." : "Receipts are recorded as paid expenses after approval."}</p>
+          </div> : <p className="text-xs text-muted-foreground">You can save a draft or approve the invoice as sent. Recording payment and sending to the customer stay in the invoice list.</p>}
           <Input type="file" accept=".jpg,.jpeg,.png,.webp,.pdf,image/jpeg,image/png,image/webp,application/pdf" disabled={uploading} onChange={(event) => void uploadReceipt(event)} aria-label="Document file" />
           {uploading && <p className="text-sm text-muted-foreground">Uploading document…</p>}
         </CardContent>
@@ -502,15 +513,15 @@ const BooksReceipts = ({ organizationId, baseCurrency, taxCountryCode, taxRates,
 
       <Card className="overflow-hidden">
         <CardHeader className="flex flex-row items-center justify-between space-y-0 border-b bg-muted/20">
-          <CardTitle>Documents</CardTitle>
+          <div><CardTitle>Documents to review{attentionCount > 0 ? ` · ${attentionCount} need attention` : ""}</CardTitle><p className="mt-1 text-sm text-muted-foreground">Track reading, review details, and see approved documents. Showing up to the latest 100 for this tab.</p></div>
           <Button type="button" variant="outline" size="sm" onClick={() => void loadReceipts()} disabled={loading}>
             <RefreshCw className="mr-2 h-4 w-4" />Refresh
           </Button>
         </CardHeader>
         <CardContent className="space-y-4 p-4">
-          {Object.keys(edits).length > 0 && <p role="status" className="text-sm text-amber-700">Unsaved edits are kept on this device for this workspace until you save or approve them.</p>}
-          {receipts.length === 0 && <p className="text-sm text-muted-foreground">{loading ? "Loading documents…" : "No documents uploaded yet."}</p>}
-          {receipts.map((receipt) => {
+          {hasVisibleEdits && <p role="status" className="text-sm text-amber-700">Unsaved edits are kept on this device for this workspace until you save or approve them.</p>}
+          {visibleReceipts.length === 0 && <p className="text-sm text-muted-foreground">{loading ? "Loading documents…" : "No documents uploaded yet."}</p>}
+          {visibleReceipts.map((receipt) => {
             const draft = draftFor(receipt);
             const isReady = receipt.status === "ready";
             const kind = receipt.document_kind;
@@ -641,8 +652,9 @@ const BooksReceipts = ({ organizationId, baseCurrency, taxCountryCode, taxRates,
           })}
         </CardContent>
       </Card>
-    </div>
-  );
+    </div>,
+    target,
+  ) : null;
 };
 
 export default BooksReceipts;
