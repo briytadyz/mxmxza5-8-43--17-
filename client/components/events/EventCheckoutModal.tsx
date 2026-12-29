@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import { LegalLink, getLegalOverlayBackground } from "../legal/LegalNavigation";
+import { LegalLink, useIsLegalOverlayOpen } from "../legal/LegalNavigation";
 import { useRef } from "react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "../ui/dialog";
 import { Button } from "../ui/button";
@@ -54,7 +54,7 @@ const getCheckoutErrorMessage = (error: unknown) => {
 const EventCheckoutModal: React.FC<Props> = ({ isOpen, onClose, cart, events, onUpdateCart, onRemoveFromCart, onClearCart, invitationId = null, onBooked }) => {
   const navigate = useNavigate();
   const location = useLocation();
-  const legalOverlayOpen = getLegalOverlayBackground(location) !== null;
+  const legalOverlayOpen = useIsLegalOverlayOpen();
   const [step, setStep] = useState<"tickets" | "details" | "payment" | "confirmation">("tickets");
   const [guestInfo, setGuestInfo] = useState({ firstName: "", lastName: "", email: "", phone: "", company: "", dietaryRestrictions: "", specialRequests: "" });
   const [businessPurchase, setBusinessPurchase] = useState(false);
