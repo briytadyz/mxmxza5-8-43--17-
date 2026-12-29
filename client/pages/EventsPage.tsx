@@ -180,7 +180,7 @@ const postTenantEventProposal = async (path: string, body: Record<string, unknow
   return result;
 };
 
-type EventDetailState = { fromEventList?: boolean; event?: SpecialEvent };
+type EventDetailState = { fromEventList?: boolean; event?: SpecialEvent; invitation?: SpecialEventInvitationSummary };
 
 const EventsPage: React.FC = () => {
   const { tenant, loading: tenantLoading } = useHotelTenant();
@@ -189,10 +189,11 @@ const EventsPage: React.FC = () => {
   const invitationToken = searchParams.get("invite");
   const invitationId = searchParams.get("invitationId");
   const legacySharedEventToken = searchParams.get("event");
-  const { shareToken } = useParams();
+  const { shareToken, invitationId: routeInvitationId } = useParams();
   const location = useLocation();
   const detailEvent = (location.state as EventDetailState | null)?.event ?? null;
-  const isEventDetailRoute = Boolean(shareToken);
+  const detailInvitation = (location.state as EventDetailState | null)?.invitation ?? null;
+  const isEventDetailRoute = Boolean(shareToken || routeInvitationId);
   const { uploadFile, isUploading } = useFileUpload();
   const [activeTab, setActiveTab] = useState(searchParams.get("tab") || (searchParams.has("invite") || searchParams.has("invitationId") ? "my-events" : "browse"));
   const [eventCart, setEventCart] = useState<Record<string, number>>({});
@@ -200,6 +201,7 @@ const EventsPage: React.FC = () => {
   const [events, setEvents] = useState<SpecialEvent[]>([]);
   const [bookedEvents, setBookedEvents] = useState<SpecialEvent[]>([]);
   const [sharedEventLookup, setSharedEventLookup] = useState<{ token: string; event: SpecialEvent | null } | null>(null);
+  const [invitationDetailLookup, setInvitationDetailLookup] = useState<{ id: string; summary: SpecialEventInvitationSummary | null } | null>(null);
   const [shareEventTarget, setShareEventTarget] = useState<{ title: string; share_token?: string | null; is_private?: boolean } | null>(null);
   const [linkedEvents, setLinkedEvents] = useState<SpecialEvent[]>([]);
   const [incomingInvitations, setIncomingInvitations] = useState<SpecialEventInvitationSummary[]>([]);
@@ -383,6 +385,19 @@ const EventsPage: React.FC = () => {
     void loadSharedEvent();
     return () => { active = false; };
   }, [shareToken]);
+
+  useEffect(() => {
+    if (!routeInvitationId || !currentUserId) return;
+    let active = true;
+    const loadInvitationEvent = async () => {
+      const { data, error } = await supabase.rpc("get_special_event_invitation_by_id", { target_invitation_id: routeInvitationId });
+      if (!active) return;
+      if (error) setNotice(error.message);
+      setInvitationDetailLookup({ id: routeInvitationId, summary: (data || null) as SpecialEventInvitationSummary | null });
+    };
+    void loadInvitationEvent();
+    return () => { active = false; };
+  }, [routeInvitationId, currentUserId]);
 
   useEffect(() => {
     if (legacySharedEventToken) navigate(`/events/${encodeURIComponent(legacySharedEventToken)}`, { replace: true });
@@ -573,6 +588,7 @@ const EventsPage: React.FC = () => {
       return;
     }
     setInvitationInfo(data as SpecialEventInvitationSummary);
+    setInvitationDetailLookup({ id: invitationId, summary: data as SpecialEventInvitationSummary });
     setNotice(accept ? "Invitation accepted. You can now reserve your place." : "Invitation declined.");
     if (currentUserId) await loadUserData(currentUserId);
   };
@@ -907,25 +923,35 @@ const EventsPage: React.FC = () => {
     navigate(`/events/${encodeURIComponent(event.share_token)}`, { state: { fromEventList: true, event } });
   };
 
+  const openInvitationDetail = (invitation: SpecialEventInvitationSummary) => {
+    listScrollY.current = window.scrollY;
+    navigate(`/events/invitations/${invitation.id}`, { state: { fromEventList: true, invitation } });
+  };
+
   const goBackToEvents = () => {
-    if ((location.state as { fromEventList?: boolean } | null)?.fromEventList) navigate(-1);
-    else navigate("/events");
+    if ((location.state as EventDetailState | null)?.fromEventList) navigate(-1);
+    else navigate(routeInvitationId ? "/events?tab=my-events" : "/events");
   };
 
   const renderEventDetail = () => {
     const lookup = sharedEventLookup?.token === shareToken ? sharedEventLookup : null;
-    const event = detailEvent?.share_token === shareToken ? detailEvent : lookup?.event ?? null;
-    const isResolved = event !== null || lookup !== null;
+    const invitationLookup = routeInvitationId && invitationDetailLookup?.id === routeInvitationId ? invitationDetailLookup : null;
+    const invitation = invitationLookup ? invitationLookup.summary : routeInvitationId && detailInvitation?.id === routeInvitationId ? detailInvitation : null;
+    const event = routeInvitationId ? invitation?.event ?? null : detailEvent?.share_token === shareToken ? detailEvent : lookup?.event ?? null;
+    const isResolved = routeInvitationId ? invitationLookup !== null || invitation !== null : event !== null || lookup !== null;
+    const needsSignIn = Boolean(routeInvitationId) && !isLoading && !isSignedIn;
     return (
       <div className="container mx-auto px-4 py-8">
         <div className="mx-auto max-w-4xl">
           <Button variant="outline" className="mb-6" onClick={goBackToEvents}><ArrowLeft className="mr-2 h-4 w-4" />Back to events</Button>
-          {!isResolved && <div className="rounded-lg bg-white p-10 text-center text-gray-600">Loading event...</div>}
-          {isResolved && !event && <div className="rounded-lg bg-white p-10 text-center text-gray-600">This event is no longer available.</div>}
+          {notice && <p role="status" className="mb-6 rounded-md bg-sheraton-gold/20 p-3 text-sm text-sheraton-navy">{notice}</p>}
+          {needsSignIn && <div className="rounded-lg bg-white p-10 text-center text-gray-600"><p className="mb-4">Sign in to view this event invitation.</p><Button onClick={() => requireAuth()}>Sign in</Button></div>}
+          {!needsSignIn && !isResolved && <div className="rounded-lg bg-white p-10 text-center text-gray-600">Loading event...</div>}
+          {!needsSignIn && isResolved && !event && <div className="rounded-lg bg-white p-10 text-center text-gray-600">This event is no longer available.</div>}
           {event && (
             <div className="bg-white rounded-lg shadow-md p-6">
               {event.image_url && <img src={event.image_url} alt={event.title} className="mb-5 max-h-96 w-full rounded-lg object-cover" />}
-              <Badge variant="outline" className="mb-2">{event.category || "Experience"}</Badge>
+              <Badge variant="outline" className="mb-2">{invitation ? "Private event invitation" : event.category || "Experience"}</Badge>
               <h1 className="text-3xl font-bold text-sheraton-navy">{event.title}</h1>
               <p className="mt-3 text-gray-600">{event.description}</p>
               <div className="mt-4 flex flex-wrap gap-4 text-sm text-gray-600">
@@ -935,8 +961,16 @@ const EventsPage: React.FC = () => {
                 <span>Entry: {formatEntry(event.price, event.currency)}</span>
               </div>
               <div className="mt-5 flex flex-wrap gap-2">
-                <Button className="bg-sheraton-gold hover:bg-sheraton-gold/90 text-sheraton-navy" onClick={() => bookEvent(event)}>Reserve place</Button>
-                <Button variant="outline" onClick={() => shareEvent(event)}><Share2 className="mr-2 h-4 w-4" />Share event</Button>
+                {!invitation && <Button className="bg-sheraton-gold hover:bg-sheraton-gold/90 text-sheraton-navy" onClick={() => bookEvent(event)}>Reserve place</Button>}
+                {invitation?.invitation_status === "pending" && (
+                  <>
+                    <Button onClick={() => void respondToInvitation(invitation.id, true)} disabled={invitationLoading}>Accept invitation</Button>
+                    <Button variant="outline" onClick={() => void respondToInvitation(invitation.id, false)} disabled={invitationLoading}>Decline</Button>
+                  </>
+                )}
+                {invitation?.invitation_status === "accepted" && <Button className="bg-sheraton-gold hover:bg-sheraton-gold/90 text-sheraton-navy" onClick={() => bookEvent(event, invitation.id)}>Reserve place</Button>}
+                {invitation && !(["pending", "accepted"] as string[]).includes(invitation.invitation_status) && <p className="self-center text-sm text-gray-600">This invitation is no longer active.</p>}
+                {!event.is_private && <Button variant="outline" onClick={() => shareEvent(event)}><Share2 className="mr-2 h-4 w-4" />Share event</Button>}
               </div>
             </div>
           )}
@@ -997,7 +1031,7 @@ const EventsPage: React.FC = () => {
     <div className="space-y-6">
       <div className="flex items-center justify-between"><h3 className="text-xl font-semibold text-sheraton-navy">{activeTab === "my-tickets" ? "My Tickets" : "My Events"}</h3>{activeTab === "my-events" && <Button onClick={() => { setActiveTab("my-events"); setShouldScrollToQuickCreation(true); }} className="bg-sheraton-gold hover:bg-sheraton-gold/90 text-sheraton-navy"><Plus className="h-4 w-4 mr-2" />Create Event</Button>}</div>
       {!isSignedIn && <div className="bg-white rounded-lg shadow-md p-6 text-center text-gray-600">{activeTab === "my-tickets" ? "Sign in to view your event bookings and tickets." : "Sign in to view and manage your event proposals."}</div>}
-      {isSignedIn && activeTab === "my-tickets" && !bookings.length && <div className="bg-white rounded-lg shadow-md p-6 text-center text-gray-600">Your event bookings and tickets will appear here.</div>}{isSignedIn && activeTab === "my-events" && !plans.length && <div className="bg-white rounded-lg shadow-md p-6 text-center text-gray-600">Your created event proposals will appear here.</div>}{activeTab === "my-events" && invitationInfo && <section className="space-y-3 rounded-xl border border-violet-200 bg-violet-50 p-5"><div><Badge variant="outline" className="mb-2">Private event invitation</Badge><h4 className="text-lg font-semibold text-sheraton-navy">{invitationInfo.event.title}</h4><p className="text-sm text-gray-700">{formatEventDate(invitationInfo.event.starts_at, invitationInfo.event.timezone)} · {invitationInfo.event.location} · {formatEntry(invitationInfo.event.price, invitationInfo.event.currency)}</p><p className="text-sm text-gray-600">Invitation for {invitationInfo.invitee_email}</p></div>{invitationInfo.invitation_status === "pending" ? <div className="flex flex-wrap gap-2"><Button onClick={() => void respondToInvitation(invitationInfo.id, true)} disabled={invitationLoading}>Accept invitation</Button><Button variant="outline" onClick={() => void respondToInvitation(invitationInfo.id, false)} disabled={invitationLoading}>Decline</Button></div> : invitationInfo.invitation_status === "accepted" && <Button onClick={() => bookEvent(invitationInfo.event, invitationInfo.id)}>Reserve place</Button>}</section>}{activeTab === "my-events" && incomingInvitations.filter((invitation) => invitation.id !== invitationInfo?.id).length > 0 && <section className="space-y-3 rounded-xl border bg-white p-5"><h4 className="font-semibold text-sheraton-navy">Private event invitations</h4>{incomingInvitations.filter((invitation) => invitation.id !== invitationInfo?.id).map((invitation) => <div key={invitation.id} className="flex flex-wrap items-center justify-between gap-3 rounded-lg border p-3"><div><p className="font-medium text-sheraton-navy">{invitation.event.title}</p><p className="text-sm text-gray-600">{formatEventDate(invitation.event.starts_at, invitation.event.timezone)} · {formatEntry(invitation.event.price, invitation.event.currency)}</p></div>{invitation.invitation_status === "pending" ? <div className="flex gap-2"><Button size="sm" onClick={() => void respondToInvitation(invitation.id, true)} disabled={invitationLoading}>Accept</Button><Button size="sm" variant="outline" onClick={() => void respondToInvitation(invitation.id, false)} disabled={invitationLoading}>Decline</Button></div> : <Button size="sm" onClick={() => bookEvent(invitation.event, invitation.id)}>Reserve place</Button>}</div>)}</section>}
+      {isSignedIn && activeTab === "my-tickets" && !bookings.length && <div className="bg-white rounded-lg shadow-md p-6 text-center text-gray-600">Your event bookings and tickets will appear here.</div>}{isSignedIn && activeTab === "my-events" && !plans.length && <div className="bg-white rounded-lg shadow-md p-6 text-center text-gray-600">Your created event proposals will appear here.</div>}{activeTab === "my-events" && invitationInfo && <section className="space-y-3 rounded-xl border border-violet-200 bg-violet-50 p-5"><div><Badge variant="outline" className="mb-2">Private event invitation</Badge><h4 className="text-lg font-semibold text-sheraton-navy">{invitationInfo.event.title}</h4><p className="text-sm text-gray-700">{formatEventDate(invitationInfo.event.starts_at, invitationInfo.event.timezone)} · {invitationInfo.event.location} · {formatEntry(invitationInfo.event.price, invitationInfo.event.currency)}</p><p className="text-sm text-gray-600">Invitation for {invitationInfo.invitee_email}</p></div><div className="flex flex-wrap gap-2"><Button variant="outline" onClick={() => openInvitationDetail(invitationInfo)}>View event</Button>{invitationInfo.invitation_status === "pending" && <><Button onClick={() => void respondToInvitation(invitationInfo.id, true)} disabled={invitationLoading}>Accept invitation</Button><Button variant="outline" onClick={() => void respondToInvitation(invitationInfo.id, false)} disabled={invitationLoading}>Decline</Button></>}{invitationInfo.invitation_status === "accepted" && <Button onClick={() => bookEvent(invitationInfo.event, invitationInfo.id)}>Reserve place</Button>}</div></section>}{activeTab === "my-events" && incomingInvitations.filter((invitation) => invitation.id !== invitationInfo?.id).length > 0 && <section className="space-y-3 rounded-xl border bg-white p-5"><h4 className="font-semibold text-sheraton-navy">Private event invitations</h4>{incomingInvitations.filter((invitation) => invitation.id !== invitationInfo?.id).map((invitation) => <div key={invitation.id} className="flex flex-wrap items-center justify-between gap-3 rounded-lg border p-3"><div><p className="font-medium text-sheraton-navy">{invitation.event.title}</p><p className="text-sm text-gray-600">{formatEventDate(invitation.event.starts_at, invitation.event.timezone)} · {formatEntry(invitation.event.price, invitation.event.currency)}</p></div><div className="flex flex-wrap gap-2"><Button size="sm" variant="outline" onClick={() => openInvitationDetail(invitation)}>View event</Button>{invitation.invitation_status === "pending" && <><Button size="sm" onClick={() => void respondToInvitation(invitation.id, true)} disabled={invitationLoading}>Accept</Button><Button size="sm" variant="outline" onClick={() => void respondToInvitation(invitation.id, false)} disabled={invitationLoading}>Decline</Button></>}{invitation.invitation_status === "accepted" && <Button size="sm" onClick={() => bookEvent(invitation.event, invitation.id)}>Reserve place</Button>}</div></div>)}</section>}
       {activeTab === "my-events" && canManageEvents && <section className="space-y-4 rounded-xl border border-sheraton-gold/40 bg-white p-5 shadow-sm"><div><h4 className="text-lg font-semibold text-sheraton-navy">Event proposals awaiting review</h4><p className="text-sm text-gray-600">Review facility availability and event details before scheduling.</p></div>{proposalQueue.length === 0 && <p className="text-sm text-gray-500">No new proposals need review.</p>}{proposalQueue.map((plan) => {
         const review = getProposalReviewForm(plan);
         return <article key={plan.id} className="space-y-4 rounded-lg border p-4"><div className="flex flex-wrap items-start justify-between gap-3"><div><h5 className="font-semibold text-sheraton-navy">{plan.title}</h5><p className="text-sm text-gray-600">{plan.contact_name} · <a className="underline" href={`mailto:${plan.contact_email}`}>{plan.contact_email}</a>{plan.contact_phone && <> · {plan.contact_phone}</>}</p><p className="mt-1 text-sm text-gray-600">Requested: {plan.location} · {plan.expected_guests} guests · {plan.starts_at ? formatEventDate(plan.starts_at, plan.timezone) : plan.event_date}</p>{plan.is_private && <Badge variant="outline" className="mt-2">Private proposal</Badge>}</div></div><div className="grid gap-3 md:grid-cols-2"><Input aria-label="Suggested event title" value={review.title} onChange={(event) => setProposalReviewForms((forms) => ({ ...forms, [plan.id]: { ...getProposalReviewForm(plan), title: event.target.value } }))} placeholder="Suggested title" /><Input aria-label="Suggested event category" value={review.category} onChange={(event) => setProposalReviewForms((forms) => ({ ...forms, [plan.id]: { ...getProposalReviewForm(plan), category: event.target.value } }))} placeholder="Category" /><Input aria-label="Suggested start time" type="datetime-local" value={review.startsAt} onChange={(event) => setProposalReviewForms((forms) => ({ ...forms, [plan.id]: { ...getProposalReviewForm(plan), startsAt: event.target.value } }))} /><Input aria-label="Suggested end time" type="datetime-local" value={review.endsAt} onChange={(event) => setProposalReviewForms((forms) => ({ ...forms, [plan.id]: { ...getProposalReviewForm(plan), endsAt: event.target.value } }))} /><Select value={review.facilityId} onValueChange={(facilityId) => setProposalReviewForms((forms) => ({ ...forms, [plan.id]: { ...getProposalReviewForm(plan), facilityId } }))}><SelectTrigger><SelectValue placeholder="Suggested facility" /></SelectTrigger><SelectContent>{facilities.map((facility) => <SelectItem key={facility.id} value={facility.id}>{facility.name}</SelectItem>)}</SelectContent></Select><Input aria-label="Suggested guest capacity" type="number" min="1" value={review.expectedGuests} onChange={(event) => setProposalReviewForms((forms) => ({ ...forms, [plan.id]: { ...getProposalReviewForm(plan), expectedGuests: event.target.value } }))} placeholder="Guest capacity" /><Textarea className="md:col-span-2" value={review.description} onChange={(event) => setProposalReviewForms((forms) => ({ ...forms, [plan.id]: { ...getProposalReviewForm(plan), description: event.target.value } }))} placeholder="Suggested event description" /><Textarea className="md:col-span-2" value={proposalReviewNotes[plan.id] || ""} onChange={(event) => setProposalReviewNotes((notes) => ({ ...notes, [plan.id]: event.target.value }))} placeholder="Message for the proposer" /></div><div className="flex flex-wrap gap-2"><Button onClick={() => void reviewProposal(plan, "approve")} disabled={isSavingPlan}>Approve and schedule</Button><Button variant="outline" onClick={() => void reviewProposal(plan, "suggest_changes")} disabled={isSavingPlan}>Suggest changes</Button><Button variant="destructive" onClick={() => void reviewProposal(plan, "decline")} disabled={isSavingPlan}>Decline proposal</Button></div></article>;

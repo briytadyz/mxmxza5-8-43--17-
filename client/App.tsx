@@ -282,6 +282,7 @@ function AppShell() {
               <Route path="/events/operations/:eventId" element={<SpecialEventOperationsPage />} />
               <Route path="/events" element={<EventsPage />} />
               <Route path="/events/:shareToken" element={<EventsPage />} />
+              <Route path="/events/invitations/:invitationId" element={<EventsPage />} />
               <Route path="/workers" element={<WorkersPage />} />
               <Route path="/blog" element={<BlogPage />} />
               <Route path="/shop" element={<ShopPage />} />
