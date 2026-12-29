@@ -3,6 +3,7 @@ import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { CompactFooter } from "../components/layout/Footer";
 import { useToast } from "../hooks/use-toast";
 import { shareReferralInvitation } from "../lib/referralShare";
+import { copyText } from "../lib/clipboard";
 import { Button } from "../components/ui/button";
 import { cn } from "../lib/utils";
 import { supabase } from "../lib/supabase";
@@ -314,12 +315,8 @@ const ProfilePage = () => {
   const copyReferralCode = async () => {
     const code = generateReferralCode();
     if (!code) return;
-    try {
-      await navigator.clipboard.writeText(code);
-      setIsReferralCodeCopied(true);
-    } catch {
-      toast({ title: "Referral code could not be copied", variant: "destructive" });
-    }
+    if (await copyText(code)) setIsReferralCodeCopied(true);
+    else toast({ title: "Referral code could not be copied", variant: "destructive" });
   };
 
   const shareReferral = async () => {

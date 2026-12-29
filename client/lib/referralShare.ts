@@ -1,3 +1,5 @@
+import { copyText } from "./clipboard";
+
 export type ReferralShareResult = "shared" | "copied" | "cancelled";
 
 export const buildReferralLink = (referralCode: string) =>
@@ -13,6 +15,6 @@ export const shareReferralInvitation = async (referralCode: string): Promise<Ref
       if (error instanceof DOMException && error.name === "AbortError") return "cancelled";
     }
   }
-  await navigator.clipboard.writeText(url);
+  if (!(await copyText(url))) throw new Error("Referral link could not be copied");
   return "copied";
 };

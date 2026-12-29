@@ -29,6 +29,7 @@ import {
   Bell,
 } from "lucide-react";
 import { useHotelTenant } from "../lib/hotelTenant";
+import { copyText } from "../lib/clipboard";
 
 const OffersPage: React.FC = () => {
   const { tenant } = useHotelTenant();
@@ -215,8 +216,8 @@ const OffersPage: React.FC = () => {
     return { days, hours, minutes };
   };
 
-  const copyPromoCode = (code: string) => {
-    navigator.clipboard.writeText(code);
+  const copyPromoCode = async (code: string) => {
+    if (!(await copyText(code))) return;
     setCopiedCode(code);
     setTimeout(() => setCopiedCode(null), 2000);
   };

@@ -9,6 +9,7 @@ import { supabase } from "../lib/supabase";
 import { useToast } from "../hooks/use-toast";
 import { useHotelTenant } from "../lib/hotelTenant";
 import { shareReferralInvitation } from "../lib/referralShare";
+import { copyText } from "../lib/clipboard";
 import { useFileUpload } from "../hooks/useFileUpload";
 import { taxEntityTypes } from "../lib/booksTaxSummary";
 import { fetchCurrentHotelRewards, updateCurrentHotelRewardsEnrollment, useRewardsPoints, type HotelRewardsSummary } from "../lib/rewardsPointsContext";
@@ -497,12 +498,8 @@ const ServicesProfilePage = () => {
 
   const copyServiceCode = async () => {
     if (!rewardsSummary?.referralCode) return;
-    try {
-      await navigator.clipboard.writeText(rewardsSummary.referralCode);
-      setIsReferralCodeCopied(true);
-    } catch {
-      toast({ title: "Referral code could not be copied", variant: "destructive" });
-    }
+    if (await copyText(rewardsSummary.referralCode)) setIsReferralCodeCopied(true);
+    else toast({ title: "Referral code could not be copied", variant: "destructive" });
   };
 
   const shareReferralLink = async () => {

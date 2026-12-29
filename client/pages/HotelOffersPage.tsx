@@ -7,6 +7,7 @@ import { Button } from "../components/ui/button";
 import { Input } from "../components/ui/input";
 import { Card, CardContent } from "../components/ui/card";
 import { useHotelTenant } from "../lib/hotelTenant";
+import { copyText } from "../lib/clipboard";
 import { useSupabaseAuth } from "../lib/supabase";
 
 type OfferCategory = "accommodation" | "dining" | "spa" | "loyalty" | "seasonal";
@@ -200,19 +201,7 @@ const HotelOffersPage = () => {
   const visibleOffers = useMemo(() => offers.filter((offer) => selectedCategory === "all" || offer.category === selectedCategory), [offers, selectedCategory]);
 
   const copyPromoCode = async (code: string) => {
-    try {
-      if (navigator.clipboard?.writeText) await navigator.clipboard.writeText(code);
-      else throw new Error("Clipboard API unavailable");
-    } catch {
-      const input = document.createElement("textarea");
-      input.value = code;
-      input.style.position = "fixed";
-      input.style.opacity = "0";
-      document.body.append(input);
-      input.select();
-      document.execCommand("copy");
-      input.remove();
-    }
+    if (!(await copyText(code))) return;
     setCopiedCode(code);
     window.setTimeout(() => setCopiedCode(null), 1800);
   };
