@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { useNavigate, useSearchParams } from "react-router-dom";
+import { useLocation, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import {
+  ArrowLeft,
   Calendar,
   MapPin,
   Users,
@@ -185,15 +186,17 @@ const EventsPage: React.FC = () => {
   const [searchParams] = useSearchParams();
   const invitationToken = searchParams.get("invite");
   const invitationId = searchParams.get("invitationId");
-  const sharedEventToken = searchParams.get("event");
+  const legacySharedEventToken = searchParams.get("event");
+  const { shareToken } = useParams();
+  const location = useLocation();
+  const isEventDetailRoute = Boolean(shareToken);
   const { uploadFile, isUploading } = useFileUpload();
   const [activeTab, setActiveTab] = useState(searchParams.get("tab") || (searchParams.has("invite") || searchParams.has("invitationId") ? "my-events" : "browse"));
-  const [selectedEvent, setSelectedEvent] = useState<string | null>(null);
   const [eventCart, setEventCart] = useState<Record<string, number>>({});
   const [showCheckout, setShowCheckout] = useState(false);
   const [events, setEvents] = useState<SpecialEvent[]>([]);
   const [bookedEvents, setBookedEvents] = useState<SpecialEvent[]>([]);
-  const [sharedEvent, setSharedEvent] = useState<SpecialEvent | null>(null);
+  const [sharedEventLookup, setSharedEventLookup] = useState<{ token: string; event: SpecialEvent | null } | null>(null);
   const [shareEventTarget, setShareEventTarget] = useState<{ title: string; share_token?: string | null; is_private?: boolean } | null>(null);
   const [linkedEvents, setLinkedEvents] = useState<SpecialEvent[]>([]);
   const [incomingInvitations, setIncomingInvitations] = useState<SpecialEventInvitationSummary[]>([]);
@@ -231,6 +234,7 @@ const EventsPage: React.FC = () => {
   const quickEventCreationRef = useRef<HTMLDivElement>(null);
   const planCardRefs = useRef(new Map<string, HTMLDivElement>());
   const pendingPlanScrollId = useRef<string | null>(null);
+  const listScrollY = useRef(0);
 
   const loadUserData = async (userId: string | null) => {
     if (!tenant) return;
@@ -358,21 +362,32 @@ const EventsPage: React.FC = () => {
         setInvitationInfo(null);
       }
 
-      if (sharedEventToken) {
-        const { data, error } = await supabase.rpc("get_special_event_by_share_token", { target_share_token: sharedEventToken });
-        if (!active) return;
-        if (error) setNotice(error.message);
-        const event = (data || null) as SpecialEvent | null;
-        setSharedEvent(event);
-        if (event) setSelectedEvent(event.id);
-      } else {
-        setSharedEvent(null);
-      }
       setInvitationLoading(false);
     };
     void loadLinkedEvent();
     return () => { active = false; };
-  }, [invitationToken, invitationId, sharedEventToken, currentUserId]);
+  }, [invitationToken, invitationId, currentUserId]);
+
+  useEffect(() => {
+    if (!shareToken) return;
+    let active = true;
+    const loadSharedEvent = async () => {
+      const { data, error } = await supabase.rpc("get_special_event_by_share_token", { target_share_token: shareToken });
+      if (!active) return;
+      if (error) setNotice(error.message);
+      setSharedEventLookup({ token: shareToken, event: (data || null) as SpecialEvent | null });
+    };
+    void loadSharedEvent();
+    return () => { active = false; };
+  }, [shareToken]);
+
+  useEffect(() => {
+    if (legacySharedEventToken) navigate(`/events/${encodeURIComponent(legacySharedEventToken)}`, { replace: true });
+  }, [legacySharedEventToken]);
+
+  useEffect(() => {
+    window.scrollTo(0, isEventDetailRoute ? 0 : listScrollY.current);
+  }, [isEventDetailRoute]);
 
   useEffect(() => {
     if (activeTab !== "my-events" || !shouldScrollToQuickCreation) return;
@@ -427,6 +442,7 @@ const EventsPage: React.FC = () => {
   }, [events, searchTerm, selectedCategory]);
 
   const featuredEvents = filteredEvents.filter((event) => event.featured);
+  const sharedEvent = sharedEventLookup?.event ?? null;
   const getEvent = (eventId: string) => [...events, ...linkedEvents, ...bookedEvents, ...(sharedEvent ? [sharedEvent] : [])].find((event) => event.id === eventId);
   const getTotalEventItems = () => Object.values(eventCart).reduce((total, count) => total + count, 0);
 
@@ -564,7 +580,7 @@ const EventsPage: React.FC = () => {
   };
 
   const eventShareUrl = shareEventTarget?.share_token && !shareEventTarget.is_private
-    ? new URL(`/events?event=${encodeURIComponent(shareEventTarget.share_token)}`, window.location.origin).toString()
+    ? new URL(`/events/${encodeURIComponent(shareEventTarget.share_token)}`, window.location.origin).toString()
     : null;
 
   const shareWithDevice = async () => {
@@ -601,7 +617,6 @@ const EventsPage: React.FC = () => {
   const bookEvent = (event: SpecialEvent, invitationId: string | null = null) => {
     if (invitationId) setActiveInvitationBookingId(invitationId);
     else setActiveInvitationBookingId(null);
-    setSelectedEvent(event.id);
     setEventCart({ [event.id]: 1 });
     setShowCheckout(true);
   };
@@ -877,9 +892,53 @@ const EventsPage: React.FC = () => {
     clearEventCart();
     setShowCheckout(false);
     setActiveTab("my-tickets");
+    if (isEventDetailRoute) navigate("/events", { replace: true });
     const { data: authData } = await supabase.auth.getUser();
     if (authData.user) await loadUserData(authData.user.id);
     await loadEvents();
+  };
+
+  const openEventDetail = (event: SpecialEvent) => {
+    if (!event.share_token) return;
+    listScrollY.current = window.scrollY;
+    navigate(`/events/${encodeURIComponent(event.share_token)}`, { state: { fromEventList: true } });
+  };
+
+  const goBackToEvents = () => {
+    if ((location.state as { fromEventList?: boolean } | null)?.fromEventList) navigate(-1);
+    else navigate("/events");
+  };
+
+  const renderEventDetail = () => {
+    const lookup = sharedEventLookup?.token === shareToken ? sharedEventLookup : null;
+    const event = lookup?.event ?? null;
+    return (
+      <div className="container mx-auto px-4 py-8">
+        <div className="mx-auto max-w-4xl">
+          <Button variant="outline" className="mb-6" onClick={goBackToEvents}><ArrowLeft className="mr-2 h-4 w-4" />Back to events</Button>
+          {!lookup && <div className="rounded-lg bg-white p-10 text-center text-gray-600">Loading event...</div>}
+          {lookup && !event && <div className="rounded-lg bg-white p-10 text-center text-gray-600">This event is no longer available.</div>}
+          {event && (
+            <div className="bg-white rounded-lg shadow-md p-6">
+              {event.image_url && <img src={event.image_url} alt={event.title} className="mb-5 max-h-96 w-full rounded-lg object-cover" />}
+              <Badge variant="outline" className="mb-2">{event.category || "Experience"}</Badge>
+              <h1 className="text-3xl font-bold text-sheraton-navy">{event.title}</h1>
+              <p className="mt-3 text-gray-600">{event.description}</p>
+              <div className="mt-4 flex flex-wrap gap-4 text-sm text-gray-600">
+                <span><Calendar className="inline h-4 w-4 mr-1" />{formatEventDate(event.starts_at, event.timezone)}</span>
+                <span><MapPin className="inline h-4 w-4 mr-1" />{event.location}</span>
+                <span><Users className="inline h-4 w-4 mr-1" />{Math.max(event.capacity - event.attendees_count, 0)} places remaining</span>
+                <span>Entry: {formatEntry(event.price, event.currency)}</span>
+              </div>
+              <div className="mt-5 flex flex-wrap gap-2">
+                <Button className="bg-sheraton-gold hover:bg-sheraton-gold/90 text-sheraton-navy" onClick={() => bookEvent(event)}>Reserve place</Button>
+                <Button variant="outline" onClick={() => shareEvent(event)}><Share2 className="mr-2 h-4 w-4" />Share event</Button>
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+    );
   };
 
   const renderEventCard = (event: SpecialEvent, featured = false) => {
@@ -906,7 +965,7 @@ const EventsPage: React.FC = () => {
               {(canManageEvents || operationalEventIds.has(event.id)) && <Button variant="outline" size="sm" onClick={() => navigate(`/events/operations/${event.id}`)}>Operations</Button>}
               {!event.is_private && <Button variant="outline" size="sm" onClick={() => void shareEvent(event)} aria-label="Share event"><Share2 className="h-4 w-4" /></Button>}
               <Button variant="outline" size="sm" onClick={() => void toggleFavorite(event.id)} aria-label={isFavorite ? "Remove saved event" : "Save event"}><Heart className={`h-4 w-4 ${isFavorite ? "fill-sheraton-gold text-sheraton-gold" : ""}`} /></Button>
-              <Button variant={featured ? "default" : "outline"} size="sm" className={featured ? "bg-sheraton-gold hover:bg-sheraton-gold/90 text-sheraton-navy" : ""} onClick={() => { setSelectedEvent(event.id); if (featured) bookEvent(event); }}>{featured ? "Book Now" : "Details"}</Button>
+              <Button variant={featured ? "default" : "outline"} size="sm" className={featured ? "bg-sheraton-gold hover:bg-sheraton-gold/90 text-sheraton-navy" : ""} onClick={() => openEventDetail(event)}>Details</Button>
             </div>
           </div>
           {featured && remaining > 0 && remaining <= 5 && <p className="mt-3 text-xs text-amber-700">Only {remaining} places remaining</p>}
@@ -927,7 +986,6 @@ const EventsPage: React.FC = () => {
       {!isLoading && !errorMessage && !filteredEvents.length && <div className="rounded-lg bg-white p-10 text-center text-gray-600">No upcoming events match your search.</div>}
       {!isLoading && !errorMessage && featuredEvents.length > 0 && <div className="mb-8"><h3 className="text-xl font-semibold mb-4 text-sheraton-navy">Featured Events</h3><div className="grid md:grid-cols-2 gap-6">{featuredEvents.map((event) => renderEventCard(event, true))}</div></div>}
       {!isLoading && !errorMessage && filteredEvents.length > 0 && <div><h3 className="text-xl font-semibold mb-4 text-sheraton-navy">All Events</h3><div className="grid md:grid-cols-3 gap-4">{filteredEvents.map((event) => renderEventCard(event))}</div></div>}
-      {selectedEvent && getEvent(selectedEvent) && <div className="bg-white rounded-lg shadow-md p-6">{getEvent(selectedEvent)?.image_url && <img src={getEvent(selectedEvent)!.image_url!} alt={getEvent(selectedEvent)!.title} loading="lazy" className="mb-5 max-h-80 w-full rounded-lg object-cover" />}<div className="flex items-start justify-between gap-4"><div><Badge variant="outline" className="mb-2">{getEvent(selectedEvent)?.category || "Experience"}</Badge><h3 className="text-xl font-semibold text-sheraton-navy">{getEvent(selectedEvent)?.title}</h3><p className="mt-2 text-gray-600">{getEvent(selectedEvent)?.description}</p></div><Button variant="outline" onClick={() => setSelectedEvent(null)}>Close</Button></div><div className="mt-4 flex flex-wrap gap-4 text-sm text-gray-600"><span><Calendar className="inline h-4 w-4 mr-1" />{formatEventDate(getEvent(selectedEvent)!.starts_at, getEvent(selectedEvent)!.timezone)}</span><span><MapPin className="inline h-4 w-4 mr-1" />{getEvent(selectedEvent)?.location}</span><span><Users className="inline h-4 w-4 mr-1" />{Math.max(getEvent(selectedEvent)!.capacity - getEvent(selectedEvent)!.attendees_count, 0)} places remaining</span><span>Entry: {formatEntry(getEvent(selectedEvent)!.price, getEvent(selectedEvent)!.currency)}</span></div>{!getEvent(selectedEvent)?.is_private || (invitationInfo?.event_id === selectedEvent && invitationInfo.invitation_status === "accepted") ? <Button className="mt-5 bg-sheraton-gold hover:bg-sheraton-gold/90 text-sheraton-navy" onClick={() => { const event = getEvent(selectedEvent); if (event) bookEvent(event, invitationInfo?.event_id === event.id && invitationInfo.invitation_status === "accepted" ? invitationInfo.id : null); }}>Reserve place</Button> : <p className="mt-5 text-sm text-gray-600">Accept a private invitation to reserve a place.</p>}{!getEvent(selectedEvent)?.is_private && <Button variant="outline" className="ml-2 mt-5" onClick={() => { const event = getEvent(selectedEvent); if (event) shareEvent(event); }}><Share2 className="mr-2 h-4 w-4" />Share event</Button>}</div>}
     </div>
   );
 
@@ -979,7 +1037,7 @@ const EventsPage: React.FC = () => {
     { id: "planning", label: "Event Planning", content: renderPlanning },
   ];
 
-  return <div className="min-h-screen bg-gradient-to-br from-sheraton-cream via-white to-sheraton-pearl"><div className="container mx-auto px-4 py-8"><div className="text-center mb-8"><h1 className="text-4xl font-bold text-sheraton-navy mb-4">Hotel Events & Experiences</h1><p className="text-lg text-gray-600 max-w-2xl mx-auto">Discover upcoming hotel events, create memorable experiences, and connect with fellow guests.</p></div><div className="flex justify-center mb-8"><div className="grid grid-cols-2 gap-1 rounded-lg bg-white p-1 shadow-md md:flex">{tabs.map((tab) => <button key={tab.id} onClick={() => setActiveTab(tab.id)} className={`px-3 py-2 text-sm rounded-md font-medium transition-colors md:px-6 md:py-3 md:text-base ${activeTab === tab.id ? "bg-sheraton-gold text-sheraton-navy shadow-sm" : "text-gray-600 hover:text-sheraton-navy"}`}>{tab.label}</button>)}</div></div><div>{tabs.find((tab) => tab.id === activeTab)?.content()}</div>{getTotalEventItems() > 0 && <div className="fixed bottom-6 right-6 z-50"><div className="bg-sheraton-gold text-sheraton-navy rounded-lg shadow-lg p-4"><div className="flex items-center gap-4"><div className="relative"><Calendar className="h-6 w-6" /><Badge className="absolute -top-2 -right-2 bg-sheraton-navy text-sheraton-gold min-w-[20px] h-5 p-0 flex items-center justify-center text-xs">{getTotalEventItems()}</Badge></div><div><div className="font-semibold">{getTotalEventItems()} {getTotalEventItems() === 1 ? "Event" : "Events"}</div><div className="text-xs opacity-80">Ready to book</div></div><Button size="sm" variant="secondary" className="bg-sheraton-navy text-sheraton-gold hover:bg-sheraton-navy/90" onClick={() => { if (requireAuth()) setShowCheckout(true); }}>Checkout</Button></div></div></div>}<Dialog open={Boolean(shareEventTarget)} onOpenChange={(open) => { if (!open) setShareEventTarget(null); }}><DialogContent className="max-w-md"><DialogHeader><DialogTitle>Share {shareEventTarget?.title}</DialogTitle></DialogHeader>{eventShareUrl && shareEventTarget && <div className="space-y-4"><Input readOnly value={eventShareUrl} aria-label="Event sharing link" /><div className="grid grid-cols-2 gap-2"><Button onClick={() => void copyEventLink()}><Copy className="mr-2 h-4 w-4" />Copy link</Button><a className="inline-flex items-center justify-center rounded-md border px-4 py-2 text-sm font-medium" href={`mailto:?subject=${encodeURIComponent(`Join me at ${shareEventTarget.title}`)}&body=${encodeURIComponent(`Join me at ${shareEventTarget.title}: ${eventShareUrl}`)}`}><Mail className="mr-2 h-4 w-4" />Email</a><a className="inline-flex items-center justify-center rounded-md border px-4 py-2 text-sm font-medium" href={`https://wa.me/?text=${encodeURIComponent(`Join me at ${shareEventTarget.title}: ${eventShareUrl}`)}`} target="_blank" rel="noreferrer">WhatsApp</a><a className="inline-flex items-center justify-center rounded-md border px-4 py-2 text-sm font-medium" href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(eventShareUrl)}`} target="_blank" rel="noreferrer">Facebook</a><a className="inline-flex items-center justify-center rounded-md border px-4 py-2 text-sm font-medium" href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(eventShareUrl)}`} target="_blank" rel="noreferrer">LinkedIn</a><a className="inline-flex items-center justify-center rounded-md border px-4 py-2 text-sm font-medium" href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(`Join me at ${shareEventTarget.title}`)}&url=${encodeURIComponent(eventShareUrl)}`} target="_blank" rel="noreferrer">X</a>{typeof navigator !== "undefined" && navigator.share && <Button variant="outline" onClick={() => void shareWithDevice()}><Share2 className="mr-2 h-4 w-4" />More options</Button>}</div></div>}</DialogContent></Dialog><EventCheckoutModal isOpen={showCheckout} onClose={() => setShowCheckout(false)} cart={eventCart} events={[...events, ...linkedEvents, ...bookedEvents, ...(sharedEvent ? [sharedEvent] : [])]} onUpdateCart={updateEventCart} onRemoveFromCart={removeFromEventCart} onClearCart={clearEventCart} invitationId={activeInvitationBookingId} onBooked={() => void handleBooked()} /></div></div>;
+  return <div className="min-h-screen bg-gradient-to-br from-sheraton-cream via-white to-sheraton-pearl">{isEventDetailRoute && renderEventDetail()}<div className="container mx-auto px-4 py-8" hidden={isEventDetailRoute}><div className="text-center mb-8"><h1 className="text-4xl font-bold text-sheraton-navy mb-4">Hotel Events & Experiences</h1><p className="text-lg text-gray-600 max-w-2xl mx-auto">Discover upcoming hotel events, create memorable experiences, and connect with fellow guests.</p></div><div className="flex justify-center mb-8"><div className="grid grid-cols-2 gap-1 rounded-lg bg-white p-1 shadow-md md:flex">{tabs.map((tab) => <button key={tab.id} onClick={() => setActiveTab(tab.id)} className={`px-3 py-2 text-sm rounded-md font-medium transition-colors md:px-6 md:py-3 md:text-base ${activeTab === tab.id ? "bg-sheraton-gold text-sheraton-navy shadow-sm" : "text-gray-600 hover:text-sheraton-navy"}`}>{tab.label}</button>)}</div></div><div>{tabs.find((tab) => tab.id === activeTab)?.content()}</div>{getTotalEventItems() > 0 && <div className="fixed bottom-6 right-6 z-50"><div className="bg-sheraton-gold text-sheraton-navy rounded-lg shadow-lg p-4"><div className="flex items-center gap-4"><div className="relative"><Calendar className="h-6 w-6" /><Badge className="absolute -top-2 -right-2 bg-sheraton-navy text-sheraton-gold min-w-[20px] h-5 p-0 flex items-center justify-center text-xs">{getTotalEventItems()}</Badge></div><div><div className="font-semibold">{getTotalEventItems()} {getTotalEventItems() === 1 ? "Event" : "Events"}</div><div className="text-xs opacity-80">Ready to book</div></div><Button size="sm" variant="secondary" className="bg-sheraton-navy text-sheraton-gold hover:bg-sheraton-navy/90" onClick={() => { if (requireAuth()) setShowCheckout(true); }}>Checkout</Button></div></div></div>}<Dialog open={Boolean(shareEventTarget)} onOpenChange={(open) => { if (!open) setShareEventTarget(null); }}><DialogContent className="max-w-md"><DialogHeader><DialogTitle>Share {shareEventTarget?.title}</DialogTitle></DialogHeader>{eventShareUrl && shareEventTarget && <div className="space-y-4"><Input readOnly value={eventShareUrl} aria-label="Event sharing link" /><div className="grid grid-cols-2 gap-2"><Button onClick={() => void copyEventLink()}><Copy className="mr-2 h-4 w-4" />Copy link</Button><a className="inline-flex items-center justify-center rounded-md border px-4 py-2 text-sm font-medium" href={`mailto:?subject=${encodeURIComponent(`Join me at ${shareEventTarget.title}`)}&body=${encodeURIComponent(`Join me at ${shareEventTarget.title}: ${eventShareUrl}`)}`}><Mail className="mr-2 h-4 w-4" />Email</a><a className="inline-flex items-center justify-center rounded-md border px-4 py-2 text-sm font-medium" href={`https://wa.me/?text=${encodeURIComponent(`Join me at ${shareEventTarget.title}: ${eventShareUrl}`)}`} target="_blank" rel="noreferrer">WhatsApp</a><a className="inline-flex items-center justify-center rounded-md border px-4 py-2 text-sm font-medium" href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(eventShareUrl)}`} target="_blank" rel="noreferrer">Facebook</a><a className="inline-flex items-center justify-center rounded-md border px-4 py-2 text-sm font-medium" href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(eventShareUrl)}`} target="_blank" rel="noreferrer">LinkedIn</a><a className="inline-flex items-center justify-center rounded-md border px-4 py-2 text-sm font-medium" href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(`Join me at ${shareEventTarget.title}`)}&url=${encodeURIComponent(eventShareUrl)}`} target="_blank" rel="noreferrer">X</a>{typeof navigator !== "undefined" && navigator.share && <Button variant="outline" onClick={() => void shareWithDevice()}><Share2 className="mr-2 h-4 w-4" />More options</Button>}</div></div>}</DialogContent></Dialog><EventCheckoutModal isOpen={showCheckout} onClose={() => setShowCheckout(false)} cart={eventCart} events={[...events, ...linkedEvents, ...bookedEvents, ...(sharedEvent ? [sharedEvent] : [])]} onUpdateCart={updateEventCart} onRemoveFromCart={removeFromEventCart} onClearCart={clearEventCart} invitationId={activeInvitationBookingId} onBooked={() => void handleBooked()} /></div></div>;
 };
 
 export default EventsPage;
