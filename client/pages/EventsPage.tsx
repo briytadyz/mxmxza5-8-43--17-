@@ -180,6 +180,8 @@ const postTenantEventProposal = async (path: string, body: Record<string, unknow
   return result;
 };
 
+type EventDetailState = { fromEventList?: boolean; event?: SpecialEvent };
+
 const EventsPage: React.FC = () => {
   const { tenant, loading: tenantLoading } = useHotelTenant();
   const navigate = useNavigate();
@@ -189,6 +191,7 @@ const EventsPage: React.FC = () => {
   const legacySharedEventToken = searchParams.get("event");
   const { shareToken } = useParams();
   const location = useLocation();
+  const detailEvent = (location.state as EventDetailState | null)?.event ?? null;
   const isEventDetailRoute = Boolean(shareToken);
   const { uploadFile, isUploading } = useFileUpload();
   const [activeTab, setActiveTab] = useState(searchParams.get("tab") || (searchParams.has("invite") || searchParams.has("invitationId") ? "my-events" : "browse"));
@@ -369,7 +372,7 @@ const EventsPage: React.FC = () => {
   }, [invitationToken, invitationId, currentUserId]);
 
   useEffect(() => {
-    if (!shareToken) return;
+    if (!shareToken || detailEvent?.share_token === shareToken) return;
     let active = true;
     const loadSharedEvent = async () => {
       const { data, error } = await supabase.rpc("get_special_event_by_share_token", { target_share_token: shareToken });
@@ -901,7 +904,7 @@ const EventsPage: React.FC = () => {
   const openEventDetail = (event: SpecialEvent) => {
     if (!event.share_token) return;
     listScrollY.current = window.scrollY;
-    navigate(`/events/${encodeURIComponent(event.share_token)}`, { state: { fromEventList: true } });
+    navigate(`/events/${encodeURIComponent(event.share_token)}`, { state: { fromEventList: true, event } });
   };
 
   const goBackToEvents = () => {
@@ -911,13 +914,14 @@ const EventsPage: React.FC = () => {
 
   const renderEventDetail = () => {
     const lookup = sharedEventLookup?.token === shareToken ? sharedEventLookup : null;
-    const event = lookup?.event ?? null;
+    const event = detailEvent?.share_token === shareToken ? detailEvent : lookup?.event ?? null;
+    const isResolved = event !== null || lookup !== null;
     return (
       <div className="container mx-auto px-4 py-8">
         <div className="mx-auto max-w-4xl">
           <Button variant="outline" className="mb-6" onClick={goBackToEvents}><ArrowLeft className="mr-2 h-4 w-4" />Back to events</Button>
-          {!lookup && <div className="rounded-lg bg-white p-10 text-center text-gray-600">Loading event...</div>}
-          {lookup && !event && <div className="rounded-lg bg-white p-10 text-center text-gray-600">This event is no longer available.</div>}
+          {!isResolved && <div className="rounded-lg bg-white p-10 text-center text-gray-600">Loading event...</div>}
+          {isResolved && !event && <div className="rounded-lg bg-white p-10 text-center text-gray-600">This event is no longer available.</div>}
           {event && (
             <div className="bg-white rounded-lg shadow-md p-6">
               {event.image_url && <img src={event.image_url} alt={event.title} className="mb-5 max-h-96 w-full rounded-lg object-cover" />}
