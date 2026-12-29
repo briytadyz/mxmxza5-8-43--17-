@@ -27,6 +27,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from "../components/
 import EventCheckoutModal from "../components/events/EventCheckoutModal";
 import TicketQr from "../components/events/TicketQr";
 import { useFileUpload } from "../hooks/useFileUpload";
+import { copyText } from "../lib/clipboard";
 import { supabase } from "../lib/supabase";
 import { useHotelTenant } from "../lib/hotelTenant";
 import {
@@ -614,23 +615,15 @@ const EventsPage: React.FC = () => {
 
   const copyEventLink = async () => {
     if (!eventShareUrl) return;
-    try {
-      await navigator.clipboard.writeText(eventShareUrl);
-      setNotice("Event link copied.");
-    } catch {
-      setNotice("We could not copy this event link.");
-    }
+    const copied = await copyText(eventShareUrl);
+    setNotice(copied ? "Event link copied." : "We could not copy this event link.");
   };
 
   const copyInviteLink = async (planId: string) => {
     const link = createdInviteLinks[planId];
     if (!link) return;
-    try {
-      await navigator.clipboard.writeText(link);
-      setNotice("Invitation link copied.");
-    } catch {
-      setNotice("We could not copy the invitation link.");
-    }
+    const copied = await copyText(link);
+    setNotice(copied ? "Invitation link copied." : "We could not copy the invitation link.");
   };
 
   const bookEvent = (event: SpecialEvent, invitationId: string | null = null) => {
