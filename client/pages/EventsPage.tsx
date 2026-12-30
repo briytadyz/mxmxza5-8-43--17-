@@ -960,7 +960,7 @@ const EventsPage: React.FC = () => {
           {!needsSignIn && isResolved && !event && <div className="rounded-lg bg-card p-10 text-center text-muted-foreground">This event is no longer available.</div>}
           {event && (
             <div className="bg-card rounded-lg shadow-md p-6">
-              {event.image_url && <img src={event.image_url} alt={event.title} className="mb-5 max-h-96 w-full rounded-lg object-cover" />}
+              {event.image_url && <img src={event.image_url} alt={event.title} className="mb-5 w-full rounded-lg" />}
               <Badge variant="outline" className="mb-2">{invitation ? "Private event invitation" : event.category || "Experience"}</Badge>
               <h1 className="text-3xl font-bold text-sheraton-navy-text">{event.title}</h1>
               <p className="mt-3 text-muted-foreground">{event.description}</p>
@@ -995,7 +995,12 @@ const EventsPage: React.FC = () => {
     return (
       <div key={event.id} className={featured ? "relative bg-card rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow" : "bg-card rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow"}>
         {featured && <div className="absolute top-4 right-4 z-10"><Badge className="bg-sheraton-gold text-sheraton-gold-foreground">Featured</Badge></div>}
-        {event.image_url ? <img src={event.image_url} alt={event.title} loading="lazy" className={featured ? "h-48 w-full object-cover" : "h-40 w-full object-cover"} /> : <div className={featured ? "h-48 bg-gradient-to-br from-sheraton-cream to-sheraton-pearl flex items-center justify-center" : "h-40 bg-gradient-to-br from-sheraton-cream to-sheraton-pearl flex items-center justify-center"}><Award className={featured ? "h-16 w-16 text-sheraton-gold-text" : "h-12 w-12 text-sheraton-gold-text"} /></div>}
+        {event.image_url ? (
+          <div className={`relative overflow-hidden ${featured ? "h-48" : "h-40"}`}>
+            <img src={event.image_url} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full scale-110 object-cover opacity-60 blur-xl" />
+            <img src={event.image_url} alt={event.title} loading="lazy" className="relative h-full w-full object-contain" />
+          </div>
+        ) : <div className={featured ? "h-48 bg-gradient-to-br from-sheraton-cream to-sheraton-pearl flex items-center justify-center" : "h-40 bg-gradient-to-br from-sheraton-cream to-sheraton-pearl flex items-center justify-center"}><Award className={featured ? "h-16 w-16 text-sheraton-gold-text" : "h-12 w-12 text-sheraton-gold-text"} /></div>}
         <div className={featured ? "p-6" : "p-4"}>
           {featured ? (
             <div className="flex items-center gap-2 mb-2"><Star className="h-4 w-4 text-yellow-500 fill-current" /><span className="text-sm text-muted-foreground">{event.rating.toFixed(1)}</span><span className="text-sm text-muted-foreground">• {event.host_name || tenant?.name || "Hotel"}</span></div>
