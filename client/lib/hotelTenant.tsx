@@ -53,11 +53,21 @@ const readCachedTenant = (): HotelTenant | null => {
   }
 };
 
+const readablePrimaryForeground = (hex: string) => {
+  const normalized = hex.replace("#", "");
+  const [red, green, blue] = [0, 2, 4].map((index) => {
+    const channel = parseInt(normalized.slice(index, index + 2), 16) / 255;
+    return channel <= 0.03928 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
+  });
+  const luminance = 0.2126 * red + 0.7152 * green + 0.0722 * blue;
+  return luminance > 0.179 ? "0 0% 9%" : "0 0% 98%";
+};
+
 const tenantThemeVariables = (tenant: HotelTenant) => {
   const primary = tenant.primaryColor ? hexToHsl(tenant.primaryColor) : null;
   const accent = tenant.accentColor ? hexToHsl(tenant.accentColor) : null;
   const variables: Record<string, string> = {};
-  if (primary) Object.assign(variables, { "--primary": primary, "--ring": primary, "--sheraton-navy": primary, "--sheraton-navy-light": primary });
+  if (primary && tenant.primaryColor) Object.assign(variables, { "--primary": primary, "--primary-foreground": readablePrimaryForeground(tenant.primaryColor), "--ring": primary, "--sheraton-navy": primary, "--sheraton-navy-light": primary });
   if (accent) Object.assign(variables, { "--sheraton-gold": accent, "--sheraton-gold-light": accent, "--sheraton-gold-dark": accent });
   return variables;
 };
