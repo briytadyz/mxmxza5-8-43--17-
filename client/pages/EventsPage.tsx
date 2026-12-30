@@ -961,13 +961,13 @@ const EventsPage: React.FC = () => {
           {event && (
             <div className="bg-card rounded-lg shadow-md p-6">
               {event.image_url && <img src={event.image_url} alt={event.title} className="mb-5 w-full rounded-lg" />}
-              <Badge variant="outline" className="mb-2">{invitation ? "Private event invitation" : event.category || "Experience"}</Badge>
+              <Badge variant="outline" className="mb-2 border-sheraton-gold/50 bg-sheraton-gold/10 text-sheraton-navy-text">{invitation ? "Private event invitation" : event.category || "Experience"}</Badge>
               <h1 className="text-3xl font-bold text-sheraton-navy-text">{event.title}</h1>
               <p className="mt-3 text-muted-foreground">{event.description}</p>
               <div className="mt-4 flex flex-wrap gap-4 text-sm text-muted-foreground">
-                <span><Calendar className="inline h-4 w-4 mr-1" />{formatEventDate(event.starts_at, event.timezone)}</span>
-                <span><MapPin className="inline h-4 w-4 mr-1" />{event.location}</span>
-                <span><Users className="inline h-4 w-4 mr-1" />{Math.max(event.capacity - event.attendees_count, 0)} places remaining</span>
+                <span><Calendar className="inline h-4 w-4 mr-1 text-sheraton-gold-text" />{formatEventDate(event.starts_at, event.timezone)}</span>
+                <span><MapPin className="inline h-4 w-4 mr-1 text-sheraton-gold-text" />{event.location}</span>
+                <span><Users className="inline h-4 w-4 mr-1 text-sheraton-gold-text" />{Math.max(event.capacity - event.attendees_count, 0)} places remaining</span>
                 <span>Entry: {formatEntry(event.price, event.currency)}</span>
               </div>
               <div className="mt-5 flex flex-wrap gap-2">
