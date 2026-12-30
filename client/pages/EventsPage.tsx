@@ -1008,9 +1008,9 @@ const EventsPage: React.FC = () => {
           <h4 className="font-semibold text-sheraton-navy-text mb-2 line-clamp-2 min-h-[3rem]">{event.title}</h4>
           {featured && <p className="text-muted-foreground text-sm mb-3 line-clamp-2 min-h-[2.5rem]">{event.description}</p>}
           <div className="space-y-2 mb-4">
-            <div className="flex items-center text-sm text-muted-foreground"><Calendar className="h-4 w-4 mr-2" />{formatEventDate(event.starts_at, event.timezone)}</div>
-            <div className="flex items-center justify-between gap-2 text-sm text-muted-foreground"><div className="flex items-center"><MapPin className="h-4 w-4 mr-2" />{event.location}</div>{!featured && <Badge variant="outline" className="shrink-0">{event.category || "Experience"}</Badge>}</div>
-            {featured && <div className="flex items-center text-sm text-muted-foreground"><Users className="h-4 w-4 mr-2" />{event.attendees_count}/{event.capacity} attending</div>}
+            <div className="flex items-center text-sm text-muted-foreground"><Calendar className="h-4 w-4 mr-2 shrink-0 text-sheraton-gold-text" />{formatEventDate(event.starts_at, event.timezone)}</div>
+            <div className="flex items-center justify-between gap-2 text-sm text-muted-foreground"><div className="flex items-center"><MapPin className="h-4 w-4 mr-2 shrink-0 text-sheraton-gold-text" />{event.location}</div>{!featured && <Badge variant="outline" className="shrink-0 border-sheraton-gold/50 bg-sheraton-gold/10 text-sheraton-navy-text">{event.category || "Experience"}</Badge>}</div>
+            {featured && <div className="flex items-center text-sm text-muted-foreground"><Users className="h-4 w-4 mr-2 shrink-0 text-sheraton-gold-text" />{event.attendees_count}/{event.capacity} attending</div>}
           </div>
           <div className="mt-auto flex items-center justify-between">
             <span className={featured ? "text-lg font-semibold text-sheraton-navy-text" : "font-semibold text-sheraton-navy-text"}>{formatEntry(event.price, event.currency)}</span>
