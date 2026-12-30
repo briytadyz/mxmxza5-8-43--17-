@@ -233,7 +233,7 @@ const OffersPage: React.FC = () => {
         <div className="text-center mb-8">
           <div className="flex items-center justify-center space-x-3 mb-4">
             <Crown className="h-10 w-10 text-sheraton-gold" />
-            <h1 className="text-4xl font-bold text-sheraton-navy">
+            <h1 className="text-4xl font-bold text-sheraton-navy-text">
               Special Offers
             </h1>
           </div>
@@ -250,7 +250,7 @@ const OffersPage: React.FC = () => {
               <div className="flex items-center space-x-4 mb-4 md:mb-0">
                 <div className="text-6xl">🎉</div>
                 <div>
-                  <h3 className="text-2xl font-bold text-sheraton-navy mb-2">
+                  <h3 className="text-2xl font-bold text-sheraton-navy-text mb-2">
                     Limited Time Flash Sale!
                   </h3>
                   <p className="text-gray-700">
@@ -317,7 +317,7 @@ const OffersPage: React.FC = () => {
                     <div className="flex items-center space-x-3">
                       <span className="text-4xl">{offer.image}</span>
                       <div>
-                        <h3 className="font-bold text-sheraton-navy mb-1">
+                        <h3 className="font-bold text-sheraton-navy-text mb-1">
                           {offer.title}
                         </h3>
                         <Badge
@@ -354,7 +354,7 @@ const OffersPage: React.FC = () => {
                         <div className="text-xs text-gray-500 mb-1">
                           Promo Code:
                         </div>
-                        <div className="font-mono font-bold text-sheraton-navy">
+                        <div className="font-mono font-bold text-sheraton-navy-text">
                           {offer.code}
                         </div>
                       </div>
@@ -405,7 +405,7 @@ const OffersPage: React.FC = () => {
                   {/* Terms Preview */}
                   <div className="mb-4">
                     <details className="text-sm">
-                      <summary className="cursor-pointer text-gray-600 hover:text-sheraton-navy">
+                      <summary className="cursor-pointer text-gray-600 hover:text-sheraton-navy-text">
                         Terms & Conditions
                       </summary>
                       <ul className="mt-2 space-y-1 text-xs text-gray-500">
@@ -505,33 +505,33 @@ const OffersPage: React.FC = () => {
           <Card>
             <CardContent className="p-6 text-center">
               <Phone className="h-8 w-8 text-sheraton-gold mx-auto mb-3" />
-              <h4 className="font-semibold text-sheraton-navy mb-2">
+              <h4 className="font-semibold text-sheraton-navy-text mb-2">
                 Call for Exclusive Deals
               </h4>
               <p className="text-sm text-gray-600 mb-3">
                 Speak with our reservations team for personalized offers
               </p>
-              <p className="font-mono text-sheraton-navy">{tenant?.contactPhone || "Coming soon"}</p>
+              <p className="font-mono text-sheraton-navy-text">{tenant?.contactPhone || "Coming soon"}</p>
             </CardContent>
           </Card>
 
           <Card>
             <CardContent className="p-6 text-center">
               <Mail className="h-8 w-8 text-sheraton-gold mx-auto mb-3" />
-              <h4 className="font-semibold text-sheraton-navy mb-2">
+              <h4 className="font-semibold text-sheraton-navy-text mb-2">
                 Email Updates
               </h4>
               <p className="text-sm text-gray-600 mb-3">
                 Get weekly offers delivered to your inbox
               </p>
-              <p className="font-mono text-sheraton-navy">{tenant?.contactEmail || "Coming soon"}</p>
+              <p className="font-mono text-sheraton-navy-text">{tenant?.contactEmail || "Coming soon"}</p>
             </CardContent>
           </Card>
 
           <Card>
             <CardContent className="p-6 text-center">
               <Crown className="h-8 w-8 text-sheraton-gold mx-auto mb-3" />
-              <h4 className="font-semibold text-sheraton-navy mb-2">
+              <h4 className="font-semibold text-sheraton-navy-text mb-2">
                 Loyalty Benefits
               </h4>
               <p className="text-sm text-gray-600 mb-3">
@@ -541,7 +541,7 @@ const OffersPage: React.FC = () => {
                 <Button
                   variant="outline"
                   size="sm"
-                  className="border-sheraton-gold text-sheraton-navy"
+                  className="border-sheraton-gold text-sheraton-navy-text"
                 >
                   Join Now
                 </Button>

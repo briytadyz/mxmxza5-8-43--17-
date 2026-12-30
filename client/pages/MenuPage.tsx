@@ -88,7 +88,7 @@ const MenuSpecialOffer = () => {
           <div className="flex items-center gap-4">
             <div className="text-4xl">{offer.emoji || ""}</div>
             <div>
-              <h3 className="text-xl font-bold text-sheraton-navy">{offer.title}</h3>
+              <h3 className="text-xl font-bold text-sheraton-navy-text">{offer.title}</h3>
               <p className="text-muted-foreground">{offer.description}</p>
             </div>
           </div>
@@ -425,7 +425,7 @@ const MenuPage = () => {
               Digital Menu - Always Fresh
             </Badge>
           </div>
-          <h1 className="text-4xl md:text-5xl font-bold text-sheraton-navy mb-4">
+          <h1 className="text-4xl md:text-5xl font-bold text-sheraton-navy-text mb-4">
             {tenant?.name || "Hotel"} Menu
           </h1>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
@@ -444,10 +444,10 @@ const MenuPage = () => {
 
         <MenuSpecialOffer />
 
-        {resumableOrder && <Card className="mb-6 border-sheraton-gold/40 bg-sheraton-gold/5"><CardContent className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between"><div><p className="font-semibold text-sheraton-navy">Unfinished order {resumableOrder.orderNumber}</p><p className="text-sm text-muted-foreground">Your menu is ready to browse. Resume payment whenever you’re ready.</p></div><Button className="sheraton-gradient text-sheraton-gold-foreground" onClick={() => { setResumeCart(resumableOrder.cart); setShowCheckoutPage(true); }}>Resume Order</Button></CardContent></Card>}
+        {resumableOrder && <Card className="mb-6 border-sheraton-gold/40 bg-sheraton-gold/5"><CardContent className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between"><div><p className="font-semibold text-sheraton-navy-text">Unfinished order {resumableOrder.orderNumber}</p><p className="text-sm text-muted-foreground">Your menu is ready to browse. Resume payment whenever you’re ready.</p></div><Button className="sheraton-gradient text-sheraton-gold-foreground" onClick={() => { setResumeCart(resumableOrder.cart); setShowCheckoutPage(true); }}>Resume Order</Button></CardContent></Card>}
 
         <section aria-labelledby="menu-categories-heading" className="mb-8 lg:hidden">
-          <h2 id="menu-categories-heading" className="mb-4 flex items-center justify-center gap-2 text-lg font-semibold text-sheraton-navy">
+          <h2 id="menu-categories-heading" className="mb-4 flex items-center justify-center gap-2 text-lg font-semibold text-sheraton-navy-text">
             <Filter className="h-5 w-5 text-sheraton-gold" />
             Categories
           </h2>
@@ -672,7 +672,7 @@ const MenuPage = () => {
                               <div className="min-w-0">
                                 <div className="mb-1 flex flex-wrap items-start gap-2">
                                   {(!isVideoItem || !isMobilePortraitVideo) && (
-                                    <h3 className="break-words text-lg font-bold text-sheraton-navy md:text-xl">
+                                    <h3 className="break-words text-lg font-bold text-sheraton-navy-text md:text-xl">
                                       {item.name}
                                     </h3>
                                   )}
@@ -731,7 +731,7 @@ const MenuPage = () => {
                                     {formatPrice(item.originalPrice, item.currency)}
                                   </span>
                                 )}
-                                <span className="text-2xl font-bold text-sheraton-navy" aria-label={`Current price ${formatPrice(item.price, item.currency)}`}>
+                                <span className="text-2xl font-bold text-sheraton-navy-text" aria-label={`Current price ${formatPrice(item.price, item.currency)}`}>
                                   {formatPrice(item.price, item.currency)}
                                 </span>
                                 {discountPercent > 0 && (
@@ -888,7 +888,7 @@ const MenuPage = () => {
                 <div className="flex items-center justify-between gap-2 md:gap-4">
                   <div className="relative">
                     <ShoppingCart className="h-6 w-6" />
-                    <Badge className="absolute -top-2 -right-2 bg-white text-sheraton-navy min-w-[20px] h-5 p-0 flex items-center justify-center text-xs">
+                    <Badge className="absolute -top-2 -right-2 bg-white text-sheraton-navy-text min-w-[20px] h-5 p-0 flex items-center justify-center text-xs">
                       {getTotalItems()}
                     </Badge>
                   </div>
@@ -901,7 +901,7 @@ const MenuPage = () => {
                   <Button
                     variant="secondary"
                     size="sm"
-                    className="bg-white text-sheraton-navy hover:bg-white/90"
+                    className="bg-white text-sheraton-navy-text hover:bg-white/90"
                     onClick={() => setShowCheckoutPage(true)}
                   >
                     Order Now

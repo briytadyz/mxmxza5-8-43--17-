@@ -36,7 +36,7 @@ const EvidenceGallery: React.FC<EvidenceGalleryProps> = ({ evidenceSubmissions }
         {/* Images Section */}
         {images.length > 0 && (
           <div>
-            <h4 className="text-md font-semibold text-sheraton-navy mb-4">📷 Photos</h4>
+            <h4 className="text-md font-semibold text-sheraton-navy-text mb-4">📷 Photos</h4>
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
               {images.map((evidence, idx) => {
                 const globalIdx = evidenceSubmissions.indexOf(evidence);
@@ -61,7 +61,7 @@ const EvidenceGallery: React.FC<EvidenceGalleryProps> = ({ evidenceSubmissions }
         {/* Videos Section */}
         {videos.length > 0 && (
           <div>
-            <h4 className="text-md font-semibold text-sheraton-navy mb-4">🎥 Videos</h4>
+            <h4 className="text-md font-semibold text-sheraton-navy-text mb-4">🎥 Videos</h4>
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
               {videos.map((evidence) => {
                 const globalIdx = evidenceSubmissions.indexOf(evidence);
@@ -90,7 +90,7 @@ const EvidenceGallery: React.FC<EvidenceGalleryProps> = ({ evidenceSubmissions }
         {/* Documents Section */}
         {documents.length > 0 && (
           <div>
-            <h4 className="text-md font-semibold text-sheraton-navy mb-4">📄 Documents</h4>
+            <h4 className="text-md font-semibold text-sheraton-navy-text mb-4">📄 Documents</h4>
             <div className="space-y-2">
               {documents.map((evidence, idx) => {
                 const globalIdx = evidenceSubmissions.indexOf(evidence);

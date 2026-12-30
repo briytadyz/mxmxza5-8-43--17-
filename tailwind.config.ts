@@ -65,6 +65,7 @@ export default {
           navy: "hsl(var(--sheraton-navy))",
           "navy-foreground": "hsl(var(--sheraton-navy-foreground))",
           "navy-light": "hsl(var(--sheraton-navy-light))",
+          "navy-text": "hsl(var(--sheraton-navy-text))",
           cream: "hsl(var(--sheraton-cream))",
           pearl: "hsl(var(--sheraton-pearl))",
         },

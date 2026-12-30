@@ -33,7 +33,7 @@ const PlaceholderPage = ({ section }: PlaceholderPageProps) => {
               <Crown className="h-16 w-16 text-sheraton-gold" />
             </div>
 
-            <h1 className="text-4xl md:text-5xl font-bold text-sheraton-navy mb-6">
+            <h1 className="text-4xl md:text-5xl font-bold text-sheraton-navy-text mb-6">
               {section}
             </h1>
 
@@ -55,7 +55,7 @@ const PlaceholderPage = ({ section }: PlaceholderPageProps) => {
             <Card className="border-sheraton-gold border-2">
               <CardHeader className="text-center">
                 <Crown className="h-8 w-8 text-sheraton-gold mx-auto mb-2" />
-                <CardTitle className="text-sheraton-navy">
+                <CardTitle className="text-sheraton-navy-text">
                   Premium Quality
                 </CardTitle>
               </CardHeader>
@@ -69,7 +69,7 @@ const PlaceholderPage = ({ section }: PlaceholderPageProps) => {
             <Card className="border-sheraton-gold border-2">
               <CardHeader className="text-center">
                 <Bell className="h-8 w-8 text-sheraton-gold mx-auto mb-2" />
-                <CardTitle className="text-sheraton-navy">
+                <CardTitle className="text-sheraton-navy-text">
                   Smart Notifications
                 </CardTitle>
               </CardHeader>
@@ -83,7 +83,7 @@ const PlaceholderPage = ({ section }: PlaceholderPageProps) => {
             <Card className="border-sheraton-gold border-2">
               <CardHeader className="text-center">
                 <MessageCircle className="h-8 w-8 text-sheraton-gold mx-auto mb-2" />
-                <CardTitle className="text-sheraton-navy">
+                <CardTitle className="text-sheraton-navy-text">
                   Personal Touch
                 </CardTitle>
               </CardHeader>
@@ -97,7 +97,7 @@ const PlaceholderPage = ({ section }: PlaceholderPageProps) => {
 
           {/* Call to Action */}
           <div className="bg-white rounded-2xl p-8 luxury-shadow">
-            <h3 className="text-2xl font-bold text-sheraton-navy mb-4">
+            <h3 className="text-2xl font-bold text-sheraton-navy-text mb-4">
               Stay Updated on {section}
             </h3>
             <p className="text-muted-foreground mb-6">

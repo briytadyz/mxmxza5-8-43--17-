@@ -342,7 +342,7 @@ const ProfilePage = () => {
             </Badge>
           </div>
           {userData.firstName && (
-            <h1 className="text-4xl md:text-5xl font-bold text-sheraton-navy mb-4">
+            <h1 className="text-4xl md:text-5xl font-bold text-sheraton-navy-text mb-4">
               Welcome back, {userData.firstName}!
             </h1>
           )}
@@ -432,7 +432,7 @@ const ProfilePage = () => {
                       <Camera className="h-4 w-4" />
                     </Button>
                   </div>
-                  <CardTitle className="text-sheraton-navy">
+                  <CardTitle className="text-sheraton-navy-text">
                     {userData.firstName} {userData.lastName}
                   </CardTitle>
                   <Badge className="sheraton-gradient text-sheraton-gold-foreground">
@@ -594,7 +594,7 @@ const ProfilePage = () => {
 
                   {/* Current Offers */}
                   <div className="space-y-3">
-                    <h3 className="font-semibold text-sheraton-navy">
+                    <h3 className="font-semibold text-sheraton-navy-text">
                       Exclusive Offers For You
                     </h3>
                     {upcomingOffers.length === 0 && (
@@ -610,7 +610,7 @@ const ProfilePage = () => {
                         <div className="flex items-center gap-3">
                           <div className="text-2xl">{offer.emoji}</div>
                           <div>
-                            <h4 className="font-medium text-sheraton-navy">
+                            <h4 className="font-medium text-sheraton-navy-text">
                               {offer.title}
                             </h4>
                             <p className="text-sm text-muted-foreground">
@@ -727,7 +727,7 @@ const ProfilePage = () => {
                   </div>
 
                   <div className="grid grid-cols-2 gap-2">
-                    <Button className="bg-white text-sheraton-navy hover:bg-white/90">
+                    <Button className="bg-white text-sheraton-navy-text hover:bg-white/90">
                       <DollarSign className="h-4 w-4 mr-2" />
                       Cash Out
                     </Button>
@@ -763,7 +763,7 @@ const ProfilePage = () => {
                   <Separator />
 
                   <div>
-                    <h4 className="font-medium mb-2 text-sheraton-navy">
+                    <h4 className="font-medium mb-2 text-sheraton-navy-text">
                       Unlock {loyaltyData.nextTier} Benefits
                     </h4>
                     <div className="space-y-1">

@@ -580,7 +580,7 @@ const ServicesProfilePage = () => {
             </Badge>
           </div>
           {userData.firstName && (
-            <h1 className="text-4xl md:text-5xl font-bold text-sheraton-navy mb-4">
+            <h1 className="text-4xl md:text-5xl font-bold text-sheraton-navy-text mb-4">
               {userRole === 'manager'
                 ? `Good to see you, ${userData.firstName}!`
                 : `Welcome back, ${userData.firstName}!`
@@ -685,7 +685,7 @@ const ServicesProfilePage = () => {
                           <Camera className="h-4 w-4" />
                         </Button>
                       </div>
-                      <CardTitle className="text-sheraton-navy">
+                      <CardTitle className="text-sheraton-navy-text">
                         {userData.firstName} {userData.lastName}
                       </CardTitle>
                       <Badge className="sheraton-gradient text-sheraton-gold-foreground">
@@ -791,7 +791,7 @@ const ServicesProfilePage = () => {
 
                       {/* Budget Overview */}
                       <div className="space-y-3">
-                        <h3 className="font-semibold text-sheraton-navy">
+                        <h3 className="font-semibold text-sheraton-navy-text">
                           Budget Status
                         </h3>
                         <div className="p-3 bg-amber-50 rounded-lg border border-amber-200">
@@ -887,7 +887,7 @@ const ServicesProfilePage = () => {
                           <Camera className="h-4 w-4" />
                         </Button>
                       </div>
-                      <CardTitle className="text-sheraton-navy">
+                      <CardTitle className="text-sheraton-navy-text">
                         {userData.firstName} {userData.lastName}
                       </CardTitle>
                       <Badge className="sheraton-gradient text-sheraton-gold-foreground">
@@ -1009,7 +1009,7 @@ const ServicesProfilePage = () => {
 
                       {/* Active Opportunities */}
                       <div className="space-y-3">
-                        <h3 className="font-semibold text-sheraton-navy">
+                        <h3 className="font-semibold text-sheraton-navy-text">
                           Active Opportunities
                         </h3>
                         {activeOpportunities.slice(0, 2).map((opportunity) => (
@@ -1020,7 +1020,7 @@ const ServicesProfilePage = () => {
                             <div className="flex items-center gap-3">
                               <div className="text-2xl">{opportunity.emoji}</div>
                               <div>
-                                <h4 className="font-medium text-sheraton-navy">
+                                <h4 className="font-medium text-sheraton-navy-text">
                                   {opportunity.title}
                                 </h4>
                                 <p className="text-sm text-muted-foreground">
@@ -1136,7 +1136,7 @@ const ServicesProfilePage = () => {
                       </div>
 
                       <div className="grid grid-cols-2 gap-2">
-                        <Button className="bg-white text-sheraton-navy hover:bg-white/90">
+                        <Button className="bg-white text-sheraton-navy-text hover:bg-white/90">
                           <BarChart3 className="h-4 w-4 mr-2" />
                           Full Analytics
                         </Button>
@@ -1264,7 +1264,7 @@ const ServicesProfilePage = () => {
                       </div>
 
                       <div className="grid grid-cols-2 gap-2">
-                        <Button className="bg-white text-sheraton-navy hover:bg-white/90">
+                        <Button className="bg-white text-sheraton-navy-text hover:bg-white/90">
                           <BarChart3 className="h-4 w-4 mr-2" />
                           Analytics
                         </Button>
@@ -1300,7 +1300,7 @@ const ServicesProfilePage = () => {
                       <Separator />
 
                       <div>
-                        <h4 className="font-medium mb-2 text-sheraton-navy">
+                        <h4 className="font-medium mb-2 text-sheraton-navy-text">
                           Unlock {performanceData.nextBadge}
                         </h4>
                         <div className="space-y-1">
@@ -2067,7 +2067,7 @@ const ServicesProfilePage = () => {
             {rewardsSummary && <Card>
               <CardContent className="flex flex-col gap-4 pt-6 sm:flex-row sm:items-center sm:justify-between">
                 <div>
-                  <h3 className="font-semibold text-sheraton-navy">Rewards enrollment</h3>
+                  <h3 className="font-semibold text-sheraton-navy-text">Rewards enrollment</h3>
                   <p className="text-sm text-muted-foreground">{rewardsSummary?.enrolled ? "Eligible purchases and approved activity can earn points." : "Enrollment is paused. Your existing points and history are preserved."}</p>
                 </div>
                 <div className="flex items-center gap-3">

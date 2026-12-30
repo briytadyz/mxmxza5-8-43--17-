@@ -351,7 +351,7 @@ const WorkerReportForm: React.FC<WorkerReportFormProps> = ({
     <div className="space-y-6">
       {/* Progress Report Section */}
       <div className="bg-white rounded-lg shadow-md p-6">
-        <h3 className="text-lg font-semibold text-sheraton-navy mb-4">Progress Report</h3>
+        <h3 className="text-lg font-semibold text-sheraton-navy-text mb-4">Progress Report</h3>
 
         <div className="space-y-4">
           {/* Description */}
@@ -398,7 +398,7 @@ const WorkerReportForm: React.FC<WorkerReportFormProps> = ({
       {/* Checklist Section */}
       {checklist && checklistItems.length > 0 && (
         <div className="bg-white rounded-lg shadow-md p-6">
-          <h3 className="text-lg font-semibold text-sheraton-navy mb-4">
+          <h3 className="text-lg font-semibold text-sheraton-navy-text mb-4">
             Task Checklist ({completedItems.size}/{checklistItems.length})
           </h3>
 
@@ -426,7 +426,7 @@ const WorkerReportForm: React.FC<WorkerReportFormProps> = ({
       {/* Evidence Section */}
       {evidenceRequirements && (
         <div className="bg-white rounded-lg shadow-md p-6">
-          <h3 className="text-lg font-semibold text-sheraton-navy mb-2">
+          <h3 className="text-lg font-semibold text-sheraton-navy-text mb-2">
             Evidence Required
           </h3>
           <p className="text-sm text-gray-600 mb-4">
@@ -583,7 +583,7 @@ const WorkerReportForm: React.FC<WorkerReportFormProps> = ({
 
       {/* Issues Section */}
       <div className="bg-white rounded-lg shadow-md p-6">
-        <h3 className="text-lg font-semibold text-sheraton-navy mb-4">
+        <h3 className="text-lg font-semibold text-sheraton-navy-text mb-4">
           Issues & Blockers {openIssues.length > 0 && `(${openIssues.length} open)`}
         </h3>
 
@@ -681,7 +681,7 @@ const WorkerReportForm: React.FC<WorkerReportFormProps> = ({
       {/* Submit for Review */}
       {taskReport && taskReport.status === "in_progress" && (
         <div className="bg-white rounded-lg shadow-md p-6 border-2 border-sheraton-gold">
-          <h3 className="text-lg font-semibold text-sheraton-navy mb-4">Ready for Review?</h3>
+          <h3 className="text-lg font-semibold text-sheraton-navy-text mb-4">Ready for Review?</h3>
           <p className="text-gray-700 mb-4">
             When you've completed the work and submitted all required evidence, submit your report for manager review.
           </p>

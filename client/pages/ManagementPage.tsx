@@ -333,7 +333,7 @@ const ManagementPage = () => {
                 Management Dashboard
               </Badge>
             </div>
-            <h1 className="text-4xl md:text-5xl font-bold text-sheraton-navy mb-2">
+            <h1 className="text-4xl md:text-5xl font-bold text-sheraton-navy-text mb-2">
               Hotel Operations Center
             </h1>
             <p className="text-lg text-muted-foreground">

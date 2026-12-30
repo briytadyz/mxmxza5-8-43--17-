@@ -272,7 +272,7 @@ const GuestComplaintForm: React.FC<GuestComplaintFormProps> = ({
           <form onSubmit={handleSubmit} className="space-y-6">
             {/* Guest Information */}
             <div className="bg-blue-50 p-4 rounded-lg space-y-4">
-              <h3 className="font-semibold text-sheraton-navy">Your Information</h3>
+              <h3 className="font-semibold text-sheraton-navy-text">Your Information</h3>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="space-y-2">
@@ -348,7 +348,7 @@ const GuestComplaintForm: React.FC<GuestComplaintFormProps> = ({
 
             {/* Complaint Details */}
             <div className="bg-gray-50 p-4 rounded-lg space-y-4">
-              <h3 className="font-semibold text-sheraton-navy">Complaint Details</h3>
+              <h3 className="font-semibold text-sheraton-navy-text">Complaint Details</h3>
 
               <div className="space-y-2">
                 <Label htmlFor="type">Issue Type *</Label>
@@ -393,7 +393,7 @@ const GuestComplaintForm: React.FC<GuestComplaintFormProps> = ({
 
             {/* Attachments */}
             <div className="bg-emerald-50 p-4 rounded-lg space-y-4">
-              <h3 className="font-semibold text-sheraton-navy">
+              <h3 className="font-semibold text-sheraton-navy-text">
                 Additional Evidence (Optional)
               </h3>
 
@@ -527,7 +527,7 @@ const GuestComplaintForm: React.FC<GuestComplaintFormProps> = ({
               <CheckCircle className="h-16 w-16 text-green-500" />
             </div>
             <div className="space-y-2">
-              <h3 className="text-xl font-semibold text-sheraton-navy">
+              <h3 className="text-xl font-semibold text-sheraton-navy-text">
                 Thank You!
               </h3>
               <p className="text-muted-foreground">

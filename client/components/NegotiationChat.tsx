@@ -407,7 +407,7 @@ const NegotiationChat: React.FC<NegotiationChatProps> = ({
       <Card className="border-sheraton-gold/30 bg-gradient-to-r from-sheraton-cream to-white">
         <CardHeader>
           <div className="flex items-center justify-between">
-            <CardTitle className="text-base text-sheraton-navy flex items-center gap-2">
+            <CardTitle className="text-base text-sheraton-navy-text flex items-center gap-2">
               <FileText className="h-4 w-4" />
               Current Key Terms
             </CardTitle>
@@ -586,7 +586,7 @@ const NegotiationChat: React.FC<NegotiationChatProps> = ({
                       Timeline
                     </p>
                   </div>
-                  <p className="text-sm font-semibold text-sheraton-navy">
+                  <p className="text-sm font-semibold text-sheraton-navy-text">
                     {keyTerms.timeline}
                   </p>
                 </div>
@@ -600,7 +600,7 @@ const NegotiationChat: React.FC<NegotiationChatProps> = ({
                       Deadline
                     </p>
                   </div>
-                  <p className="text-sm font-semibold text-sheraton-navy">
+                  <p className="text-sm font-semibold text-sheraton-navy-text">
                     {formatTaskDeadline(keyTerms.dueDate)}
                   </p>
                 </div>
@@ -611,7 +611,7 @@ const NegotiationChat: React.FC<NegotiationChatProps> = ({
                   <p className="text-xs font-semibold text-gray-500 uppercase mb-1">
                     Category
                   </p>
-                  <p className="text-sm font-semibold text-sheraton-navy capitalize">
+                  <p className="text-sm font-semibold text-sheraton-navy-text capitalize">
                     {keyTerms.category}
                   </p>
                 </div>
@@ -622,7 +622,7 @@ const NegotiationChat: React.FC<NegotiationChatProps> = ({
                   <p className="text-xs font-semibold text-gray-500 uppercase mb-1">
                     Est. Time
                   </p>
-                  <p className="text-sm font-semibold text-sheraton-navy">
+                  <p className="text-sm font-semibold text-sheraton-navy-text">
                     {keyTerms.estimatedTime}
                   </p>
                 </div>
@@ -658,7 +658,7 @@ const NegotiationChat: React.FC<NegotiationChatProps> = ({
               <p className="text-xs font-semibold text-sheraton-gold uppercase tracking-wide mb-1">
                 Negotiation Chat
               </p>
-              <p className="text-base text-sheraton-navy">
+              <p className="text-base text-sheraton-navy-text">
                 With {otherPartyName}
               </p>
             </div>

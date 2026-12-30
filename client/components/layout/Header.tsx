@@ -450,7 +450,7 @@ const Header = () => {
           <Link to="/" className="mr-6 flex items-center space-x-2">
             {tenant?.logoUrl ? <img src={tenant.logoUrl} alt="" className="h-8 w-8 rounded object-contain" /> : <Crown className="h-8 w-8 text-sheraton-gold" />}
             <div className="flex flex-col">
-              <span className="text-xl font-bold text-sheraton-navy">
+              <span className="text-xl font-bold text-sheraton-navy-text">
                 {tenant?.name || "Hotel"}
               </span>
               <span className="text-xs text-sheraton-gold font-medium tracking-wide">
@@ -547,7 +547,7 @@ const Header = () => {
             >
               {tenant?.logoUrl ? <img src={tenant.logoUrl} alt="" className="h-6 w-6 rounded object-contain" /> : <Crown className="h-6 w-6 text-sheraton-gold" />}
               <div className="flex flex-col">
-                <span className="text-lg font-bold text-sheraton-navy">
+                <span className="text-lg font-bold text-sheraton-navy-text">
                   {tenant?.name || "Hotel"}
                 </span>
                 <span className="text-xs text-sheraton-gold font-medium tracking-wide">

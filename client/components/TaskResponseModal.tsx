@@ -196,7 +196,7 @@ export const TaskResponseModal: React.FC<TaskResponseModalProps> = ({
         <DialogHeader>
           <DialogTitle className="flex items-center gap-3">
             <div className="flex-1">
-              <h2 className="text-xl font-bold text-sheraton-navy">
+              <h2 className="text-xl font-bold text-sheraton-navy-text">
                 Respond to Task
               </h2>
             </div>
@@ -211,7 +211,7 @@ export const TaskResponseModal: React.FC<TaskResponseModalProps> = ({
           {/* Task Details Card */}
           <Card className="bg-sheraton-cream border-sheraton-gold/30">
             <CardHeader>
-              <CardTitle className="text-base text-sheraton-navy">
+              <CardTitle className="text-base text-sheraton-navy-text">
                 {task.title}
               </CardTitle>
             </CardHeader>
@@ -233,7 +233,7 @@ export const TaskResponseModal: React.FC<TaskResponseModalProps> = ({
                     <p className="text-xs font-semibold text-gray-500 uppercase">
                       Due Date
                     </p>
-                    <p className="font-semibold text-sheraton-navy mt-1">
+                    <p className="font-semibold text-sheraton-navy-text mt-1">
                       {formatTaskDeadline(task.due_date)}
                     </p>
                     <DeadlineCountdown dueDate={task.due_date} done={task.status === "completed"} className="mt-1" />
@@ -245,7 +245,7 @@ export const TaskResponseModal: React.FC<TaskResponseModalProps> = ({
                     <p className="text-xs font-semibold text-gray-500 uppercase">
                       Est. Time
                     </p>
-                    <p className="font-semibold text-sheraton-navy mt-1">
+                    <p className="font-semibold text-sheraton-navy-text mt-1">
                       {task.estimated_time}
                     </p>
                   </div>
@@ -267,7 +267,7 @@ export const TaskResponseModal: React.FC<TaskResponseModalProps> = ({
                     <p className="text-xs font-semibold text-gray-500 uppercase">
                       Category
                     </p>
-                    <p className="font-semibold text-sheraton-navy mt-1 capitalize">
+                    <p className="font-semibold text-sheraton-navy-text mt-1 capitalize">
                       {task.category}
                     </p>
                   </div>
@@ -278,7 +278,7 @@ export const TaskResponseModal: React.FC<TaskResponseModalProps> = ({
                     <p className="text-xs font-semibold text-gray-500 uppercase">
                       Payment Terms
                     </p>
-                    <p className="font-semibold text-sheraton-navy mt-1 text-xs">
+                    <p className="font-semibold text-sheraton-navy-text mt-1 text-xs">
                       {task.payment_terms}
                     </p>
                   </div>
@@ -289,7 +289,7 @@ export const TaskResponseModal: React.FC<TaskResponseModalProps> = ({
 
           {/* Action Selection */}
           <div className="space-y-3">
-            <p className="font-semibold text-sheraton-navy">What would you like to do?</p>
+            <p className="font-semibold text-sheraton-navy-text">What would you like to do?</p>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <button
                 onClick={() => setSelectedAction("accept")}

@@ -25,7 +25,7 @@ const TabsNavigation: React.FC<TabsNavigationProps> = ({
             onClick={() => onTabChange(tab.id)}
             className={`px-6 py-3 rounded-md font-medium transition-colors ${activeTab === tab.id
                 ? "bg-sheraton-gold text-slate-900 shadow-sm"
-                : "text-gray-600 dark:text-muted-foreground hover:text-sheraton-navy dark:hover:text-foreground"
+                : "text-gray-600 dark:text-muted-foreground hover:text-sheraton-navy-text dark:hover:text-foreground"
               }`}
           >
             {tab.label}

@@ -194,7 +194,7 @@ const AccountsPage: React.FC = () => {
               Account Management
             </Badge>
           </div>
-          <h1 className="text-4xl md:text-5xl font-bold text-sheraton-navy mb-4">
+          <h1 className="text-4xl md:text-5xl font-bold text-sheraton-navy-text mb-4">
             Vendor & Contractor Management
           </h1>
           <p className="text-lg text-muted-foreground">

@@ -192,7 +192,7 @@ const LoginPage: React.FC = () => {
           <div className="flex items-center justify-center mb-[clamp(0.5rem,2dvh,1rem)]">
             <Crown className="w-8 h-8 text-sheraton-gold" />
           </div>
-          <h1 className="text-[clamp(1.5rem,4dvh,1.875rem)] font-bold text-sheraton-navy mb-[clamp(0.25rem,1dvh,0.5rem)]">
+          <h1 className="text-[clamp(1.5rem,4dvh,1.875rem)] font-bold text-sheraton-navy-text mb-[clamp(0.25rem,1dvh,0.5rem)]">
             Most Welcome!
           </h1>
           <p className="text-muted-foreground">Sign in to your {tenant?.name || "Hotel"} account</p>

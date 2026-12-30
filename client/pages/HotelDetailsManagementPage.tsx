@@ -75,7 +75,7 @@ const HotelDetailsManagementPage = () => {
 
   return <main className="container mx-auto min-h-screen max-w-3xl px-4 py-8">
     <Link to="/offers" className="mb-5 inline-flex items-center gap-2 text-sm text-muted-foreground"><ArrowLeft className="h-4 w-4" />Back to offers</Link>
-    <header className="mb-7"><h1 className="text-3xl font-bold text-sheraton-navy">Hotel contact details</h1><p className="mt-2 text-sm text-muted-foreground">Guest details appear in the guest footer and staff details in the staff footer for {tenant?.name || "this hotel"}. Leave a field empty to hide it.</p>
+    <header className="mb-7"><h1 className="text-3xl font-bold text-sheraton-navy-text">Hotel contact details</h1><p className="mt-2 text-sm text-muted-foreground">Guest details appear in the guest footer and staff details in the staff footer for {tenant?.name || "this hotel"}. Leave a field empty to hide it.</p>
     <p className="mt-2 text-sm text-muted-foreground">Star classification: {tenant?.hotelClassification ? `${tenant.hotelClassification}-star` : "not set"}. It is set in your manager profile.</p></header>
     {tenantError && <p role="alert" className="mb-4 rounded-md border border-destructive/30 p-4 text-sm text-destructive">{tenantError}</p>}
     {error && <p role="alert" className="mb-4 rounded-md border border-destructive/30 p-4 text-sm text-destructive">{error}</p>}

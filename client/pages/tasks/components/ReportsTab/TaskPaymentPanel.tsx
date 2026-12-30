@@ -76,7 +76,7 @@ const TaskPaymentPanel: React.FC<TaskPaymentPanelProps> = ({ task }) => {
 
   return (
     <div className="bg-white rounded-lg shadow-md p-6 border-2 border-sheraton-gold">
-      <h3 className="text-lg font-semibold text-sheraton-navy mb-4">Worker Payment</h3>
+      <h3 className="text-lg font-semibold text-sheraton-navy-text mb-4">Worker Payment</h3>
       <div className="mb-4 text-sm">
         <p className="text-gray-600">Agreed amount</p>
         <p className="font-medium text-gray-900">

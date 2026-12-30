@@ -28,7 +28,7 @@ const QuickFeedback: React.FC<QuickFeedbackProps> = ({
       <>
         <button
           onClick={() => setShowFeedback(true)}
-          className="text-sm text-gray-500 hover:text-sheraton-navy transition-colors underline"
+          className="text-sm text-gray-500 hover:text-sheraton-navy-text transition-colors underline"
         >
           Give feedback
         </button>
@@ -48,7 +48,7 @@ const QuickFeedback: React.FC<QuickFeedbackProps> = ({
           onClick={() => setShowFeedback(true)}
           variant="outline"
           size="sm"
-          className="border-sheraton-gold text-sheraton-navy hover:bg-sheraton-gold/10"
+          className="border-sheraton-gold text-sheraton-navy-text hover:bg-sheraton-gold/10"
         >
           <MessageSquare className="h-4 w-4 mr-2" />
           Feedback
@@ -78,7 +78,7 @@ const QuickFeedback: React.FC<QuickFeedbackProps> = ({
       >
         {showQuickActions ? (
           <div className="bg-white rounded-lg shadow-lg border p-4 mb-2 min-w-[200px]">
-            <p className="text-sm font-medium text-sheraton-navy mb-3">
+            <p className="text-sm font-medium text-sheraton-navy-text mb-3">
               How was this section?
             </p>
             <div className="flex items-center justify-between">

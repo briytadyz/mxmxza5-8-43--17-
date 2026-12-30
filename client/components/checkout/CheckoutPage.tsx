@@ -816,7 +816,7 @@ const CheckoutPage: React.FC<CheckoutPageProps> = ({
 
       {paymentMethod === "card" && (
         <div className="rounded-lg bg-gray-50 p-4">
-          <div className="flex items-center gap-2 text-sm font-medium text-sheraton-navy">
+          <div className="flex items-center gap-2 text-sm font-medium text-sheraton-navy-text">
             <Shield className="h-4 w-4 text-sheraton-gold" />
             Secure card checkout
           </div>
@@ -937,7 +937,7 @@ const CheckoutPage: React.FC<CheckoutPageProps> = ({
       </div>
 
       <div>
-        <h3 className="text-2xl font-semibold text-sheraton-navy mb-2">
+        <h3 className="text-2xl font-semibold text-sheraton-navy-text mb-2">
           Order Confirmed!
         </h3>
         <p className="text-gray-600">
@@ -948,7 +948,7 @@ const CheckoutPage: React.FC<CheckoutPageProps> = ({
       <div className="bg-sheraton-cream rounded-lg p-4">
         <div className="text-center mb-4">
           <div className="text-sm text-gray-600">Order Number</div>
-          <div className="text-2xl font-bold text-sheraton-navy">
+          <div className="text-2xl font-bold text-sheraton-navy-text">
             {orderNumber}
           </div>
         </div>
@@ -1056,7 +1056,7 @@ const CheckoutPage: React.FC<CheckoutPageProps> = ({
                 </div>
                 <span
                   className={`ml-2 text-sm ${
-                    isActive ? "font-medium text-sheraton-navy" : "text-gray-500"
+                    isActive ? "font-medium text-sheraton-navy-text" : "text-gray-500"
                   }`}
                 >
                   {stepItem.label}

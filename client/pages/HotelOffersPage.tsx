@@ -221,7 +221,7 @@ const HotelOffersPage = () => {
             <div className="flex items-center gap-3">
               <span className="text-4xl" aria-hidden="true">{offer.image || iconFor(offer.category)}</span>
               <div>
-                <h3 className="mb-1 font-bold text-sheraton-navy">{offer.title}</h3>
+                <h3 className="mb-1 font-bold text-sheraton-navy-text">{offer.title}</h3>
                 <div className="flex flex-wrap gap-1"><Badge className={offer.category === "accommodation" ? "bg-red-100 text-red-700" : offer.category === "loyalty" ? "bg-blue-100 text-blue-700" : "bg-green-100 text-green-700"}>{offer.discount}</Badge>{offer.limited_time && <Badge variant="outline">Limited time</Badge>}</div>
               </div>
             </div>
@@ -230,11 +230,11 @@ const HotelOffersPage = () => {
           <p className="mb-4 text-sm text-gray-600">{offer.description}</p>
 
           {offer.source === "booking" && offer.promo_code ? <div className="mb-4 flex items-center justify-between gap-3 rounded-lg bg-gray-50 p-3">
-            <div><div className="mb-1 text-xs text-gray-500">Promo Code:</div><div className="font-mono font-bold text-sheraton-navy">{offer.promo_code}</div></div>
+            <div><div className="mb-1 text-xs text-gray-500">Promo Code:</div><div className="font-mono font-bold text-sheraton-navy-text">{offer.promo_code}</div></div>
             <Button size="sm" variant="outline" onClick={() => void copyPromoCode(offer.promo_code!)}>{copiedCode === offer.promo_code ? <><CheckCircle className="mr-1 h-3 w-3" />Copied!</> : <><Copy className="mr-1 h-3 w-3" />Copy</>}</Button>
           </div> : <div className="mb-4 rounded-lg bg-gray-50 p-3">
             <div className="text-xs text-gray-500">How it works:</div>
-            <div className="mt-1 font-medium text-sheraton-navy">{detailsFor(offer, hotelName)}</div>
+            <div className="mt-1 font-medium text-sheraton-navy-text">{detailsFor(offer, hotelName)}</div>
           </div>}
 
           <div className="mb-4 space-y-2 text-sm">
@@ -250,7 +250,7 @@ const HotelOffersPage = () => {
           </div>
 
           {Boolean(offer.terms?.length) && <details className="mb-4 text-sm">
-            <summary className="cursor-pointer text-gray-600 hover:text-sheraton-navy">Terms & Conditions</summary>
+            <summary className="cursor-pointer text-gray-600 hover:text-sheraton-navy-text">Terms & Conditions</summary>
             <ul className="mt-2 space-y-1 text-xs text-gray-500">{offer.terms?.map((term, index) => <li key={index} className="flex items-start gap-1"><span>•</span><span>{term}</span></li>)}</ul>
           </details>}
 
@@ -271,7 +271,7 @@ const HotelOffersPage = () => {
     <div className="min-h-screen bg-gradient-to-br from-sheraton-cream via-white to-sheraton-pearl">
       <div className="container mx-auto px-4 py-8">
         <header className="mb-8 text-center">
-          <div className="mb-4 flex items-center justify-center gap-3"><Crown className="h-10 w-10 text-sheraton-gold" /><h1 className="text-4xl font-bold text-sheraton-navy">Special Offers</h1></div>
+          <div className="mb-4 flex items-center justify-center gap-3"><Crown className="h-10 w-10 text-sheraton-gold" /><h1 className="text-4xl font-bold text-sheraton-navy-text">Special Offers</h1></div>
           <p className="mx-auto max-w-2xl text-lg text-gray-600">Current offers and experiences available at {hotelName}.</p>
           {canManageOffers && <div className="mt-4 flex flex-wrap justify-center gap-2"><Link to="/offers/manage"><Button variant="outline">Manage hotel offers</Button></Link><Link to="/spa/manage"><Button variant="outline">Manage spa services</Button></Link><Link to="/hotel-details/manage"><Button variant="outline">Edit hotel contact details</Button></Link><Link to="/refund-policy/manage"><Button variant="outline">Manage refund policy</Button></Link></div>}
         </header>
@@ -280,7 +280,7 @@ const HotelOffersPage = () => {
 
         <Card className="mb-8 border-sheraton-gold bg-gradient-to-r from-sheraton-gold/20 to-sheraton-navy/20">
           <CardContent className="flex flex-col items-center justify-between gap-4 p-6 text-center md:flex-row md:text-left">
-            <div className="flex items-center gap-4"><div className="text-6xl">{featuredOffer ? iconFor(featuredOffer.category) : "🎉"}</div><div><h2 className="mb-2 text-2xl font-bold text-sheraton-navy">{featuredOffer?.title || `Offers at ${hotelName}`}</h2><p className="text-gray-700">{featuredOffer?.description || `Offers published by ${hotelName} will appear here.`}</p></div></div>
+            <div className="flex items-center gap-4"><div className="text-6xl">{featuredOffer ? iconFor(featuredOffer.category) : "🎉"}</div><div><h2 className="mb-2 text-2xl font-bold text-sheraton-navy-text">{featuredOffer?.title || `Offers at ${hotelName}`}</h2><p className="text-gray-700">{featuredOffer?.description || `Offers published by ${hotelName} will appear here.`}</p></div></div>
             {featuredOffer && <Badge className="bg-sheraton-gold px-4 py-2 text-sheraton-gold-foreground">Featured</Badge>}
           </CardContent>
         </Card>
@@ -299,9 +299,9 @@ const HotelOffersPage = () => {
         <Card className="mb-8 bg-sheraton-navy text-sheraton-navy-foreground"><CardContent className="p-8 text-center"><div className="mb-3 flex items-center justify-center gap-2"><Mail className="h-5 w-5 text-sheraton-gold" /><h2 className="text-2xl font-bold">Never Miss a Special Offer</h2></div><p className="mx-auto mb-5 max-w-xl text-sm text-sheraton-navy-foreground/80">Subscribe to receive offers and seasonal updates from {hotelName}.</p><form onSubmit={(event) => void submitNewsletter(event)} className="mx-auto flex max-w-lg flex-col gap-3 text-left"><label htmlFor="offers-newsletter-email" className="sr-only">Email address</label><Input id="offers-newsletter-email" type="email" autoComplete="email" placeholder="Enter your email" value={newsletterEmail} onChange={(event) => setNewsletterEmail(event.target.value)} required className="bg-white text-gray-900" /><label className="flex items-start gap-2 text-sm text-sheraton-navy-foreground/90"><input type="checkbox" checked={newsletterConsent} onChange={(event) => setNewsletterConsent(event.target.checked)} required className="mt-1" /><span>I agree to receive hotel offers by email. I can unsubscribe at any time.</span></label><Button type="submit" disabled={newsletterBusy || !newsletterConsent} className="self-center bg-sheraton-gold text-sheraton-gold-foreground hover:bg-sheraton-gold/90">{newsletterBusy ? "Submitting…" : "Subscribe"}</Button></form>{newsletterMessage && <p className="mx-auto mt-4 max-w-xl text-sm" role="status">{newsletterMessage}{unsubscribeUrl && <> <a href={unsubscribeUrl} className="underline">Unsubscribe</a></>}</p>}</CardContent></Card>
 
         <div className="mt-8 grid gap-6 md:grid-cols-3">
-          <Card><CardContent className="p-6 text-center"><Phone className="mx-auto mb-3 h-8 w-8 text-sheraton-gold" /><h3 className="mb-2 font-semibold text-sheraton-navy">Reservations</h3><p className="mb-3 text-sm text-gray-600">Browse available rooms and eligible stay discounts.</p><Link to="/book"><Button variant="outline" size="sm">View Rooms</Button></Link></CardContent></Card>
-          <Card><CardContent className="p-6 text-center"><Mail className="mx-auto mb-3 h-8 w-8 text-sheraton-gold" /><h3 className="mb-2 font-semibold text-sheraton-navy">Personal Assistance</h3><p className="mb-3 text-sm text-gray-600">Contact the hotel concierge for help with your visit.</p><Link to="/concierge"><Button variant="outline" size="sm">Contact Concierge</Button></Link></CardContent></Card>
-          <Card><CardContent className="p-6 text-center"><Hotel className="mx-auto mb-3 h-8 w-8 text-sheraton-gold" /><h3 className="mb-2 font-semibold text-sheraton-navy">Dining & Experiences</h3><p className="mb-3 text-sm text-gray-600">See current menu specials and upcoming hotel events.</p><div className="flex justify-center gap-2"><Link to="/menu"><Button variant="outline" size="sm">View Menu</Button></Link><Link to="/events"><Button variant="outline" size="sm">View Events</Button></Link></div></CardContent></Card>
+          <Card><CardContent className="p-6 text-center"><Phone className="mx-auto mb-3 h-8 w-8 text-sheraton-gold" /><h3 className="mb-2 font-semibold text-sheraton-navy-text">Reservations</h3><p className="mb-3 text-sm text-gray-600">Browse available rooms and eligible stay discounts.</p><Link to="/book"><Button variant="outline" size="sm">View Rooms</Button></Link></CardContent></Card>
+          <Card><CardContent className="p-6 text-center"><Mail className="mx-auto mb-3 h-8 w-8 text-sheraton-gold" /><h3 className="mb-2 font-semibold text-sheraton-navy-text">Personal Assistance</h3><p className="mb-3 text-sm text-gray-600">Contact the hotel concierge for help with your visit.</p><Link to="/concierge"><Button variant="outline" size="sm">Contact Concierge</Button></Link></CardContent></Card>
+          <Card><CardContent className="p-6 text-center"><Hotel className="mx-auto mb-3 h-8 w-8 text-sheraton-gold" /><h3 className="mb-2 font-semibold text-sheraton-navy-text">Dining & Experiences</h3><p className="mb-3 text-sm text-gray-600">See current menu specials and upcoming hotel events.</p><div className="flex justify-center gap-2"><Link to="/menu"><Button variant="outline" size="sm">View Menu</Button></Link><Link to="/events"><Button variant="outline" size="sm">View Events</Button></Link></div></CardContent></Card>
         </div>
       </div>
     </div>

@@ -47,7 +47,7 @@ const LiveChatTab: React.FC<LiveChatTabProps> = ({
           <div className="flex justify-center mb-6">
             <MessageSquare className="h-16 w-16 text-sheraton-gold opacity-40" />
           </div>
-          <h3 className="text-xl font-semibold text-sheraton-navy mb-2">
+          <h3 className="text-xl font-semibold text-sheraton-navy-text mb-2">
             Select a task to view chat
           </h3>
           <p className="text-muted-foreground mb-6 max-w-sm mx-auto">
@@ -85,7 +85,7 @@ const LiveChatTab: React.FC<LiveChatTabProps> = ({
       {/* Task Details Sidebar */}
       <Card className="bg-gradient-to-b from-sheraton-cream to-white border-sheraton-gold">
         <CardHeader>
-          <CardTitle className="text-sheraton-navy">Task Details</CardTitle>
+          <CardTitle className="text-sheraton-navy-text">Task Details</CardTitle>
         </CardHeader>
         <CardContent className="space-y-6 text-sm">
           {currentTaskData && (
@@ -94,7 +94,7 @@ const LiveChatTab: React.FC<LiveChatTabProps> = ({
                 <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-2">
                   ID
                 </p>
-                <p className="font-semibold text-sheraton-navy font-mono">
+                <p className="font-semibold text-sheraton-navy-text font-mono">
                   {currentTaskData.id}
                 </p>
               </div>
@@ -113,7 +113,7 @@ const LiveChatTab: React.FC<LiveChatTabProps> = ({
                 <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-2">
                   Assigned To
                 </p>
-                <p className="font-semibold text-sheraton-navy">
+                <p className="font-semibold text-sheraton-navy-text">
                   {currentTaskData.assignee_name || "N/A"}
                 </p>
               </div>
@@ -122,7 +122,7 @@ const LiveChatTab: React.FC<LiveChatTabProps> = ({
                 <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-2">
                   Due Date
                 </p>
-                <p className="font-semibold text-sheraton-navy">
+                <p className="font-semibold text-sheraton-navy-text">
                   {currentTaskData.due_date
                     ? formatTaskDeadline(currentTaskData.due_date)
                     : "N/A"}
@@ -146,7 +146,7 @@ const LiveChatTab: React.FC<LiveChatTabProps> = ({
                   <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-2">
                     Category
                   </p>
-                  <p className="font-semibold text-sheraton-navy capitalize">
+                  <p className="font-semibold text-sheraton-navy-text capitalize">
                     {currentTaskData.category}
                   </p>
                 </div>
@@ -168,7 +168,7 @@ const LiveChatTab: React.FC<LiveChatTabProps> = ({
                   <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-2">
                     Est. Time
                   </p>
-                  <p className="font-semibold text-sheraton-navy">
+                  <p className="font-semibold text-sheraton-navy-text">
                     {currentTaskData.estimated_time}
                   </p>
                 </div>

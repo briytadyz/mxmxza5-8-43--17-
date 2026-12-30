@@ -422,7 +422,7 @@ const StaffPortalPage = () => {
               Staff Portal
             </Badge>
           </div>
-          <h1 className="text-4xl md:text-5xl font-bold text-sheraton-navy mb-4">
+          <h1 className="text-4xl md:text-5xl font-bold text-sheraton-navy-text mb-4">
             Welcome, {staffData.name}
           </h1>
           <p className="text-lg text-muted-foreground">
@@ -499,7 +499,7 @@ const StaffPortalPage = () => {
                         .join("")}
                     </AvatarFallback>
                   </Avatar>
-                  <CardTitle className="text-sheraton-navy">
+                  <CardTitle className="text-sheraton-navy-text">
                     {staffData.name}
                   </CardTitle>
                   <Badge className="sheraton-gradient text-sheraton-gold-foreground">
@@ -580,7 +580,7 @@ const StaffPortalPage = () => {
                     <div key={task.id} className="p-4 border rounded-lg">
                       <div className="flex items-start justify-between mb-2">
                         <div>
-                          <h4 className="font-semibold text-sheraton-navy">
+                          <h4 className="font-semibold text-sheraton-navy-text">
                             {task.title}
                           </h4>
                           <p className="text-sm text-muted-foreground">
@@ -627,7 +627,7 @@ const StaffPortalPage = () => {
               <Card className="text-center">
                 <CardContent className="p-6">
                   <Trophy className="h-8 w-8 mx-auto mb-2 text-sheraton-gold" />
-                  <div className="text-2xl font-bold text-sheraton-navy">
+                  <div className="text-2xl font-bold text-sheraton-navy-text">
                     {staffData.performanceScore}%
                   </div>
                   <div className="text-sm text-muted-foreground">
@@ -639,7 +639,7 @@ const StaffPortalPage = () => {
               <Card className="text-center">
                 <CardContent className="p-6">
                   <Target className="h-8 w-8 mx-auto mb-2 text-sheraton-gold" />
-                  <div className="text-2xl font-bold text-sheraton-navy">
+                  <div className="text-2xl font-bold text-sheraton-navy-text">
                     {staffData.tasksCompleted}/{staffData.tasksTotal}
                   </div>
                   <div className="text-sm text-muted-foreground">
@@ -651,7 +651,7 @@ const StaffPortalPage = () => {
               <Card className="text-center">
                 <CardContent className="p-6">
                   <GraduationCap className="h-8 w-8 mx-auto mb-2 text-sheraton-gold" />
-                  <div className="text-2xl font-bold text-sheraton-navy">
+                  <div className="text-2xl font-bold text-sheraton-navy-text">
                     {staffData.completedTraining}/{staffData.totalTraining}
                   </div>
                   <div className="text-sm text-muted-foreground">
@@ -663,7 +663,7 @@ const StaffPortalPage = () => {
               <Card className="text-center">
                 <CardContent className="p-6">
                   <Star className="h-8 w-8 mx-auto mb-2 text-sheraton-gold" />
-                  <div className="text-2xl font-bold text-sheraton-navy">
+                  <div className="text-2xl font-bold text-sheraton-navy-text">
                     4.8/5
                   </div>
                   <div className="text-sm text-muted-foreground">
@@ -1062,7 +1062,7 @@ const StaffPortalPage = () => {
                       </CardHeader>
                       <CardContent className="space-y-3 text-sm">
                         <div>
-                          <h5 className="font-semibold text-sheraton-navy mb-1">
+                          <h5 className="font-semibold text-sheraton-navy-text mb-1">
                             Clear Titles
                           </h5>
                           <p className="text-muted-foreground">
@@ -1071,7 +1071,7 @@ const StaffPortalPage = () => {
                         </div>
                         <Separator />
                         <div>
-                          <h5 className="font-semibold text-sheraton-navy mb-1">
+                          <h5 className="font-semibold text-sheraton-navy-text mb-1">
                             Priority Levels
                           </h5>
                           <p className="text-muted-foreground">
@@ -1080,7 +1080,7 @@ const StaffPortalPage = () => {
                         </div>
                         <Separator />
                         <div>
-                          <h5 className="font-semibold text-sheraton-navy mb-1">
+                          <h5 className="font-semibold text-sheraton-navy-text mb-1">
                             Checklists
                           </h5>
                           <p className="text-muted-foreground">
@@ -1100,7 +1100,7 @@ const StaffPortalPage = () => {
                       <CardContent className="space-y-2">
                         {staffMembers.slice(0, 4).map((member) => (
                           <div key={member.id} className="text-sm">
-                            <div className="font-medium text-sheraton-navy">
+                            <div className="font-medium text-sheraton-navy-text">
                               {member.name}
                             </div>
                             <div className="text-xs text-muted-foreground">

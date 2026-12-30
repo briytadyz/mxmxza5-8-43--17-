@@ -177,7 +177,7 @@ export const WorkerProposalReview: React.FC<WorkerProposalReviewProps> = ({
         <CardHeader>
           <div className="flex items-start justify-between">
             <div className="flex-1">
-              <CardTitle className="text-lg text-sheraton-navy">
+              <CardTitle className="text-lg text-sheraton-navy-text">
                 Manager Response
               </CardTitle>
               <p className="text-sm text-gray-600 mt-1">
@@ -207,7 +207,7 @@ export const WorkerProposalReview: React.FC<WorkerProposalReviewProps> = ({
                 <p className="text-xs font-semibold text-gray-500 uppercase mb-1">
                   Timeline
                 </p>
-                <p className="text-lg font-semibold text-sheraton-navy">
+                <p className="text-lg font-semibold text-sheraton-navy-text">
                   {proposal.proposed_timeline}
                 </p>
               </div>
@@ -218,7 +218,7 @@ export const WorkerProposalReview: React.FC<WorkerProposalReviewProps> = ({
                 <p className="text-xs font-semibold text-gray-500 uppercase mb-1">
                   Deadline
                 </p>
-                <p className="text-lg font-semibold text-sheraton-navy">
+                <p className="text-lg font-semibold text-sheraton-navy-text">
                   {formatTaskDeadline(proposal.proposed_due_date)}
                 </p>
               </div>
@@ -229,7 +229,7 @@ export const WorkerProposalReview: React.FC<WorkerProposalReviewProps> = ({
                 <p className="text-xs font-semibold text-gray-500 uppercase mb-1">
                   Paid in
                 </p>
-                <p className="text-lg font-semibold text-sheraton-navy">
+                <p className="text-lg font-semibold text-sheraton-navy-text">
                   {proposal.proposed_settlement_currency_code}
                   {proposal.proposed_settlement_currency_code === task?.currency_code ? " (same as task)" : null}
                   {proposal.proposed_settlement_currency_code !== task?.currency_code && proposal.proposed_settlement_fx_rate
@@ -243,7 +243,7 @@ export const WorkerProposalReview: React.FC<WorkerProposalReviewProps> = ({
               <p className="text-xs font-semibold text-gray-500 uppercase mb-1">
                 Status
               </p>
-              <p className="text-lg font-semibold text-sheraton-navy capitalize">
+              <p className="text-lg font-semibold text-sheraton-navy-text capitalize">
                 {proposal.status.replace("_", " ")}
               </p>
             </div>

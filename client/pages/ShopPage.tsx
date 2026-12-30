@@ -233,7 +233,7 @@ const ShopPage: React.FC = () => {
       <div className="container mx-auto px-4 py-8">
         {/* Header */}
         <div className="text-center mb-8">
-          <h1 className="text-4xl font-bold text-sheraton-navy mb-4">
+          <h1 className="text-4xl font-bold text-sheraton-navy-text mb-4">
             Sheraton Special Collection
           </h1>
           <p className="text-lg text-gray-600 max-w-2xl mx-auto">
@@ -247,13 +247,13 @@ const ShopPage: React.FC = () => {
           <div className="bg-sheraton-gold/10 border border-sheraton-gold rounded-lg p-4 mb-6">
             <div className="flex items-center justify-between">
               <div className="flex items-center space-x-2">
-                <ShoppingCart className="h-5 w-5 text-sheraton-navy" />
-                <span className="font-medium text-sheraton-navy">
+                <ShoppingCart className="h-5 w-5 text-sheraton-navy-text" />
+                <span className="font-medium text-sheraton-navy-text">
                   {getTotalItems()} items in cart
                 </span>
               </div>
               <div className="flex items-center space-x-4">
-                <span className="text-lg font-semibold text-sheraton-navy">
+                <span className="text-lg font-semibold text-sheraton-navy-text">
                   ${getTotalPrice().toFixed(2)}
                 </span>
                 <Button
@@ -288,7 +288,7 @@ const ShopPage: React.FC = () => {
               className={`flex items-center space-x-2 px-4 py-2 rounded-lg font-medium whitespace-nowrap transition-colors ${
                 activeCategory === category.id
                   ? "bg-sheraton-gold text-sheraton-gold-foreground shadow-sm"
-                  : "bg-white text-gray-600 hover:text-sheraton-navy hover:bg-gray-50"
+                  : "bg-white text-gray-600 hover:text-sheraton-navy-text hover:bg-gray-50"
               }`}
             >
               <category.icon className="h-4 w-4" />
@@ -333,7 +333,7 @@ const ShopPage: React.FC = () => {
 
               {/* Product Info */}
               <div className="p-4">
-                <h3 className="font-semibold text-sheraton-navy mb-2">
+                <h3 className="font-semibold text-sheraton-navy-text mb-2">
                   {product.name}
                 </h3>
                 <p className="text-sm text-gray-600 mb-3 line-clamp-2">
@@ -361,7 +361,7 @@ const ShopPage: React.FC = () => {
 
                 {/* Price */}
                 <div className="flex items-center space-x-2 mb-4">
-                  <span className="text-lg font-semibold text-sheraton-navy">
+                  <span className="text-lg font-semibold text-sheraton-navy-text">
                     ${product.price}
                   </span>
                   {product.originalPrice && (
@@ -421,15 +421,15 @@ const ShopPage: React.FC = () => {
 
         {/* Benefits Section */}
         <div className="bg-white rounded-lg shadow-md p-6">
-          <h3 className="text-xl font-semibold text-sheraton-navy mb-6 text-center">
+          <h3 className="text-xl font-semibold text-sheraton-navy-text mb-6 text-center">
             Why Shop with Sheraton Special?
           </h3>
           <div className="grid md:grid-cols-3 gap-6">
             <div className="text-center">
               <div className="w-12 h-12 bg-sheraton-cream rounded-full flex items-center justify-center mx-auto mb-3">
-                <Truck className="h-6 w-6 text-sheraton-navy" />
+                <Truck className="h-6 w-6 text-sheraton-navy-text" />
               </div>
-              <h4 className="font-semibold text-sheraton-navy mb-2">
+              <h4 className="font-semibold text-sheraton-navy-text mb-2">
                 Free Shipping
               </h4>
               <p className="text-sm text-gray-600">
@@ -438,9 +438,9 @@ const ShopPage: React.FC = () => {
             </div>
             <div className="text-center">
               <div className="w-12 h-12 bg-sheraton-cream rounded-full flex items-center justify-center mx-auto mb-3">
-                <Shield className="h-6 w-6 text-sheraton-navy" />
+                <Shield className="h-6 w-6 text-sheraton-navy-text" />
               </div>
-              <h4 className="font-semibold text-sheraton-navy mb-2">
+              <h4 className="font-semibold text-sheraton-navy-text mb-2">
                 Quality Guarantee
               </h4>
               <p className="text-sm text-gray-600">
@@ -449,9 +449,9 @@ const ShopPage: React.FC = () => {
             </div>
             <div className="text-center">
               <div className="w-12 h-12 bg-sheraton-cream rounded-full flex items-center justify-center mx-auto mb-3">
-                <RotateCcw className="h-6 w-6 text-sheraton-navy" />
+                <RotateCcw className="h-6 w-6 text-sheraton-navy-text" />
               </div>
-              <h4 className="font-semibold text-sheraton-navy mb-2">
+              <h4 className="font-semibold text-sheraton-navy-text mb-2">
                 Easy Returns
               </h4>
               <p className="text-sm text-gray-600">

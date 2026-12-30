@@ -19,7 +19,7 @@ const TasksPageHeader: React.FC<TasksPageHeaderProps> = ({
           Task Management
         </Badge>
       </div>
-      <h1 className="text-4xl md:text-5xl font-bold text-sheraton-navy mb-4">
+      <h1 className="text-4xl md:text-5xl font-bold text-sheraton-navy-text mb-4">
         {title}
       </h1>
       <p className="text-lg text-muted-foreground">{subtitle}</p>

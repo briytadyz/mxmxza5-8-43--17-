@@ -230,7 +230,7 @@ export const TodoItem: React.FC<TodoItemProps> = ({
             </div>
           </div>
           <div className="min-w-0">
-            <CardTitle className={`text-base text-sheraton-navy dark:text-slate-100 line-clamp-2 transition-colors duration-200 ${metadataTone.titleHover}`}>
+            <CardTitle className={`text-base text-sheraton-navy-text dark:text-slate-100 line-clamp-2 transition-colors duration-200 ${metadataTone.titleHover}`}>
               {todo.title}
             </CardTitle>
             {todo.description && (

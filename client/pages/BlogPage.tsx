@@ -243,7 +243,7 @@ const BlogPage: React.FC = () => {
 
       {/* Featured Posts */}
       <div className="mb-8">
-        <h3 className="text-xl font-semibold mb-4 text-sheraton-navy flex items-center">
+        <h3 className="text-xl font-semibold mb-4 text-sheraton-navy-text flex items-center">
           <Star className="h-5 w-5 mr-2 text-sheraton-gold" />
           Featured Stories
         </h3>
@@ -265,7 +265,7 @@ const BlogPage: React.FC = () => {
                       {post.readTime}
                     </span>
                   </div>
-                  <h3 className="text-lg font-semibold text-sheraton-navy mb-2">
+                  <h3 className="text-lg font-semibold text-sheraton-navy-text mb-2">
                     {post.title}
                   </h3>
                   <p className="text-gray-600 text-sm mb-4">{post.excerpt}</p>
@@ -329,7 +329,7 @@ const BlogPage: React.FC = () => {
 
       {/* All Stories */}
       <div>
-        <h3 className="text-xl font-semibold mb-4 text-sheraton-navy">
+        <h3 className="text-xl font-semibold mb-4 text-sheraton-navy-text">
           Latest Stories
         </h3>
         <div className="space-y-4">
@@ -352,7 +352,7 @@ const BlogPage: React.FC = () => {
                       • {post.publishedAt}
                     </span>
                   </div>
-                  <h3 className="text-lg font-semibold text-sheraton-navy mb-2">
+                  <h3 className="text-lg font-semibold text-sheraton-navy-text mb-2">
                     {post.title}
                   </h3>
                   <p className="text-gray-600 text-sm mb-3">{post.excerpt}</p>
@@ -407,7 +407,7 @@ const BlogPage: React.FC = () => {
   const renderGuestStories = () => (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
-        <h3 className="text-xl font-semibold text-sheraton-navy">
+        <h3 className="text-xl font-semibold text-sheraton-navy-text">
           Guest Stories
         </h3>
         <Button className="bg-sheraton-gold hover:bg-sheraton-gold/90 text-sheraton-gold-foreground">
@@ -435,7 +435,7 @@ const BlogPage: React.FC = () => {
               <div className="flex-1">
                 <div className="flex items-center justify-between mb-2">
                   <div>
-                    <h4 className="font-semibold text-sheraton-navy">
+                    <h4 className="font-semibold text-sheraton-navy-text">
                       {story.title}
                     </h4>
                     <div className="flex items-center space-x-2 text-sm text-gray-500">
@@ -466,11 +466,11 @@ const BlogPage: React.FC = () => {
                       <Heart className="h-4 w-4" />
                       <span>{story.likes}</span>
                     </button>
-                    <button className="flex items-center space-x-1 hover:text-sheraton-navy transition-colors">
+                    <button className="flex items-center space-x-1 hover:text-sheraton-navy-text transition-colors">
                       <MessageCircle className="h-4 w-4" />
                       <span>Reply</span>
                     </button>
-                    <button className="hover:text-sheraton-navy transition-colors">
+                    <button className="hover:text-sheraton-navy-text transition-colors">
                       <Share2 className="h-4 w-4" />
                     </button>
                   </div>
@@ -485,7 +485,7 @@ const BlogPage: React.FC = () => {
 
   const renderStaffInsights = () => (
     <div className="space-y-6">
-      <h3 className="text-xl font-semibold text-sheraton-navy">
+      <h3 className="text-xl font-semibold text-sheraton-navy-text">
         Staff Insights & Behind the Scenes
       </h3>
 
@@ -498,7 +498,7 @@ const BlogPage: React.FC = () => {
             <Badge variant="outline" className="mb-3">
               {insight.category}
             </Badge>
-            <h4 className="font-semibold text-sheraton-navy mb-2">
+            <h4 className="font-semibold text-sheraton-navy-text mb-2">
               {insight.title}
             </h4>
             <p className="text-gray-600 text-sm mb-4">{insight.content}</p>
@@ -535,7 +535,7 @@ const BlogPage: React.FC = () => {
 
   const renderTrending = () => (
     <div className="space-y-6">
-      <h3 className="text-xl font-semibold text-sheraton-navy flex items-center">
+      <h3 className="text-xl font-semibold text-sheraton-navy-text flex items-center">
         <TrendingUp className="h-5 w-5 mr-2 text-sheraton-gold" />
         Trending Topics
       </h3>
@@ -547,7 +547,7 @@ const BlogPage: React.FC = () => {
             className="bg-white rounded-lg shadow-md p-4 hover:shadow-lg transition-shadow cursor-pointer"
           >
             <div className="flex items-center justify-between mb-2">
-              <span className="text-sm font-medium text-sheraton-navy">
+              <span className="text-sm font-medium text-sheraton-navy-text">
                 #{topic.tag}
               </span>
               <Badge variant="secondary">{topic.posts} posts</Badge>
@@ -561,7 +561,7 @@ const BlogPage: React.FC = () => {
 
       {/* Community Guidelines */}
       <div className="bg-sheraton-cream rounded-lg p-6">
-        <h4 className="font-semibold text-sheraton-navy mb-3">
+        <h4 className="font-semibold text-sheraton-navy-text mb-3">
           Community Guidelines
         </h4>
         <ul className="space-y-2 text-sm text-gray-700">
@@ -595,7 +595,7 @@ const BlogPage: React.FC = () => {
       <div className="container mx-auto px-4 py-8">
         {/* Header */}
         <div className="text-center mb-8">
-          <h1 className="text-4xl font-bold text-sheraton-navy mb-4">
+          <h1 className="text-4xl font-bold text-sheraton-navy-text mb-4">
             Special Stories & Community
           </h1>
           <p className="text-lg text-gray-600 max-w-2xl mx-auto">
@@ -614,7 +614,7 @@ const BlogPage: React.FC = () => {
                 className={`px-4 py-3 rounded-md font-medium transition-colors whitespace-nowrap ${
                   activeTab === tab.id
                     ? "bg-sheraton-gold text-sheraton-gold-foreground shadow-sm"
-                    : "text-gray-600 hover:text-sheraton-navy"
+                    : "text-gray-600 hover:text-sheraton-navy-text"
                 }`}
               >
                 {tab.label}

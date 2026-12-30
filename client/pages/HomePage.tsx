@@ -216,7 +216,7 @@ const HomePage = ({ displayName = "Special Guest" }: HomePageProps) => {
       <section className="py-20 bg-gradient-to-b from-background to-sheraton-cream">
         <div className="container">
           <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold text-sheraton-navy mb-4">
+            <h2 className="text-3xl md:text-4xl font-bold text-sheraton-navy-text mb-4">
               What Makes You Special
             </h2>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
@@ -236,7 +236,7 @@ const HomePage = ({ displayName = "Special Guest" }: HomePageProps) => {
                     >
                       <feature.icon className="h-8 w-8 text-white" />
                     </div>
-                    <CardTitle className="text-sheraton-navy">
+                    <CardTitle className="text-sheraton-navy-text">
                       {feature.title}
                     </CardTitle>
                   </CardHeader>
@@ -256,7 +256,7 @@ const HomePage = ({ displayName = "Special Guest" }: HomePageProps) => {
       <section className="py-20">
         <div className="container">
           <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold text-sheraton-navy mb-4">
+            <h2 className="text-3xl md:text-4xl font-bold text-sheraton-navy-text mb-4">
               Discover Special Experiences
             </h2>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
@@ -273,7 +273,7 @@ const HomePage = ({ displayName = "Special Guest" }: HomePageProps) => {
                     <div className="text-6xl mb-4">
                       {experience.image}
                     </div>
-                    <CardTitle className="text-sheraton-navy flex items-center justify-center gap-2">
+                    <CardTitle className="text-sheraton-navy-text flex items-center justify-center gap-2">
                       <experience.icon className="h-5 w-5 text-sheraton-gold" />
                       {experience.title}
                     </CardTitle>
@@ -295,7 +295,7 @@ const HomePage = ({ displayName = "Special Guest" }: HomePageProps) => {
         <div className="container">
           <div className="max-w-4xl mx-auto">
             <div className="text-center mb-12">
-              <h2 className="text-3xl md:text-4xl font-bold text-sheraton-navy mb-4">
+              <h2 className="text-3xl md:text-4xl font-bold text-sheraton-navy-text mb-4">
                 Stay Connected, Stay Special
               </h2>
               <p className="text-lg text-muted-foreground">
@@ -307,7 +307,7 @@ const HomePage = ({ displayName = "Special Guest" }: HomePageProps) => {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               <Card className="text-center p-6 border-sheraton-gold border-2">
                 <Bell className="h-12 w-12 text-sheraton-gold mx-auto mb-4" />
-                <h3 className="font-semibold text-sheraton-navy mb-2">
+                <h3 className="font-semibold text-sheraton-navy-text mb-2">
                   Smart Notifications
                 </h3>
                 <p className="text-sm text-muted-foreground">
@@ -317,7 +317,7 @@ const HomePage = ({ displayName = "Special Guest" }: HomePageProps) => {
 
               <Card className="text-center p-6 border-sheraton-gold border-2">
                 <Zap className="h-12 w-12 text-sheraton-gold mx-auto mb-4" />
-                <h3 className="font-semibold text-sheraton-navy mb-2">
+                <h3 className="font-semibold text-sheraton-navy-text mb-2">
                   Instant Booking
                 </h3>
                 <p className="text-sm text-muted-foreground">
@@ -327,7 +327,7 @@ const HomePage = ({ displayName = "Special Guest" }: HomePageProps) => {
 
               <Card className="text-center p-6 border-sheraton-gold border-2">
                 <Heart className="h-12 w-12 text-sheraton-gold mx-auto mb-4" />
-                <h3 className="font-semibold text-sheraton-navy mb-2">
+                <h3 className="font-semibold text-sheraton-navy-text mb-2">
                   Personal Touch
                 </h3>
                 <p className="text-sm text-muted-foreground">
@@ -344,7 +344,7 @@ const HomePage = ({ displayName = "Special Guest" }: HomePageProps) => {
         <div className="container">
           <div className="max-w-6xl mx-auto">
             <div className="text-center mb-12">
-              <h2 className="text-3xl md:text-4xl font-bold text-sheraton-navy mb-4">
+              <h2 className="text-3xl md:text-4xl font-bold text-sheraton-navy-text mb-4">
                 Why {hotelName}?
               </h2>
               <p className="text-lg text-muted-foreground">
@@ -359,7 +359,7 @@ const HomePage = ({ displayName = "Special Guest" }: HomePageProps) => {
                   <div className="w-16 h-16 mx-auto rounded-full sheraton-gradient flex items-center justify-center">
                     <Award className="h-8 w-8 text-sheraton-gold-foreground" />
                   </div>
-                  <h3 className="font-semibold text-sheraton-navy">
+                  <h3 className="font-semibold text-sheraton-navy-text">
                     {tenant.hotelClassification}-Star Luxury
                   </h3>
                   <p className="text-sm text-muted-foreground">
@@ -372,7 +372,7 @@ const HomePage = ({ displayName = "Special Guest" }: HomePageProps) => {
                 <div className="w-16 h-16 mx-auto rounded-full sheraton-gradient flex items-center justify-center">
                   <Shield className="h-8 w-8 text-sheraton-gold-foreground" />
                 </div>
-                <h3 className="font-semibold text-sheraton-navy">
+                <h3 className="font-semibold text-sheraton-navy-text">
                   Secure & Private
                 </h3>
                 <p className="text-sm text-muted-foreground">
@@ -384,7 +384,7 @@ const HomePage = ({ displayName = "Special Guest" }: HomePageProps) => {
                 <div className="w-16 h-16 mx-auto rounded-full sheraton-gradient flex items-center justify-center">
                   <Clock className="h-8 w-8 text-sheraton-gold-foreground" />
                 </div>
-                <h3 className="font-semibold text-sheraton-navy">
+                <h3 className="font-semibold text-sheraton-navy-text">
                   24/7 Service
                 </h3>
                 <p className="text-sm text-muted-foreground">
@@ -396,7 +396,7 @@ const HomePage = ({ displayName = "Special Guest" }: HomePageProps) => {
                 <div className="w-16 h-16 mx-auto rounded-full sheraton-gradient flex items-center justify-center">
                   <Sparkles className="h-8 w-8 text-sheraton-gold-foreground" />
                 </div>
-                <h3 className="font-semibold text-sheraton-navy">
+                <h3 className="font-semibold text-sheraton-navy-text">
                   Special Status
                 </h3>
                 <p className="text-sm text-muted-foreground">
@@ -413,7 +413,7 @@ const HomePage = ({ displayName = "Special Guest" }: HomePageProps) => {
         <div className="container">
           <div className="flex items-center justify-between">
             <div>
-              <h3 className="text-2xl font-bold text-sheraton-navy mb-2">
+              <h3 className="text-2xl font-bold text-sheraton-navy-text mb-2">
                 Experience an Issue?
               </h3>
               <p className="text-muted-foreground">
@@ -442,7 +442,7 @@ const HomePage = ({ displayName = "Special Guest" }: HomePageProps) => {
               <Link to="/profile">
                 <Button
                   size="lg"
-                  className="bg-white text-sheraton-navy hover:bg-white/90 dark:text-sheraton-navy px-8 py-6 text-lg font-semibold"
+                  className="bg-white text-sheraton-navy-text hover:bg-white/90 dark:text-sheraton-navy-text px-8 py-6 text-lg font-semibold"
                 >
                   <Crown className="mr-2 h-5 w-5" />
                   Create Your Special Account

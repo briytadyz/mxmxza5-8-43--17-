@@ -404,7 +404,7 @@ const TravelDeskPage = () => {
               Travel & Experiences
             </Badge>
           </div>
-          <h1 className="text-4xl md:text-5xl font-bold text-sheraton-navy mb-4">
+          <h1 className="text-4xl md:text-5xl font-bold text-sheraton-navy-text mb-4">
             Discover Amazing Experiences
           </h1>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
@@ -581,7 +581,7 @@ const TravelDeskPage = () => {
                         <div className="p-6">
                           <div className="flex items-start justify-between mb-3">
                             <div>
-                              <h3 className="text-xl font-bold text-sheraton-navy mb-2">
+                              <h3 className="text-xl font-bold text-sheraton-navy-text mb-2">
                                 {experience.title}
                               </h3>
                               <p className="text-muted-foreground text-sm mb-3">
@@ -603,7 +603,7 @@ const TravelDeskPage = () => {
                                 <span className="text-sm text-muted-foreground line-through">
                                   ${experience.originalPrice}
                                 </span>
-                                <span className="text-2xl font-bold text-sheraton-navy">
+                                <span className="text-2xl font-bold text-sheraton-navy-text">
                                   ${experience.price}
                                 </span>
                               </div>
@@ -706,7 +706,7 @@ const TravelDeskPage = () => {
                     <p className="text-muted-foreground mb-4">
                       {service.description}
                     </p>
-                    <div className="text-2xl font-bold text-sheraton-navy mb-4">
+                    <div className="text-2xl font-bold text-sheraton-navy-text mb-4">
                       ${service.price}
                     </div>
                     <Button className="w-full sheraton-gradient text-sheraton-gold-foreground">
@@ -963,7 +963,7 @@ const TravelDeskPage = () => {
                 <div className="flex items-center gap-4">
                   <div className="relative">
                     <ShoppingBag className="h-6 w-6" />
-                    <Badge className="absolute -top-2 -right-2 bg-white text-sheraton-navy min-w-[20px] h-5 p-0 flex items-center justify-center text-xs">
+                    <Badge className="absolute -top-2 -right-2 bg-white text-sheraton-navy-text min-w-[20px] h-5 p-0 flex items-center justify-center text-xs">
                       {getTotalItems()}
                     </Badge>
                   </div>
@@ -976,7 +976,7 @@ const TravelDeskPage = () => {
                   <Button
                     variant="secondary"
                     size="sm"
-                    className="bg-white text-sheraton-navy hover:bg-white/90"
+                    className="bg-white text-sheraton-navy-text hover:bg-white/90"
                     onClick={() => setShowTravelCheckout(true)}
                   >
                     Book All

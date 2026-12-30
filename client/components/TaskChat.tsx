@@ -138,7 +138,7 @@ export const TaskChat: React.FC<TaskChatProps> = ({
             <p className="text-xs font-semibold text-sheraton-gold uppercase tracking-wide mb-1">
               Live Negotiation Chat
             </p>
-            <p className="text-base text-sheraton-navy">
+            <p className="text-base text-sheraton-navy-text">
               With {otherPartyName}
             </p>
           </div>

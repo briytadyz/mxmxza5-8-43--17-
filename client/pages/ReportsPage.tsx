@@ -117,7 +117,7 @@ const ReportsPage: React.FC = () => {
               Reports & Analytics
             </Badge>
           </div>
-          <h1 className="text-4xl md:text-5xl font-bold text-sheraton-navy mb-4">
+          <h1 className="text-4xl md:text-5xl font-bold text-sheraton-navy-text mb-4">
             Reports & Analytics
           </h1>
           <p className="text-lg text-muted-foreground">
@@ -204,7 +204,7 @@ const ReportsPage: React.FC = () => {
                     >
                       <div className="flex items-start justify-between mb-3">
                         <div>
-                          <h3 className="font-semibold text-sheraton-navy">
+                          <h3 className="font-semibold text-sheraton-navy-text">
                             {staff.name}
                           </h3>
                           <p className="text-sm text-muted-foreground">
@@ -279,7 +279,7 @@ const ReportsPage: React.FC = () => {
                     >
                       <div className="flex items-start justify-between mb-3">
                         <div>
-                          <h3 className="font-semibold text-sheraton-navy">
+                          <h3 className="font-semibold text-sheraton-navy-text">
                             {vendor.name}
                           </h3>
                           <p className="text-sm text-muted-foreground">
