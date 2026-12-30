@@ -429,7 +429,7 @@ const HomePage = ({ displayName = "Special Guest" }: HomePageProps) => {
       <section className="py-20 sheraton-gradient">
         <div className="container text-center">
           <div className="max-w-3xl mx-auto text-sheraton-gold-foreground">
-            <Crown className="h-16 w-16 mx-auto mb-6 text-sheraton-gold-foreground" />
+            <Crown className="h-16 w-16 mx-auto mb-6 text-white" />
             <h2 className="text-3xl md:text-4xl font-bold mb-6 text-white">
               Ready to Feel Special?
             </h2>
