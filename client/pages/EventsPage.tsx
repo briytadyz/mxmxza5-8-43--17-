@@ -996,11 +996,10 @@ const EventsPage: React.FC = () => {
       <div key={event.id} className={featured ? "relative bg-card rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow" : "bg-card rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow"}>
         {featured && <div className="absolute top-4 right-4 z-10"><Badge className="bg-sheraton-gold text-sheraton-gold-foreground">Featured</Badge></div>}
         {event.image_url ? (
-          <div className={`relative overflow-hidden ${featured ? "h-48" : "h-40"}`}>
-            <img src={event.image_url} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full scale-110 object-cover opacity-60 blur-xl" />
-            <img src={event.image_url} alt={event.title} loading="lazy" className="relative h-full w-full object-contain" />
+          <div className={`flex items-center justify-center bg-muted ${featured ? "h-64" : "h-56"}`}>
+            <img src={event.image_url} alt={event.title} loading="lazy" className="h-full w-full object-contain" />
           </div>
-        ) : <div className={featured ? "h-48 bg-gradient-to-br from-sheraton-cream to-sheraton-pearl flex items-center justify-center" : "h-40 bg-gradient-to-br from-sheraton-cream to-sheraton-pearl flex items-center justify-center"}><Award className={featured ? "h-16 w-16 text-sheraton-gold-text" : "h-12 w-12 text-sheraton-gold-text"} /></div>}
+        ) : <div className={featured ? "h-64 bg-gradient-to-br from-sheraton-cream to-sheraton-pearl flex items-center justify-center" : "h-56 bg-gradient-to-br from-sheraton-cream to-sheraton-pearl flex items-center justify-center"}><Award className={featured ? "h-16 w-16 text-sheraton-gold-text" : "h-12 w-12 text-sheraton-gold-text"} /></div>}
         <div className={featured ? "p-6" : "p-4"}>
           {featured ? (
             <div className="flex items-center gap-2 mb-2"><Star className="h-4 w-4 text-yellow-500 fill-current" /><span className="text-sm text-muted-foreground">{event.rating.toFixed(1)}</span><span className="text-sm text-muted-foreground">• {event.host_name || tenant?.name || "Hotel"}</span></div>
