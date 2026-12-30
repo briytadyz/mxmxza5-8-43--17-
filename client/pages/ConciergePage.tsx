@@ -304,7 +304,7 @@ const ConciergePage: React.FC = () => {
             <ul className="space-y-2 mb-4">
               {category.services.slice(0, 3).map((service, index) => (
                 <li key={index} className="flex items-start space-x-2">
-                  <Check className="h-4 w-4 text-sheraton-gold mt-0.5 flex-shrink-0" />
+                  <Check className="h-4 w-4 text-sheraton-gold-text mt-0.5 flex-shrink-0" />
                   <span className="text-sm text-gray-700">{service}</span>
                 </li>
               ))}
@@ -337,7 +337,7 @@ const ConciergePage: React.FC = () => {
               key={index}
               className="p-4 border border-gray-200 rounded-lg hover:border-sheraton-gold hover:bg-sheraton-gold/5 transition-colors group"
             >
-              <action.icon className="h-8 w-8 text-sheraton-navy-text mx-auto mb-2 group-hover:text-sheraton-gold transition-colors" />
+              <action.icon className="h-8 w-8 text-sheraton-navy-text mx-auto mb-2 group-hover:text-sheraton-gold-text transition-colors" />
               <div className="text-sm font-medium text-gray-700 group-hover:text-sheraton-navy-text">
                 {action.label}
               </div>
@@ -756,7 +756,7 @@ const ConciergePage: React.FC = () => {
         {/* Header */}
         <div className="text-center mb-8">
           <div className="flex items-center justify-center space-x-3 mb-4">
-            <Crown className="h-10 w-10 text-sheraton-gold" />
+            <Crown className="h-10 w-10 text-sheraton-gold-text" />
             <h1 className="text-4xl font-bold text-sheraton-navy-text">
               Personal Concierge Services
             </h1>
@@ -797,17 +797,17 @@ const ConciergePage: React.FC = () => {
             <div className="rounded-md bg-white/70 p-4 text-left">
               <h2 className="mb-3 font-semibold text-sheraton-navy-text">Guest Contact</h2>
               <div className="space-y-2 text-sm text-gray-700">
-                <p className="flex items-center gap-2"><Phone className="h-4 w-4 text-sheraton-gold" /> {tenant?.contactPhone || "Coming soon"}</p>
-                <p className="flex items-center gap-2"><Mail className="h-4 w-4 text-sheraton-gold" /> {tenant?.contactEmail || "Coming soon"}</p>
-                <p className="flex items-center gap-2"><MapPin className="h-4 w-4 text-sheraton-gold" /> {tenant?.contactAddress || "Coming soon"}</p>
+                <p className="flex items-center gap-2"><Phone className="h-4 w-4 text-sheraton-gold-text" /> {tenant?.contactPhone || "Coming soon"}</p>
+                <p className="flex items-center gap-2"><Mail className="h-4 w-4 text-sheraton-gold-text" /> {tenant?.contactEmail || "Coming soon"}</p>
+                <p className="flex items-center gap-2"><MapPin className="h-4 w-4 text-sheraton-gold-text" /> {tenant?.contactAddress || "Coming soon"}</p>
               </div>
             </div>
             <div className="rounded-md bg-white/70 p-4 text-left">
               <h2 className="mb-3 font-semibold text-sheraton-navy-text">Operations Support</h2>
               <div className="space-y-2 text-sm text-gray-700">
-                <p className="flex items-center gap-2"><Phone className="h-4 w-4 text-sheraton-gold" /> {staffPhone || "Coming soon"}</p>
-                <p className="flex items-center gap-2"><Mail className="h-4 w-4 text-sheraton-gold" /> {staffEmail || "Coming soon"}</p>
-                <p className="flex items-center gap-2"><MapPin className="h-4 w-4 text-sheraton-gold" /> {staffAddress || "Coming soon"}</p>
+                <p className="flex items-center gap-2"><Phone className="h-4 w-4 text-sheraton-gold-text" /> {staffPhone || "Coming soon"}</p>
+                <p className="flex items-center gap-2"><Mail className="h-4 w-4 text-sheraton-gold-text" /> {staffEmail || "Coming soon"}</p>
+                <p className="flex items-center gap-2"><MapPin className="h-4 w-4 text-sheraton-gold-text" /> {staffAddress || "Coming soon"}</p>
               </div>
             </div>
           </div>

@@ -79,7 +79,7 @@ const NewTaskTab: React.FC<NewTaskTabProps> = ({
         <Card className="border-2 border-dashed border-sheraton-gold bg-sheraton-cream">
           <CardContent className="p-12 text-center">
             <div className="flex justify-center mb-6">
-              <Loader className="h-12 w-12 text-sheraton-gold animate-spin" />
+              <Loader className="h-12 w-12 text-sheraton-gold-text animate-spin" />
             </div>
             <p className="text-muted-foreground">Loading tasks and complaints...</p>
           </CardContent>

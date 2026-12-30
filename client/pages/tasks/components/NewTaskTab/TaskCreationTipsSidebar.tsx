@@ -8,7 +8,7 @@ const TaskCreationTipsSidebar: React.FC = () => {
       <Card className="bg-gradient-to-br from-sheraton-cream to-white border-sheraton-gold border-2">
         <CardHeader>
           <CardTitle className="text-base text-sheraton-navy-text flex items-center gap-2">
-            <Flag className="h-5 w-5 text-sheraton-gold" />
+            <Flag className="h-5 w-5 text-sheraton-gold-text" />
             Task Tips
           </CardTitle>
         </CardHeader>

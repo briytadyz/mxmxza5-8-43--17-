@@ -817,7 +817,7 @@ const CheckoutPage: React.FC<CheckoutPageProps> = ({
       {paymentMethod === "card" && (
         <div className="rounded-lg bg-gray-50 p-4">
           <div className="flex items-center gap-2 text-sm font-medium text-sheraton-navy-text">
-            <Shield className="h-4 w-4 text-sheraton-gold" />
+            <Shield className="h-4 w-4 text-sheraton-gold-text" />
             Secure card checkout
           </div>
           <p className="mt-2 text-sm text-gray-600">
@@ -1006,7 +1006,7 @@ const CheckoutPage: React.FC<CheckoutPageProps> = ({
           <header className="mb-6 flex items-start justify-between gap-4 border-b pb-6">
             <div>
               <h1 id="checkout-title" className="flex items-center space-x-2 text-lg font-semibold">
-                <Crown className="h-5 w-5 text-sheraton-gold" />
+                <Crown className="h-5 w-5 text-sheraton-gold-text" />
                 <span>Complete Your Order</span>
               </h1>
               <p className="mt-1 text-sm text-muted-foreground">

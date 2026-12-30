@@ -306,7 +306,7 @@ const ShopPage: React.FC = () => {
             >
               {/* Product Image */}
               <div className="relative h-48 bg-gradient-to-br from-sheraton-cream to-sheraton-pearl flex items-center justify-center">
-                <Package className="h-16 w-16 text-sheraton-gold" />
+                <Package className="h-16 w-16 text-sheraton-gold-text" />
                 {product.bestseller && (
                   <Badge className="absolute top-2 left-2 bg-sheraton-gold text-sheraton-gold-foreground">
                     Bestseller

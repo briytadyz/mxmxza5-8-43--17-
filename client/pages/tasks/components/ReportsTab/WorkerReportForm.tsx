@@ -372,7 +372,7 @@ const WorkerReportForm: React.FC<WorkerReportFormProps> = ({
           <div>
             <div className="flex justify-between items-center mb-2">
               <label className="text-sm font-medium text-gray-700">Completion Percentage</label>
-              <span className="text-lg font-semibold text-sheraton-gold">{percentage}%</span>
+              <span className="text-lg font-semibold text-sheraton-gold-text">{percentage}%</span>
             </div>
             <input
               type="range"
@@ -409,7 +409,7 @@ const WorkerReportForm: React.FC<WorkerReportFormProps> = ({
                   type="checkbox"
                   checked={completedItems.has(item.id)}
                   onChange={() => handleChecklistToggle(item.id)}
-                  className="mt-1 w-5 h-5 text-sheraton-gold rounded cursor-pointer"
+                  className="mt-1 w-5 h-5 text-sheraton-gold-text rounded cursor-pointer"
                 />
                 <div className="flex-1">
                   <p className="font-medium text-gray-800">{item.label}</p>
@@ -462,7 +462,7 @@ const WorkerReportForm: React.FC<WorkerReportFormProps> = ({
                             href={evidence.attachments.b2_url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-xs text-sheraton-gold hover:underline inline-block"
+                            className="text-xs text-sheraton-gold-text hover:underline inline-block"
                           >
                             📎 {evidence.attachments.original_name}
                           </a>
@@ -505,7 +505,7 @@ const WorkerReportForm: React.FC<WorkerReportFormProps> = ({
                             href={evidence.attachments.b2_url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-xs text-sheraton-gold hover:underline inline-block"
+                            className="text-xs text-sheraton-gold-text hover:underline inline-block"
                           >
                             📎 {evidence.attachments.original_name}
                           </a>
@@ -526,7 +526,7 @@ const WorkerReportForm: React.FC<WorkerReportFormProps> = ({
           {!showEvidenceUpload ? (
             <button
               onClick={() => setShowEvidenceUpload(true)}
-              className="w-full px-4 py-2 border-2 border-sheraton-gold text-sheraton-gold rounded-lg font-medium hover:bg-sheraton-gold hover:bg-opacity-5"
+              className="w-full px-4 py-2 border-2 border-sheraton-gold text-sheraton-gold-text rounded-lg font-medium hover:bg-sheraton-gold hover:bg-opacity-5"
             >
               + Upload Evidence
             </button>

@@ -190,7 +190,7 @@ const LoginPage: React.FC = () => {
         {/* Header */}
         <div className="text-center mb-[clamp(1rem,4dvh,2rem)]">
           <div className="flex items-center justify-center mb-[clamp(0.5rem,2dvh,1rem)]">
-            <Crown className="w-8 h-8 text-sheraton-gold" />
+            <Crown className="w-8 h-8 text-sheraton-gold-text" />
           </div>
           <h1 className="text-[clamp(1.5rem,4dvh,1.875rem)] font-bold text-sheraton-navy-text mb-[clamp(0.25rem,1dvh,0.5rem)]">
             Most Welcome!
@@ -303,7 +303,7 @@ const LoginPage: React.FC = () => {
             </label>
             <Link
               to="/forgot-password"
-              className="text-sm text-sheraton-gold hover:text-foreground"
+              className="text-sm text-sheraton-gold-text hover:text-foreground"
             >
               Forgot password?
             </Link>

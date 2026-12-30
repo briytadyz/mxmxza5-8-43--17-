@@ -184,7 +184,7 @@ const TaskCreationForm: React.FC<TaskCreationFormProps> = ({
     <Card data-task-form>
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
-          <PlusCircle className="h-5 w-5 text-sheraton-gold" />
+          <PlusCircle className="h-5 w-5 text-sheraton-gold-text" />
           Create New Task
         </CardTitle>
         <p className="text-sm text-muted-foreground mt-2">

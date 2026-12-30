@@ -995,7 +995,7 @@ const EventsPage: React.FC = () => {
     return (
       <div key={event.id} className={featured ? "relative bg-card rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow" : "bg-card rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow"}>
         {featured && <div className="absolute top-4 right-4 z-10"><Badge className="bg-sheraton-gold text-sheraton-gold-foreground">Featured</Badge></div>}
-        {event.image_url ? <img src={event.image_url} alt={event.title} loading="lazy" className={featured ? "h-48 w-full object-cover" : "h-40 w-full object-cover"} /> : <div className={featured ? "h-48 bg-gradient-to-br from-sheraton-cream to-sheraton-pearl flex items-center justify-center" : "h-40 bg-gradient-to-br from-sheraton-cream to-sheraton-pearl flex items-center justify-center"}><Award className={featured ? "h-16 w-16 text-sheraton-gold" : "h-12 w-12 text-sheraton-gold"} /></div>}
+        {event.image_url ? <img src={event.image_url} alt={event.title} loading="lazy" className={featured ? "h-48 w-full object-cover" : "h-40 w-full object-cover"} /> : <div className={featured ? "h-48 bg-gradient-to-br from-sheraton-cream to-sheraton-pearl flex items-center justify-center" : "h-40 bg-gradient-to-br from-sheraton-cream to-sheraton-pearl flex items-center justify-center"}><Award className={featured ? "h-16 w-16 text-sheraton-gold-text" : "h-12 w-12 text-sheraton-gold-text"} /></div>}
         <div className={featured ? "p-6" : "p-4"}>
           {featured ? (
             <div className="flex items-center gap-2 mb-2"><Star className="h-4 w-4 text-yellow-500 fill-current" /><span className="text-sm text-muted-foreground">{event.rating.toFixed(1)}</span><span className="text-sm text-muted-foreground">• {event.host_name || tenant?.name || "Hotel"}</span></div>
@@ -1012,7 +1012,7 @@ const EventsPage: React.FC = () => {
             <div className="flex gap-2">
               {(canManageEvents || operationalEventIds.has(event.id)) && <Button variant="outline" size="sm" onClick={() => navigate(`/events/operations/${event.id}`)}>Operations</Button>}
               {!event.is_private && <Button variant="outline" size="sm" onClick={() => void shareEvent(event)} aria-label="Share event"><Share2 className="h-4 w-4" /></Button>}
-              <Button variant="outline" size="sm" onClick={() => void toggleFavorite(event.id)} aria-label={isFavorite ? "Remove saved event" : "Save event"}><Heart className={`h-4 w-4 ${isFavorite ? "fill-sheraton-gold text-sheraton-gold" : ""}`} /></Button>
+              <Button variant="outline" size="sm" onClick={() => void toggleFavorite(event.id)} aria-label={isFavorite ? "Remove saved event" : "Save event"}><Heart className={`h-4 w-4 ${isFavorite ? "fill-sheraton-gold text-sheraton-gold-text" : ""}`} /></Button>
               <Button variant={featured ? "default" : "outline"} size="sm" className={featured ? "bg-sheraton-gold hover:bg-sheraton-gold/90 text-sheraton-gold-foreground" : ""} onClick={() => openEventDetail(event)}>Details</Button>
             </div>
           </div>

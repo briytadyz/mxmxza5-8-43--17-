@@ -417,7 +417,7 @@ const StaffPortalPage = () => {
         {/* Header */}
         <div className="text-center mb-8">
           <div className="flex items-center justify-center mb-4">
-            <Briefcase className="h-8 w-8 text-sheraton-gold mr-2" />
+            <Briefcase className="h-8 w-8 text-sheraton-gold-text mr-2" />
             <Badge className="bg-sheraton-gold text-sheraton-gold-foreground px-4 py-2">
               Staff Portal
             </Badge>
@@ -509,7 +509,7 @@ const StaffPortalPage = () => {
                 <CardContent className="space-y-4">
                   <div className="grid grid-cols-2 gap-4 text-center">
                     <div>
-                      <div className="text-2xl font-bold text-sheraton-gold">
+                      <div className="text-2xl font-bold text-sheraton-gold-text">
                         {staffData.performanceScore}
                       </div>
                       <div className="text-xs text-muted-foreground">
@@ -517,7 +517,7 @@ const StaffPortalPage = () => {
                       </div>
                     </div>
                     <div>
-                      <div className="text-2xl font-bold text-sheraton-gold">
+                      <div className="text-2xl font-bold text-sheraton-gold-text">
                         {staffData.tasksCompleted}
                       </div>
                       <div className="text-xs text-muted-foreground">
@@ -571,7 +571,7 @@ const StaffPortalPage = () => {
               <Card className="lg:col-span-2">
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
-                    <CheckSquare className="h-5 w-5 text-sheraton-gold" />
+                    <CheckSquare className="h-5 w-5 text-sheraton-gold-text" />
                     Today's Priority Tasks
                   </CardTitle>
                 </CardHeader>
@@ -626,7 +626,7 @@ const StaffPortalPage = () => {
             <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
               <Card className="text-center">
                 <CardContent className="p-6">
-                  <Trophy className="h-8 w-8 mx-auto mb-2 text-sheraton-gold" />
+                  <Trophy className="h-8 w-8 mx-auto mb-2 text-sheraton-gold-text" />
                   <div className="text-2xl font-bold text-sheraton-navy-text">
                     {staffData.performanceScore}%
                   </div>
@@ -638,7 +638,7 @@ const StaffPortalPage = () => {
 
               <Card className="text-center">
                 <CardContent className="p-6">
-                  <Target className="h-8 w-8 mx-auto mb-2 text-sheraton-gold" />
+                  <Target className="h-8 w-8 mx-auto mb-2 text-sheraton-gold-text" />
                   <div className="text-2xl font-bold text-sheraton-navy-text">
                     {staffData.tasksCompleted}/{staffData.tasksTotal}
                   </div>
@@ -650,7 +650,7 @@ const StaffPortalPage = () => {
 
               <Card className="text-center">
                 <CardContent className="p-6">
-                  <GraduationCap className="h-8 w-8 mx-auto mb-2 text-sheraton-gold" />
+                  <GraduationCap className="h-8 w-8 mx-auto mb-2 text-sheraton-gold-text" />
                   <div className="text-2xl font-bold text-sheraton-navy-text">
                     {staffData.completedTraining}/{staffData.totalTraining}
                   </div>
@@ -662,7 +662,7 @@ const StaffPortalPage = () => {
 
               <Card className="text-center">
                 <CardContent className="p-6">
-                  <Star className="h-8 w-8 mx-auto mb-2 text-sheraton-gold" />
+                  <Star className="h-8 w-8 mx-auto mb-2 text-sheraton-gold-text" />
                   <div className="text-2xl font-bold text-sheraton-navy-text">
                     4.8/5
                   </div>
@@ -677,7 +677,7 @@ const StaffPortalPage = () => {
             <Card>
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
-                  <Bell className="h-5 w-5 text-sheraton-gold" />
+                  <Bell className="h-5 w-5 text-sheraton-gold-text" />
                   Important Announcements
                 </CardTitle>
               </CardHeader>
@@ -728,7 +728,7 @@ const StaffPortalPage = () => {
               <Card>
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
-                    <ClipboardList className="h-5 w-5 text-sheraton-gold" />
+                    <ClipboardList className="h-5 w-5 text-sheraton-gold-text" />
                     Pending Tasks
                   </CardTitle>
                 </CardHeader>
@@ -840,7 +840,7 @@ const StaffPortalPage = () => {
             <Card>
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
-                  <PlusCircle className="h-5 w-5 text-sheraton-gold" />
+                  <PlusCircle className="h-5 w-5 text-sheraton-gold-text" />
                   Create & Allocate New Task
                 </CardTitle>
                 <p className="text-sm text-muted-foreground mt-2">
@@ -1056,7 +1056,7 @@ const StaffPortalPage = () => {
                     <Card className="bg-sheraton-gold/5 border-sheraton-gold/20">
                       <CardHeader>
                         <CardTitle className="text-base flex items-center gap-2">
-                          <Lightbulb className="h-4 w-4 text-sheraton-gold" />
+                          <Lightbulb className="h-4 w-4 text-sheraton-gold-text" />
                           Task Tips
                         </CardTitle>
                       </CardHeader>
@@ -1093,7 +1093,7 @@ const StaffPortalPage = () => {
                     <Card>
                       <CardHeader>
                         <CardTitle className="text-base flex items-center gap-2">
-                          <Users className="h-4 w-4 text-sheraton-gold" />
+                          <Users className="h-4 w-4 text-sheraton-gold-text" />
                           Recently Active
                         </CardTitle>
                       </CardHeader>
@@ -1121,7 +1121,7 @@ const StaffPortalPage = () => {
             <Card>
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
-                  <GraduationCap className="h-5 w-5 text-sheraton-gold" />
+                  <GraduationCap className="h-5 w-5 text-sheraton-gold-text" />
                   Professional Development & Training
                 </CardTitle>
               </CardHeader>
@@ -1207,7 +1207,7 @@ const StaffPortalPage = () => {
             <Card>
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
-                  <FileText className="h-5 w-5 text-sheraton-gold" />
+                  <FileText className="h-5 w-5 text-sheraton-gold-text" />
                   Submit Daily Report
                 </CardTitle>
               </CardHeader>
@@ -1279,7 +1279,7 @@ const StaffPortalPage = () => {
               <Card>
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
-                    <MessageCircle className="h-5 w-5 text-sheraton-gold" />
+                    <MessageCircle className="h-5 w-5 text-sheraton-gold-text" />
                     Staff Forum
                   </CardTitle>
                 </CardHeader>
@@ -1311,7 +1311,7 @@ const StaffPortalPage = () => {
               <Card>
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
-                    <Phone className="h-5 w-5 text-sheraton-gold" />
+                    <Phone className="h-5 w-5 text-sheraton-gold-text" />
                     Emergency Contacts
                   </CardTitle>
                 </CardHeader>
@@ -1360,7 +1360,7 @@ const StaffPortalPage = () => {
               <Card>
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
-                    <BookOpen className="h-5 w-5 text-sheraton-gold" />
+                    <BookOpen className="h-5 w-5 text-sheraton-gold-text" />
                     Procedures Manual
                   </CardTitle>
                 </CardHeader>
@@ -1387,7 +1387,7 @@ const StaffPortalPage = () => {
               <Card>
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
-                    <Settings className="h-5 w-5 text-sheraton-gold" />
+                    <Settings className="h-5 w-5 text-sheraton-gold-text" />
                     System Access
                   </CardTitle>
                 </CardHeader>
@@ -1414,13 +1414,13 @@ const StaffPortalPage = () => {
               <Card>
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
-                    <Trophy className="h-5 w-5 text-sheraton-gold" />
+                    <Trophy className="h-5 w-5 text-sheraton-gold-text" />
                     Recognition
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-3">
                   <div className="text-center p-4 bg-sheraton-gold/10 rounded-lg">
-                    <Award className="h-8 w-8 mx-auto mb-2 text-sheraton-gold" />
+                    <Award className="h-8 w-8 mx-auto mb-2 text-sheraton-gold-text" />
                     <div className="font-semibold">Employee of the Month</div>
                     <div className="text-sm text-muted-foreground">
                       December 2023

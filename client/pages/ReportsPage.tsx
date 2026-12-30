@@ -112,7 +112,7 @@ const ReportsPage: React.FC = () => {
         {/* Header */}
         <div className="text-center mb-8">
           <div className="flex items-center justify-center mb-4">
-            <BarChart3 className="h-8 w-8 text-sheraton-gold mr-2" />
+            <BarChart3 className="h-8 w-8 text-sheraton-gold-text mr-2" />
             <Badge className="bg-sheraton-gold text-sheraton-gold-foreground px-4 py-2">
               Reports & Analytics
             </Badge>
@@ -156,7 +156,7 @@ const ReportsPage: React.FC = () => {
                             {report.description}
                           </p>
                         </div>
-                        <Icon className="h-5 w-5 text-sheraton-gold" />
+                        <Icon className="h-5 w-5 text-sheraton-gold-text" />
                       </div>
                     </CardHeader>
                     <CardContent className="space-y-3">

@@ -102,7 +102,7 @@ export default function BillingPlansPage() {
                 <div className="space-y-3 mb-8 flex-1">
                   {plan.features.map((feature) => (
                     <div key={feature} className="flex items-start gap-3">
-                      <Check className="h-5 w-5 text-sheraton-gold flex-shrink-0 mt-0.5" />
+                      <Check className="h-5 w-5 text-sheraton-gold-text flex-shrink-0 mt-0.5" />
                       <span className="text-sm">{feature}</span>
                     </div>
                   ))}

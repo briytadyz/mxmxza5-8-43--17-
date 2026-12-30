@@ -336,7 +336,7 @@ const ProfilePage = () => {
         {/* Header */}
         <div className="text-center mb-8">
           <div className="flex items-center justify-center mb-4">
-            <Crown className="h-8 w-8 text-sheraton-gold mr-2" />
+            <Crown className="h-8 w-8 text-sheraton-gold-text mr-2" />
             <Badge className="bg-sheraton-gold text-sheraton-gold-foreground px-4 py-2">
               Special Guest Member
             </Badge>
@@ -441,7 +441,7 @@ const ProfilePage = () => {
                 </CardHeader>
                 <CardContent className="space-y-4">
                   <div className="text-center">
-                    <div className="text-2xl font-bold text-sheraton-gold mb-1">
+                    <div className="text-2xl font-bold text-sheraton-gold-text mb-1">
                       {loyaltyData.currentPoints.toLocaleString()}
                     </div>
                     <div className="text-sm text-muted-foreground">
@@ -488,7 +488,7 @@ const ProfilePage = () => {
               <Card className="lg:col-span-2">
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
-                    <Sparkles className="h-5 w-5 text-sheraton-gold" />
+                    <Sparkles className="h-5 w-5 text-sheraton-gold-text" />
                     Your Special Moments
                   </CardTitle>
                 </CardHeader>
@@ -568,7 +568,7 @@ const ProfilePage = () => {
                         className="w-full h-20 flex flex-col gap-2"
                         variant="outline"
                       >
-                        <Utensils className="h-6 w-6 text-sheraton-gold" />
+                        <Utensils className="h-6 w-6 text-sheraton-gold-text" />
                         <span className="text-xs">Order Food</span>
                       </Button>
                     </Link>
@@ -577,7 +577,7 @@ const ProfilePage = () => {
                         className="w-full h-20 flex flex-col gap-2"
                         variant="outline"
                       >
-                        <Sparkles className="h-6 w-6 text-sheraton-gold" />
+                        <Sparkles className="h-6 w-6 text-sheraton-gold-text" />
                         <span className="text-xs">Book Spa</span>
                       </Button>
                     </Link>
@@ -586,7 +586,7 @@ const ProfilePage = () => {
                         className="w-full h-20 flex flex-col gap-2"
                         variant="outline"
                       >
-                        <Calendar className="h-6 w-6 text-sheraton-gold" />
+                        <Calendar className="h-6 w-6 text-sheraton-gold-text" />
                         <span className="text-xs">Events</span>
                       </Button>
                     </Link>
@@ -639,7 +639,7 @@ const ProfilePage = () => {
             <Card>
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
-                  <History className="h-5 w-5 text-sheraton-gold" />
+                  <History className="h-5 w-5 text-sheraton-gold-text" />
                   Recent Activity
                 </CardTitle>
               </CardHeader>
@@ -746,7 +746,7 @@ const ProfilePage = () => {
               <Card>
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
-                    <Award className="h-5 w-5 text-sheraton-gold" />
+                    <Award className="h-5 w-5 text-sheraton-gold-text" />
                     {loyaltyData.currentTier} Benefits
                   </CardTitle>
                 </CardHeader>
@@ -771,7 +771,7 @@ const ProfilePage = () => {
                         .slice(0, 3)
                         .map((benefit, index) => (
                           <div key={index} className="flex items-center gap-2">
-                            <Target className="h-4 w-4 text-sheraton-gold" />
+                            <Target className="h-4 w-4 text-sheraton-gold-text" />
                             <span className="text-sm text-muted-foreground">
                               {benefit}
                             </span>
@@ -787,7 +787,7 @@ const ProfilePage = () => {
             <Card>
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
-                  <TrendingUp className="h-5 w-5 text-sheraton-gold" />
+                  <TrendingUp className="h-5 w-5 text-sheraton-gold-text" />
                   How to Earn More Points
                 </CardTitle>
               </CardHeader>
@@ -798,7 +798,7 @@ const ProfilePage = () => {
                       key={index}
                       className="text-center p-4 border rounded-lg"
                     >
-                      <activity.icon className="h-8 w-8 mx-auto mb-2 text-sheraton-gold" />
+                      <activity.icon className="h-8 w-8 mx-auto mb-2 text-sheraton-gold-text" />
                       <h3 className="font-medium mb-1">{activity.activity}</h3>
                       <p className="text-sm text-muted-foreground">
                         {activity.points}
@@ -920,7 +920,7 @@ const ProfilePage = () => {
             <Card>
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
-                  <Receipt className="h-5 w-5 text-sheraton-gold" />
+                  <Receipt className="h-5 w-5 text-sheraton-gold-text" />
                   Transaction History & E-Receipts
                 </CardTitle>
               </CardHeader>
@@ -982,7 +982,7 @@ const ProfilePage = () => {
             <Card>
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
-                  <Heart className="h-5 w-5 text-sheraton-gold" />
+                  <Heart className="h-5 w-5 text-sheraton-gold-text" />
                   Your Special Preferences
                 </CardTitle>
               </CardHeader>
@@ -1082,13 +1082,13 @@ const ProfilePage = () => {
             <Card>
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
-                  <Users className="h-5 w-5 text-sheraton-gold" />
+                  <Users className="h-5 w-5 text-sheraton-gold-text" />
                   Refer Friends & Earn
                 </CardTitle>
               </CardHeader>
               <CardContent className="space-y-6">
                 <div className="text-center p-6 bg-sheraton-gold/10 rounded-lg">
-                  <Gift className="h-12 w-12 mx-auto mb-4 text-sheraton-gold" />
+                  <Gift className="h-12 w-12 mx-auto mb-4 text-sheraton-gold-text" />
                   <h3 className="text-xl font-bold mb-2">Earn {rewards?.policy.referrerBonusPoints ?? 250} Points</h3>
                   <p className="text-muted-foreground mb-4">
                     For each friend who joins and makes their first booking
@@ -1126,7 +1126,7 @@ const ProfilePage = () => {
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                   <div className="text-center p-4 border rounded-lg">
-                    <div className="text-2xl font-bold text-sheraton-gold">
+                    <div className="text-2xl font-bold text-sheraton-gold-text">
                       {rewards?.referrals.total ?? 0}
                     </div>
                     <div className="text-sm text-muted-foreground">
@@ -1134,7 +1134,7 @@ const ProfilePage = () => {
                     </div>
                   </div>
                   <div className="text-center p-4 border rounded-lg">
-                    <div className="text-2xl font-bold text-sheraton-gold">
+                    <div className="text-2xl font-bold text-sheraton-gold-text">
                       {rewards?.referrals.qualified ?? 0}
                     </div>
                     <div className="text-sm text-muted-foreground">
@@ -1142,7 +1142,7 @@ const ProfilePage = () => {
                     </div>
                   </div>
                   <div className="text-center p-4 border rounded-lg">
-                    <div className="text-2xl font-bold text-sheraton-gold">
+                    <div className="text-2xl font-bold text-sheraton-gold-text">
                       {(rewards?.referrals.pointsEarned ?? 0).toLocaleString()}
                     </div>
                     <div className="text-sm text-muted-foreground">

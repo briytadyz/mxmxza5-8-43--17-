@@ -574,7 +574,7 @@ const ServicesProfilePage = () => {
         {/* Header */}
         <div className="text-center mb-8">
           <div className="flex items-center justify-center mb-4">
-            <Briefcase className="h-8 w-8 text-sheraton-gold mr-2" />
+            <Briefcase className="h-8 w-8 text-sheraton-gold-text mr-2" />
             <Badge className="bg-sheraton-gold text-sheraton-gold-foreground px-4 py-2">
               {userRole === 'manager' ? 'Property Manager' : userRole === 'guest' ? 'Guest Member' : 'Worker'}
             </Badge>
@@ -694,7 +694,7 @@ const ServicesProfilePage = () => {
                     </CardHeader>
                     <CardContent className="space-y-4">
                       <div className="text-center">
-                        <div className="text-2xl font-bold text-sheraton-gold mb-1">
+                        <div className="text-2xl font-bold text-sheraton-gold-text mb-1">
                           {format(new Date(userData.memberSince), "MMM yyyy")}
                         </div>
                         <div className="text-sm text-muted-foreground">
@@ -725,7 +725,7 @@ const ServicesProfilePage = () => {
                   <Card className="lg:col-span-2">
                     <CardHeader>
                       <CardTitle className="flex items-center gap-2">
-                        <Zap className="h-5 w-5 text-sheraton-gold" />
+                        <Zap className="h-5 w-5 text-sheraton-gold-text" />
                         Management Overview
                       </CardTitle>
                     </CardHeader>
@@ -765,7 +765,7 @@ const ServicesProfilePage = () => {
                             className="w-full h-20 flex flex-col gap-2"
                             variant="outline"
                           >
-                            <BarChart3 className="h-6 w-6 text-sheraton-gold" />
+                            <BarChart3 className="h-6 w-6 text-sheraton-gold-text" />
                             <span className="text-xs">Reports</span>
                           </Button>
                         </Link>
@@ -774,7 +774,7 @@ const ServicesProfilePage = () => {
                             className="w-full h-20 flex flex-col gap-2"
                             variant="outline"
                           >
-                            <Users className="h-6 w-6 text-sheraton-gold" />
+                            <Users className="h-6 w-6 text-sheraton-gold-text" />
                             <span className="text-xs">Team</span>
                           </Button>
                         </Link>
@@ -783,7 +783,7 @@ const ServicesProfilePage = () => {
                             className="w-full h-20 flex flex-col gap-2"
                             variant="outline"
                           >
-                            <Settings className="h-6 w-6 text-sheraton-gold" />
+                            <Settings className="h-6 w-6 text-sheraton-gold-text" />
                             <span className="text-xs">Settings</span>
                           </Button>
                         </Link>
@@ -810,7 +810,7 @@ const ServicesProfilePage = () => {
                 <Card>
                   <CardHeader>
                     <CardTitle className="flex items-center gap-2">
-                      <History className="h-5 w-5 text-sheraton-gold" />
+                      <History className="h-5 w-5 text-sheraton-gold-text" />
                       Recent Tasks
                     </CardTitle>
                   </CardHeader>
@@ -896,7 +896,7 @@ const ServicesProfilePage = () => {
                     </CardHeader>
                     <CardContent className="space-y-4">
                       <div className="text-center">
-                        <div className="text-2xl font-bold text-sheraton-gold mb-1">
+                        <div className="text-2xl font-bold text-sheraton-gold-text mb-1">
                           {performanceData.currentRating}
                         </div>
                         <div className="text-sm text-muted-foreground">
@@ -943,7 +943,7 @@ const ServicesProfilePage = () => {
                   <Card className="lg:col-span-2">
                     <CardHeader>
                       <CardTitle className="flex items-center gap-2">
-                        <Zap className="h-5 w-5 text-sheraton-gold" />
+                        <Zap className="h-5 w-5 text-sheraton-gold-text" />
                         Performance Overview
                       </CardTitle>
                     </CardHeader>
@@ -983,7 +983,7 @@ const ServicesProfilePage = () => {
                             className="w-full h-20 flex flex-col gap-2"
                             variant="outline"
                           >
-                            <BarChart3 className="h-6 w-6 text-sheraton-gold" />
+                            <BarChart3 className="h-6 w-6 text-sheraton-gold-text" />
                             <span className="text-xs">Reports</span>
                           </Button>
                         </Link>
@@ -992,7 +992,7 @@ const ServicesProfilePage = () => {
                             className="w-full h-20 flex flex-col gap-2"
                             variant="outline"
                           >
-                            <Users className="h-6 w-6 text-sheraton-gold" />
+                            <Users className="h-6 w-6 text-sheraton-gold-text" />
                             <span className="text-xs">Team</span>
                           </Button>
                         </Link>
@@ -1001,7 +1001,7 @@ const ServicesProfilePage = () => {
                             className="w-full h-20 flex flex-col gap-2"
                             variant="outline"
                           >
-                            <Settings className="h-6 w-6 text-sheraton-gold" />
+                            <Settings className="h-6 w-6 text-sheraton-gold-text" />
                             <span className="text-xs">Settings</span>
                           </Button>
                         </Link>
@@ -1045,7 +1045,7 @@ const ServicesProfilePage = () => {
                 <Card>
                   <CardHeader>
                     <CardTitle className="flex items-center gap-2">
-                      <History className="h-5 w-5 text-sheraton-gold" />
+                      <History className="h-5 w-5 text-sheraton-gold-text" />
                       Recent Activities
                     </CardTitle>
                   </CardHeader>
@@ -1155,7 +1155,7 @@ const ServicesProfilePage = () => {
                   <Card>
                     <CardHeader>
                       <CardTitle className="flex items-center gap-2">
-                        <Users className="h-5 w-5 text-sheraton-gold" />
+                        <Users className="h-5 w-5 text-sheraton-gold-text" />
                         Service Team Performance
                       </CardTitle>
                     </CardHeader>
@@ -1192,29 +1192,29 @@ const ServicesProfilePage = () => {
                 <Card>
                   <CardHeader>
                     <CardTitle className="flex items-center gap-2">
-                      <TrendingUp className="h-5 w-5 text-sheraton-gold" />
+                      <TrendingUp className="h-5 w-5 text-sheraton-gold-text" />
                       Property Management Metrics
                     </CardTitle>
                   </CardHeader>
                   <CardContent>
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
                       <div className="text-center p-4 border rounded-lg">
-                        <DollarSign className="h-8 w-8 mx-auto mb-2 text-sheraton-gold" />
+                        <DollarSign className="h-8 w-8 mx-auto mb-2 text-sheraton-gold-text" />
                         <h3 className="font-medium text-sm mb-1">Budget Utilization</h3>
                         <p className="text-lg font-semibold">85%</p>
                       </div>
                       <div className="text-center p-4 border rounded-lg">
-                        <Clock className="h-8 w-8 mx-auto mb-2 text-sheraton-gold" />
+                        <Clock className="h-8 w-8 mx-auto mb-2 text-sheraton-gold-text" />
                         <h3 className="font-medium text-sm mb-1">On-Time Rate</h3>
                         <p className="text-lg font-semibold">96%</p>
                       </div>
                       <div className="text-center p-4 border rounded-lg">
-                        <Star className="h-8 w-8 mx-auto mb-2 text-sheraton-gold" />
+                        <Star className="h-8 w-8 mx-auto mb-2 text-sheraton-gold-text" />
                         <h3 className="font-medium text-sm mb-1">Avg Rating</h3>
                         <p className="text-lg font-semibold">4.7/5</p>
                       </div>
                       <div className="text-center p-4 border rounded-lg">
-                        <CheckCircle className="h-8 w-8 mx-auto mb-2 text-sheraton-gold" />
+                        <CheckCircle className="h-8 w-8 mx-auto mb-2 text-sheraton-gold-text" />
                         <h3 className="font-medium text-sm mb-1">Completion Rate</h3>
                         <p className="text-lg font-semibold">98%</p>
                       </div>
@@ -1283,7 +1283,7 @@ const ServicesProfilePage = () => {
                   <Card>
                     <CardHeader>
                       <CardTitle className="flex items-center gap-2">
-                        <Award className="h-5 w-5 text-sheraton-gold" />
+                        <Award className="h-5 w-5 text-sheraton-gold-text" />
                         {performanceData.performanceTier} Benefits
                       </CardTitle>
                     </CardHeader>
@@ -1308,7 +1308,7 @@ const ServicesProfilePage = () => {
                             .slice(0, 3)
                             .map((benefit, index) => (
                               <div key={index} className="flex items-center gap-2">
-                                <Target className="h-4 w-4 text-sheraton-gold" />
+                                <Target className="h-4 w-4 text-sheraton-gold-text" />
                                 <span className="text-sm text-muted-foreground">
                                   {benefit}
                                 </span>
@@ -1324,7 +1324,7 @@ const ServicesProfilePage = () => {
                 <Card>
                   <CardHeader>
                     <CardTitle className="flex items-center gap-2">
-                      <TrendingUp className="h-5 w-5 text-sheraton-gold" />
+                      <TrendingUp className="h-5 w-5 text-sheraton-gold-text" />
                       Ways to Earn Recognition Points
                     </CardTitle>
                   </CardHeader>
@@ -1335,7 +1335,7 @@ const ServicesProfilePage = () => {
                           key={index}
                           className="text-center p-4 border rounded-lg"
                         >
-                          <activity.icon className="h-8 w-8 mx-auto mb-2 text-sheraton-gold" />
+                          <activity.icon className="h-8 w-8 mx-auto mb-2 text-sheraton-gold-text" />
                           <h3 className="font-medium mb-1">{activity.activity}</h3>
                           <p className="text-sm text-muted-foreground">
                             {activity.points}
@@ -1543,7 +1543,7 @@ const ServicesProfilePage = () => {
               <Card>
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
-                    <Briefcase className="h-5 w-5 text-sheraton-gold" />
+                    <Briefcase className="h-5 w-5 text-sheraton-gold-text" />
                     Worker Directory
                   </CardTitle>
                   <p className="text-sm text-muted-foreground">Choose whether hotel managers can discover your services. Your private reports and work media are not shared in the directory.</p>
@@ -1683,7 +1683,7 @@ const ServicesProfilePage = () => {
                 <Card>
                   <CardHeader>
                     <CardTitle className="flex items-center gap-2">
-                      <BarChart3 className="h-5 w-5 text-sheraton-gold" />
+                      <BarChart3 className="h-5 w-5 text-sheraton-gold-text" />
                       Management Reports
                     </CardTitle>
                   </CardHeader>
@@ -1751,7 +1751,7 @@ const ServicesProfilePage = () => {
                 <Card>
                   <CardHeader>
                     <CardTitle className="flex items-center gap-2">
-                      <History className="h-5 w-5 text-sheraton-gold" />
+                      <History className="h-5 w-5 text-sheraton-gold-text" />
                       Recent Activity Log
                     </CardTitle>
                   </CardHeader>
@@ -1780,7 +1780,7 @@ const ServicesProfilePage = () => {
               <Card>
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
-                    <Receipt className="h-5 w-5 text-sheraton-gold" />
+                    <Receipt className="h-5 w-5 text-sheraton-gold-text" />
                     Activity History & Earnings
                   </CardTitle>
                 </CardHeader>
@@ -1848,7 +1848,7 @@ const ServicesProfilePage = () => {
             <Card>
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
-                  <Heart className="h-5 w-5 text-sheraton-gold" />
+                  <Heart className="h-5 w-5 text-sheraton-gold-text" />
                   Your Preferences
                 </CardTitle>
               </CardHeader>
@@ -2109,11 +2109,11 @@ const ServicesProfilePage = () => {
                 <CardHeader><CardTitle>Referral progress</CardTitle></CardHeader>
                 <CardContent className="space-y-4">
                   <div className="text-center p-4 border rounded-lg">
-                    <div className="text-3xl font-bold text-sheraton-gold">{rewardsSummary?.referrals.qualified ?? 0}</div>
+                    <div className="text-3xl font-bold text-sheraton-gold-text">{rewardsSummary?.referrals.qualified ?? 0}</div>
                     <div className="text-sm text-muted-foreground">Qualified referrals</div>
                   </div>
                   <div className="text-center p-4 border rounded-lg">
-                    <div className="text-2xl font-bold text-sheraton-gold">{(rewardsSummary?.referrals.pointsEarned ?? 0).toLocaleString()}</div>
+                    <div className="text-2xl font-bold text-sheraton-gold-text">{(rewardsSummary?.referrals.pointsEarned ?? 0).toLocaleString()}</div>
                     <div className="text-sm text-muted-foreground">Referral points earned</div>
                   </div>
                   <p className="text-sm text-muted-foreground">{rewardsSummary?.referrals.pending ?? 0} referrals are waiting for a qualifying milestone.</p>
@@ -2121,7 +2121,7 @@ const ServicesProfilePage = () => {
               </Card>
             </div>}
             {rewardsSummary && <Card>
-              <CardHeader><CardTitle className="flex items-center gap-2"><History className="h-5 w-5 text-sheraton-gold" /> Rewards activity at {rewardsSummary.organizationName}</CardTitle></CardHeader>
+              <CardHeader><CardTitle className="flex items-center gap-2"><History className="h-5 w-5 text-sheraton-gold-text" /> Rewards activity at {rewardsSummary.organizationName}</CardTitle></CardHeader>
               <CardContent>
                 {recentActivities.length ? (
                   <div className="space-y-3">
@@ -2136,11 +2136,11 @@ const ServicesProfilePage = () => {
               </CardContent>
             </Card>}
             {rewardsSummary && <Card>
-              <CardHeader><CardTitle className="flex items-center gap-2"><TrendingUp className="h-5 w-5 text-sheraton-gold" /> How rewards are earned at {rewardsSummary.organizationName}</CardTitle></CardHeader>
+              <CardHeader><CardTitle className="flex items-center gap-2"><TrendingUp className="h-5 w-5 text-sheraton-gold-text" /> How rewards are earned at {rewardsSummary.organizationName}</CardTitle></CardHeader>
               <CardContent className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 {taskEarningActivities.map((activity) => (
                   <div key={activity.activity} className="text-center p-4 border rounded-lg">
-                    <activity.icon className="h-8 w-8 mx-auto mb-2 text-sheraton-gold" />
+                    <activity.icon className="h-8 w-8 mx-auto mb-2 text-sheraton-gold-text" />
                     <h3 className="font-medium mb-1">{activity.activity}</h3>
                     <p className="text-sm text-muted-foreground">{activity.points}</p>
                   </div>
@@ -2160,13 +2160,13 @@ const ServicesProfilePage = () => {
                 <Card>
                   <CardHeader>
                     <CardTitle className="flex items-center gap-2">
-                      <Users className="h-5 w-5 text-sheraton-gold" />
+                      <Users className="h-5 w-5 text-sheraton-gold-text" />
                       Refer Workers & Property Managers
                     </CardTitle>
                   </CardHeader>
                   <CardContent className="space-y-6">
                     <div className="text-center p-6 bg-sheraton-gold/10 rounded-lg">
-                      <Gift className="h-12 w-12 mx-auto mb-4 text-sheraton-gold" />
+                      <Gift className="h-12 w-12 mx-auto mb-4 text-sheraton-gold-text" />
                       <h3 className="text-xl font-bold mb-2">Grow Your Network</h3>
                       <p className="text-muted-foreground mb-4">
                         Refer qualified workers or property managers to earn rewards and build your trusted network
@@ -2206,13 +2206,13 @@ const ServicesProfilePage = () => {
                       <Card className="border-2 border-sheraton-gold/30 dark:border-0 dark:bg-slate-700">
                         <CardHeader className="pb-3">
                           <CardTitle className="text-base flex items-center gap-2">
-                            <Users className="h-4 w-4 text-sheraton-gold" />
+                            <Users className="h-4 w-4 text-sheraton-gold-text" />
                             Refer Workers
                           </CardTitle>
                         </CardHeader>
                         <CardContent className="space-y-3">
                           <div>
-                            <div className="text-2xl font-bold text-sheraton-gold">
+                            <div className="text-2xl font-bold text-sheraton-gold-text">
                               {rewardsSummary?.policy.staffReferrerBonusPoints ?? "—"} points
                             </div>
                             <p className="text-xs text-muted-foreground mt-1">
@@ -2235,13 +2235,13 @@ const ServicesProfilePage = () => {
                       <Card className="border-2 border-sheraton-gold/30 dark:border-0 dark:bg-slate-700">
                         <CardHeader className="pb-3">
                           <CardTitle className="text-base flex items-center gap-2">
-                            <Briefcase className="h-4 w-4 text-sheraton-gold" />
+                            <Briefcase className="h-4 w-4 text-sheraton-gold-text" />
                             Refer Managers
                           </CardTitle>
                         </CardHeader>
                         <CardContent className="space-y-3">
                           <div>
-                            <div className="text-2xl font-bold text-sheraton-gold">
+                            <div className="text-2xl font-bold text-sheraton-gold-text">
                               {rewardsSummary?.policy.staffReferrerBonusPoints ?? "—"} points
                             </div>
                             <p className="text-xs text-muted-foreground mt-1">
@@ -2267,14 +2267,14 @@ const ServicesProfilePage = () => {
                 <Card>
                   <CardHeader>
                     <CardTitle className="flex items-center gap-2">
-                      <TrendingUp className="h-5 w-5 text-sheraton-gold" />
+                      <TrendingUp className="h-5 w-5 text-sheraton-gold-text" />
                       Your Referral Performance
                     </CardTitle>
                   </CardHeader>
                   <CardContent>
                     <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
                       <div className="text-center p-4 border rounded-lg">
-                        <div className="text-2xl font-bold text-sheraton-gold">
+                        <div className="text-2xl font-bold text-sheraton-gold-text">
                           {rewardsSummary?.referrals.total ?? 0}
                         </div>
                         <div className="text-sm text-muted-foreground">
@@ -2282,7 +2282,7 @@ const ServicesProfilePage = () => {
                         </div>
                       </div>
                       <div className="text-center p-4 border rounded-lg">
-                        <div className="text-2xl font-bold text-sheraton-gold">
+                        <div className="text-2xl font-bold text-sheraton-gold-text">
                           {rewardsSummary?.referrals.qualified ?? 0}
                         </div>
                         <div className="text-sm text-muted-foreground">
@@ -2290,7 +2290,7 @@ const ServicesProfilePage = () => {
                         </div>
                       </div>
                       <div className="text-center p-4 border rounded-lg">
-                        <div className="text-2xl font-bold text-sheraton-gold">
+                        <div className="text-2xl font-bold text-sheraton-gold-text">
                           {(rewardsSummary?.referrals.pointsEarned ?? 0).toLocaleString()}
                         </div>
                         <div className="text-sm text-muted-foreground">
@@ -2298,7 +2298,7 @@ const ServicesProfilePage = () => {
                         </div>
                       </div>
                       <div className="text-center p-4 border rounded-lg">
-                        <div className="text-2xl font-bold text-sheraton-gold">
+                        <div className="text-2xl font-bold text-sheraton-gold-text">
                           {rewardsSummary?.referrals.total
                             ? `${Math.round((rewardsSummary.referrals.qualified / rewardsSummary.referrals.total) * 100)}%`
                             : "0%"}
@@ -2317,13 +2317,13 @@ const ServicesProfilePage = () => {
                 <Card>
                   <CardHeader>
                     <CardTitle className="flex items-center gap-2">
-                      <Users className="h-5 w-5 text-sheraton-gold" />
+                      <Users className="h-5 w-5 text-sheraton-gold-text" />
                       Refer Workers & Property Managers
                     </CardTitle>
                   </CardHeader>
                   <CardContent className="space-y-6">
                     <div className="text-center p-6 bg-sheraton-gold/10 rounded-lg">
-                      <Gift className="h-12 w-12 mx-auto mb-4 text-sheraton-gold" />
+                      <Gift className="h-12 w-12 mx-auto mb-4 text-sheraton-gold-text" />
                       <h3 className="text-xl font-bold mb-2">Grow Your Network & Earn</h3>
                       <p className="text-muted-foreground mb-4">
                         Refer qualified workers or property managers and earn rewards
@@ -2346,13 +2346,13 @@ const ServicesProfilePage = () => {
                       <Card className="border-2 border-sheraton-gold/30 dark:border-0 dark:bg-slate-700">
                         <CardHeader className="pb-3">
                           <CardTitle className="text-base flex items-center gap-2">
-                            <Users className="h-4 w-4 text-sheraton-gold" />
+                            <Users className="h-4 w-4 text-sheraton-gold-text" />
                             Refer Workers
                           </CardTitle>
                         </CardHeader>
                         <CardContent className="space-y-3">
                           <div>
-                            <div className="text-2xl font-bold text-sheraton-gold">
+                            <div className="text-2xl font-bold text-sheraton-gold-text">
                               {rewardsSummary?.policy.staffReferrerBonusPoints ?? "—"} Points
                             </div>
                             <p className="text-xs text-muted-foreground mt-1">
@@ -2375,13 +2375,13 @@ const ServicesProfilePage = () => {
                       <Card className="border-2 border-sheraton-gold/30 dark:border-0 dark:bg-slate-700">
                         <CardHeader className="pb-3">
                           <CardTitle className="text-base flex items-center gap-2">
-                            <Briefcase className="h-4 w-4 text-sheraton-gold" />
+                            <Briefcase className="h-4 w-4 text-sheraton-gold-text" />
                             Refer Property Managers
                           </CardTitle>
                         </CardHeader>
                         <CardContent className="space-y-3">
                           <div>
-                            <div className="text-2xl font-bold text-sheraton-gold">
+                            <div className="text-2xl font-bold text-sheraton-gold-text">
                               {rewardsSummary?.policy.staffReferrerBonusPoints ?? "—"} Points
                             </div>
                             <p className="text-xs text-muted-foreground mt-1">
@@ -2407,14 +2407,14 @@ const ServicesProfilePage = () => {
                 <Card>
                   <CardHeader>
                     <CardTitle className="flex items-center gap-2">
-                      <TrendingUp className="h-5 w-5 text-sheraton-gold" />
+                      <TrendingUp className="h-5 w-5 text-sheraton-gold-text" />
                       Your Referral Performance
                     </CardTitle>
                   </CardHeader>
                   <CardContent>
                     <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
                       <div className="text-center p-4 border rounded-lg">
-                        <div className="text-2xl font-bold text-sheraton-gold">
+                        <div className="text-2xl font-bold text-sheraton-gold-text">
                           {rewardsSummary?.referrals.total ?? 0}
                         </div>
                         <div className="text-sm text-muted-foreground">
@@ -2422,7 +2422,7 @@ const ServicesProfilePage = () => {
                         </div>
                       </div>
                       <div className="text-center p-4 border rounded-lg">
-                        <div className="text-2xl font-bold text-sheraton-gold">
+                        <div className="text-2xl font-bold text-sheraton-gold-text">
                           {rewardsSummary?.referrals.qualified ?? 0}
                         </div>
                         <div className="text-sm text-muted-foreground">
@@ -2430,7 +2430,7 @@ const ServicesProfilePage = () => {
                         </div>
                       </div>
                       <div className="text-center p-4 border rounded-lg">
-                        <div className="text-2xl font-bold text-sheraton-gold">
+                        <div className="text-2xl font-bold text-sheraton-gold-text">
                           {(rewardsSummary?.referrals.pointsEarned ?? 0).toLocaleString()}
                         </div>
                         <div className="text-sm text-muted-foreground">
@@ -2438,7 +2438,7 @@ const ServicesProfilePage = () => {
                         </div>
                       </div>
                       <div className="text-center p-4 border rounded-lg">
-                        <div className="text-2xl font-bold text-sheraton-gold">
+                        <div className="text-2xl font-bold text-sheraton-gold-text">
                           {rewardsSummary?.referrals.total
                             ? `${Math.round((rewardsSummary.referrals.qualified / rewardsSummary.referrals.total) * 100)}%`
                             : "0%"}

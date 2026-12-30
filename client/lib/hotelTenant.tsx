@@ -80,7 +80,10 @@ const tenantThemeVariables = (tenant: HotelTenant) => {
     const textSafePrimary = hexToHsl(textSafeColor(tenant.primaryColor));
     Object.assign(variables, { "--primary": primary, "--primary-foreground": readableForeground(tenant.primaryColor), "--ring": primary, "--sheraton-navy": primary, "--sheraton-navy-foreground": readableForeground(tenant.primaryColor), "--sheraton-navy-light": primary, "--sheraton-navy-text": textSafePrimary, "--sheraton-hero-navy": textSafePrimary, "--sheraton-hero-navy-light": textSafePrimary });
   }
-  if (accent && tenant.accentColor) Object.assign(variables, { "--sheraton-gold": accent, "--sheraton-gold-light": accent, "--sheraton-gold-dark": accent, "--sheraton-gold-foreground": readableForeground(tenant.accentColor), "--sheraton-hero-gold": hexToHsl(textSafeColor(tenant.accentColor)) });
+  if (accent && tenant.accentColor) {
+    const textSafeAccent = hexToHsl(textSafeColor(tenant.accentColor));
+    Object.assign(variables, { "--sheraton-gold": accent, "--sheraton-gold-light": accent, "--sheraton-gold-dark": accent, "--sheraton-gold-foreground": readableForeground(tenant.accentColor), "--sheraton-gold-text": textSafeAccent, "--sheraton-hero-gold": textSafeAccent });
+  }
   return variables;
 };
 

@@ -328,7 +328,7 @@ const ManagementPage = () => {
         <div className="flex items-center justify-between mb-8">
           <div>
             <div className="flex items-center mb-4">
-              <Crown className="h-8 w-8 text-sheraton-gold mr-2" />
+              <Crown className="h-8 w-8 text-sheraton-gold-text mr-2" />
               <Badge className="bg-sheraton-gold text-sheraton-gold-foreground px-4 py-2">
                 Management Dashboard
               </Badge>
@@ -432,7 +432,7 @@ const ManagementPage = () => {
                         ${(kpiData.totalRevenue / 1000000).toFixed(1)}M
                       </p>
                     </div>
-                    <DollarSign className="h-8 w-8 text-sheraton-gold" />
+                    <DollarSign className="h-8 w-8 text-sheraton-gold-text" />
                   </div>
                   <div
                     className={`flex items-center mt-2 ${getChangeColor(kpiData.revenueGrowth)}`}
@@ -454,7 +454,7 @@ const ManagementPage = () => {
                         {kpiData.occupancyRate}%
                       </p>
                     </div>
-                    <Hotel className="h-8 w-8 text-sheraton-gold" />
+                    <Hotel className="h-8 w-8 text-sheraton-gold-text" />
                   </div>
                   <div
                     className={`flex items-center mt-2 ${getChangeColor(kpiData.occupancyChange)}`}
@@ -474,7 +474,7 @@ const ManagementPage = () => {
                       <p className="text-sm text-muted-foreground">ADR</p>
                       <p className="text-2xl font-bold">${kpiData.adr}</p>
                     </div>
-                    <TrendingUp className="h-8 w-8 text-sheraton-gold" />
+                    <TrendingUp className="h-8 w-8 text-sheraton-gold-text" />
                   </div>
                   <div
                     className={`flex items-center mt-2 ${getChangeColor(kpiData.adrChange)}`}
@@ -494,7 +494,7 @@ const ManagementPage = () => {
                       <p className="text-sm text-muted-foreground">RevPAR</p>
                       <p className="text-2xl font-bold">${kpiData.revpar}</p>
                     </div>
-                    <Target className="h-8 w-8 text-sheraton-gold" />
+                    <Target className="h-8 w-8 text-sheraton-gold-text" />
                   </div>
                   <div
                     className={`flex items-center mt-2 ${getChangeColor(kpiData.revparChange)}`}
@@ -518,7 +518,7 @@ const ManagementPage = () => {
                         {kpiData.guestSatisfaction}/5
                       </p>
                     </div>
-                    <Star className="h-8 w-8 text-sheraton-gold" />
+                    <Star className="h-8 w-8 text-sheraton-gold-text" />
                   </div>
                   <div
                     className={`flex items-center mt-2 ${getChangeColor(kpiData.satisfactionChange)}`}
@@ -542,7 +542,7 @@ const ManagementPage = () => {
                         {kpiData.staffEfficiency}%
                       </p>
                     </div>
-                    <Users className="h-8 w-8 text-sheraton-gold" />
+                    <Users className="h-8 w-8 text-sheraton-gold-text" />
                   </div>
                   <div
                     className={`flex items-center mt-2 ${getChangeColor(kpiData.staffChange)}`}
@@ -562,7 +562,7 @@ const ManagementPage = () => {
               <Card>
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
-                    <TrendingUp className="h-5 w-5 text-sheraton-gold" />
+                    <TrendingUp className="h-5 w-5 text-sheraton-gold-text" />
                     Revenue Trend (7 Days)
                   </CardTitle>
                 </CardHeader>
@@ -589,7 +589,7 @@ const ManagementPage = () => {
               <Card>
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
-                    <PieChartIcon className="h-5 w-5 text-sheraton-gold" />
+                    <PieChartIcon className="h-5 w-5 text-sheraton-gold-text" />
                     Revenue by Department
                   </CardTitle>
                 </CardHeader>
@@ -658,7 +658,7 @@ const ManagementPage = () => {
               <Card>
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
-                    <Calendar className="h-5 w-5 text-sheraton-gold" />
+                    <Calendar className="h-5 w-5 text-sheraton-gold-text" />
                     Recent Bookings
                   </CardTitle>
                 </CardHeader>
@@ -770,7 +770,7 @@ const ManagementPage = () => {
                   <CardTitle className="text-center">Room Status</CardTitle>
                 </CardHeader>
                 <CardContent className="text-center">
-                  <div className="text-3xl font-bold text-sheraton-gold mb-2">
+                  <div className="text-3xl font-bold text-sheraton-gold-text mb-2">
                     {operationalMetrics.occupiedRooms}/
                     {operationalMetrics.totalRooms}
                   </div>
@@ -829,7 +829,7 @@ const ManagementPage = () => {
                   <CardTitle className="text-center">Staff Status</CardTitle>
                 </CardHeader>
                 <CardContent className="text-center">
-                  <div className="text-3xl font-bold text-sheraton-gold mb-2">
+                  <div className="text-3xl font-bold text-sheraton-gold-text mb-2">
                     {operationalMetrics.staffOnDuty}/
                     {operationalMetrics.totalStaff}
                   </div>
@@ -881,7 +881,7 @@ const ManagementPage = () => {
             <Card>
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
-                  <Users className="h-5 w-5 text-sheraton-gold" />
+                  <Users className="h-5 w-5 text-sheraton-gold-text" />
                   Staff Performance Overview
                 </CardTitle>
               </CardHeader>
@@ -894,7 +894,7 @@ const ManagementPage = () => {
                     >
                       <div className="flex items-center gap-4">
                         <div className="w-12 h-12 rounded-full bg-sheraton-gold/10 flex items-center justify-center">
-                          <span className="font-semibold text-sheraton-gold">
+                          <span className="font-semibold text-sheraton-gold-text">
                             {staff.name
                               .split(" ")
                               .map((n) => n[0])
@@ -957,7 +957,7 @@ const ManagementPage = () => {
             <Card>
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
-                  <Star className="h-5 w-5 text-sheraton-gold" />
+                  <Star className="h-5 w-5 text-sheraton-gold-text" />
                   Guest Satisfaction Metrics
                 </CardTitle>
               </CardHeader>

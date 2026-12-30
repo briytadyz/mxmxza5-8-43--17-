@@ -166,7 +166,7 @@ const ServicesHomePage = ({
             <div className="glass-effect rounded-2xl p-6 max-w-md mx-auto">
               <div className="flex items-center justify-between mb-2">
                 <div className="flex items-center gap-2">
-                  <Loader className="h-5 w-5 text-sheraton-gold animate-spin" />
+                  <Loader className="h-5 w-5 text-sheraton-gold-text animate-spin" />
                   <span className="font-semibold">Active Operations</span>
                 </div>
                 <Badge variant="secondary" className="bg-white/20 text-white">
@@ -243,7 +243,7 @@ const ServicesHomePage = ({
                       {capability.image}
                     </div>
                     <CardTitle className="text-sheraton-navy-text flex items-center justify-center gap-2">
-                      <capability.icon className="h-5 w-5 text-sheraton-gold" />
+                      <capability.icon className="h-5 w-5 text-sheraton-gold-text" />
                       {capability.title}
                     </CardTitle>
                   </CardHeader>
@@ -275,7 +275,7 @@ const ServicesHomePage = ({
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               <Card className="text-center p-6 border-sheraton-gold border-2">
-                <TrendingUp className="h-12 w-12 text-sheraton-gold mx-auto mb-4" />
+                <TrendingUp className="h-12 w-12 text-sheraton-gold-text mx-auto mb-4" />
                 <h3 className="font-semibold text-sheraton-navy-text mb-2">
                   Performance Metrics
                 </h3>
@@ -285,7 +285,7 @@ const ServicesHomePage = ({
               </Card>
 
               <Card className="text-center p-6 border-sheraton-gold border-2">
-                <Target className="h-12 w-12 text-sheraton-gold mx-auto mb-4" />
+                <Target className="h-12 w-12 text-sheraton-gold-text mx-auto mb-4" />
                 <h3 className="font-semibold text-sheraton-navy-text mb-2">
                   Goal Tracking
                 </h3>
@@ -295,7 +295,7 @@ const ServicesHomePage = ({
               </Card>
 
               <Card className="text-center p-6 border-sheraton-gold border-2">
-                <Zap className="h-12 w-12 text-sheraton-gold mx-auto mb-4" />
+                <Zap className="h-12 w-12 text-sheraton-gold-text mx-auto mb-4" />
                 <h3 className="font-semibold text-sheraton-navy-text mb-2">
                   Quick Actions
                 </h3>

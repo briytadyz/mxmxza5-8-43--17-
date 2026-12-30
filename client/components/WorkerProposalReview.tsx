@@ -338,7 +338,7 @@ export const WorkerProposalReview: React.FC<WorkerProposalReviewProps> = ({
               <Button
                 size="sm"
                 variant="outline"
-                className="ml-auto border-sheraton-gold text-sheraton-gold hover:bg-sheraton-cream"
+                className="ml-auto border-sheraton-gold text-sheraton-gold-text hover:bg-sheraton-cream"
                 onClick={() => setShowNegotiationChat(true)}
               >
                 <MessageCircle className="h-4 w-4 mr-2" />

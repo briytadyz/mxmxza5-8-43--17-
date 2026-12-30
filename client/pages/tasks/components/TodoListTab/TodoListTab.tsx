@@ -274,7 +274,7 @@ const TodoListTab: React.FC<TodoListTabProps> = ({
         {/* SECTION 2: YOUR ACCEPTED TASKS */}
         <div>
           <div className="flex items-center gap-3 mb-4">
-            <CheckSquare className="h-6 w-6 text-sheraton-gold" />
+            <CheckSquare className="h-6 w-6 text-sheraton-gold-text" />
             <div>
               <h2 className="text-2xl font-bold text-sheraton-navy-text">Your Accepted Tasks</h2>
               <p className="text-sm text-gray-600 dark:text-slate-300">Tasks you've accepted - manage your workload</p>
@@ -313,7 +313,7 @@ const TodoListTab: React.FC<TodoListTabProps> = ({
             <Card className="border-2 border-dashed border-sheraton-gold bg-sheraton-cream dark:bg-card">
               <CardContent className="p-12 text-center">
                 <div className="flex justify-center mb-6">
-                  <CheckSquare className="h-16 w-16 text-sheraton-gold opacity-40" />
+                  <CheckSquare className="h-16 w-16 text-sheraton-gold-text opacity-40" />
                 </div>
                 <h3 className="text-xl font-semibold text-sheraton-navy-text mb-2">No accepted tasks yet</h3>
                 <p className="text-muted-foreground mb-6 max-w-sm mx-auto">
@@ -534,7 +534,7 @@ const TodoListTab: React.FC<TodoListTabProps> = ({
         <Card className="col-span-full border-2 border-dashed border-sheraton-gold bg-sheraton-cream dark:bg-card">
           <CardContent className="p-12 text-center">
             <div className="flex justify-center mb-6">
-              <CheckSquare className="h-16 w-16 text-sheraton-gold opacity-40" />
+              <CheckSquare className="h-16 w-16 text-sheraton-gold-text opacity-40" />
             </div>
             <h3 className="text-xl font-semibold text-sheraton-navy-text mb-2">No tasks found</h3>
             <p className="text-muted-foreground mb-6 max-w-sm mx-auto">

@@ -94,7 +94,7 @@ const MenuSpecialOffer = () => {
           </div>
           <div className="text-right">
             <div className="text-sm text-muted-foreground">Ends in:</div>
-            <div className="text-2xl font-bold text-sheraton-gold">
+            <div className="text-2xl font-bold text-sheraton-gold-text">
               {Math.floor(remainingTime / (1000 * 60 * 60))}h {Math.floor((remainingTime % (1000 * 60 * 60)) / (1000 * 60))}m
             </div>
           </div>
@@ -420,7 +420,7 @@ const MenuPage = () => {
         {/* Header */}
         <div className="text-center mb-8">
           <div className="flex items-center justify-center mb-4">
-            <QrCode className="h-8 w-8 text-sheraton-gold mr-2" />
+            <QrCode className="h-8 w-8 text-sheraton-gold-text mr-2" />
             <Badge className="bg-sheraton-gold text-sheraton-gold-foreground px-4 py-2">
               Digital Menu - Always Fresh
             </Badge>
@@ -448,7 +448,7 @@ const MenuPage = () => {
 
         <section aria-labelledby="menu-categories-heading" className="mb-8 lg:hidden">
           <h2 id="menu-categories-heading" className="mb-4 flex items-center justify-center gap-2 text-lg font-semibold text-sheraton-navy-text">
-            <Filter className="h-5 w-5 text-sheraton-gold" />
+            <Filter className="h-5 w-5 text-sheraton-gold-text" />
             Categories
           </h2>
           <div role="group" aria-label="Menu categories" className="flex flex-wrap justify-center gap-2">
@@ -476,7 +476,7 @@ const MenuPage = () => {
             <Card>
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
-                  <Search className="h-5 w-5 text-sheraton-gold" />
+                  <Search className="h-5 w-5 text-sheraton-gold-text" />
                   Find Your Dish
                 </CardTitle>
               </CardHeader>
@@ -493,7 +493,7 @@ const MenuPage = () => {
             <Card className="hidden lg:block">
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
-                  <Filter className="h-5 w-5 text-sheraton-gold" />
+                  <Filter className="h-5 w-5 text-sheraton-gold-text" />
                   Categories
                 </CardTitle>
               </CardHeader>
@@ -523,7 +523,7 @@ const MenuPage = () => {
               menuItemsReady ? (
                 <Card className="border-dashed bg-card/80">
                   <CardContent className="flex min-h-56 flex-col items-center justify-center px-6 py-10 text-center">
-                    <Utensils className="mb-4 h-8 w-8 text-sheraton-gold" aria-hidden="true" />
+                    <Utensils className="mb-4 h-8 w-8 text-sheraton-gold-text" aria-hidden="true" />
                     <h2 className="text-lg font-semibold">
                       {menuItems.length === 0 ? "Menu coming soon" : "No dishes match your search"}
                     </h2>
@@ -763,7 +763,7 @@ const MenuPage = () => {
                                 </p>
                               )}
                               {item.chef_note && (
-                                <div className="flex items-center gap-2 text-xs text-sheraton-gold">
+                                <div className="flex items-center gap-2 text-xs text-sheraton-gold-text">
                                   <ChefHat className="h-3 w-3" />
                                   <span className="break-words italic">{item.chef_note}</span>
                                 </div>
@@ -809,7 +809,7 @@ const MenuPage = () => {
                           {/* Special Offer */}
                           {item.special_offer && (
                             <div className="mb-4 rounded-lg border border-sheraton-gold/30 bg-sheraton-gold/10 p-2 md:p-3">
-                              <div className="flex flex-wrap items-center gap-2 font-medium text-sheraton-gold">
+                              <div className="flex flex-wrap items-center gap-2 font-medium text-sheraton-gold-text">
                                 <Gift className="h-4 w-4" />
                                 <span>{item.special_offer}</span>
                               </div>
@@ -856,7 +856,7 @@ const MenuPage = () => {
                               <Button
                                 variant="outline"
                                 size="sm"
-                                className="w-full border-sheraton-gold text-sheraton-gold md:w-auto"
+                                className="w-full border-sheraton-gold text-sheraton-gold-text md:w-auto"
                                 disabled={availabilitySubscriptions.has(item.databaseId || "") || subscribingItemId === item.databaseId}
                                 onClick={() => void requestMenuAvailability(item)}
                               >

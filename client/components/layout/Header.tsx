@@ -448,12 +448,12 @@ const Header = () => {
       <div className="mx-auto flex h-16 w-full max-w-screen-2xl items-center px-4 sm:px-6 lg:px-8">
         <div className="mr-4 hidden min-w-0 md:flex">
           <Link to="/" className="mr-6 flex items-center space-x-2">
-            {tenant?.logoUrl ? <img src={tenant.logoUrl} alt="" className="h-8 w-8 rounded object-contain" /> : <Crown className="h-8 w-8 text-sheraton-gold" />}
+            {tenant?.logoUrl ? <img src={tenant.logoUrl} alt="" className="h-8 w-8 rounded object-contain" /> : <Crown className="h-8 w-8 text-sheraton-gold-text" />}
             <div className="flex flex-col">
               <span className="text-xl font-bold text-sheraton-navy-text">
                 {tenant?.name || "Hotel"}
               </span>
-              <span className="text-xs text-sheraton-gold font-medium tracking-wide">
+              <span className="text-xs text-sheraton-gold-text font-medium tracking-wide">
                 SPECIAL
               </span>
             </div>
@@ -509,7 +509,7 @@ const Header = () => {
                               )}
                             >
                               <div className="flex items-center gap-2">
-                                <item.icon className="h-4 w-4 text-sheraton-gold" />
+                                <item.icon className="h-4 w-4 text-sheraton-gold-text" />
                                 <div className="text-sm font-medium leading-none">
                                   {item.title}
                                 </div>
@@ -545,12 +545,12 @@ const Header = () => {
               className="flex items-center space-x-2"
               onClick={() => setIsOpen(false)}
             >
-              {tenant?.logoUrl ? <img src={tenant.logoUrl} alt="" className="h-6 w-6 rounded object-contain" /> : <Crown className="h-6 w-6 text-sheraton-gold" />}
+              {tenant?.logoUrl ? <img src={tenant.logoUrl} alt="" className="h-6 w-6 rounded object-contain" /> : <Crown className="h-6 w-6 text-sheraton-gold-text" />}
               <div className="flex flex-col">
                 <span className="text-lg font-bold text-sheraton-navy-text">
                   {tenant?.name || "Hotel"}
                 </span>
-                <span className="text-xs text-sheraton-gold font-medium tracking-wide">
+                <span className="text-xs text-sheraton-gold-text font-medium tracking-wide">
                   SPECIAL
                 </span>
               </div>
@@ -569,7 +569,7 @@ const Header = () => {
                     )}
                     onClick={() => setIsOpen(false)}
                   >
-                    <item.icon className="h-4 w-4 text-sheraton-gold" />
+                    <item.icon className="h-4 w-4 text-sheraton-gold-text" />
                     {item.title}
                   </Link>
                 ))}

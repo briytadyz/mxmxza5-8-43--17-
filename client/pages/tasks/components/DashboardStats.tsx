@@ -52,9 +52,9 @@ const DashboardStats: React.FC<DashboardStatsProps> = ({ stats }) => {
         label="Active Chats"
         value={stats.awaitingChat}
         icon={MessageSquare}
-        iconColor="text-sheraton-gold"
+        iconColor="text-sheraton-gold-text"
         cardBorder="border-l-4 border-l-sheraton-gold"
-        textColor="text-sheraton-gold dark:text-amber-300"
+        textColor="text-sheraton-gold-text dark:text-amber-300"
       />
     </div>
   );

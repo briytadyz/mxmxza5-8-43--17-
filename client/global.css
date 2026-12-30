@@ -50,6 +50,8 @@
     --sheraton-gold-light: 0 0% 60%;
     --sheraton-gold-dark: 0 0% 35%;
     --sheraton-gold-foreground: 0 0% 98%;
+    --sheraton-gold-text: 0 0% 35%;
+    --sheraton-hero-gold: 0 0% 35%;
     --sheraton-navy: 0 0% 9%;
     --sheraton-navy-foreground: 0 0% 98%;
     --sheraton-navy-light: 0 0% 20%;
@@ -155,6 +157,14 @@
 
   .dark .bg-white.text-sheraton-navy-text {
     color: hsl(var(--sheraton-navy-text));
+  }
+
+  .dark .text-sheraton-gold-text {
+    color: hsl(var(--sheraton-gold));
+  }
+
+  .dark .bg-white.text-sheraton-gold-text {
+    color: hsl(var(--sheraton-gold-text));
   }
 
   .text-shimmer {

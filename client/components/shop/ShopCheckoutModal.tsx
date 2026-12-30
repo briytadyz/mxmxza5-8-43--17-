@@ -370,7 +370,7 @@ const ShopCheckoutModal: React.FC<ShopCheckoutModalProps> = ({
                     {cartItems.map((item) => (
                       <div key={item?.id} className="flex items-center space-x-4 p-4 border rounded-lg">
                         <div className="w-16 h-16 bg-gradient-to-br from-sheraton-cream to-sheraton-pearl rounded-lg flex items-center justify-center">
-                          <Package className="h-6 w-6 text-sheraton-gold" />
+                          <Package className="h-6 w-6 text-sheraton-gold-text" />
                         </div>
                         <div className="flex-1">
                           <h4 className="font-medium text-sheraton-navy-text">{item?.name}</h4>
@@ -788,7 +788,7 @@ const ShopCheckoutModal: React.FC<ShopCheckoutModalProps> = ({
                       <div key={item?.id} className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
                         <div className="flex items-center space-x-3">
                           <div className="w-12 h-12 bg-gradient-to-br from-sheraton-cream to-sheraton-pearl rounded-lg flex items-center justify-center">
-                            <Package className="h-4 w-4 text-sheraton-gold" />
+                            <Package className="h-4 w-4 text-sheraton-gold-text" />
                           </div>
                           <div>
                             <p className="font-medium text-sheraton-navy-text">{item?.name}</p>

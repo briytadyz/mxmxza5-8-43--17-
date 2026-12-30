@@ -387,7 +387,7 @@ export const TodoItem: React.FC<TodoItemProps> = ({
                 </Select>
 
                 {isUpdating && (
-                  <Loader className="h-4 w-4 animate-spin text-sheraton-gold" />
+                  <Loader className="h-4 w-4 animate-spin text-sheraton-gold-text" />
                 )}
               </div>
               <p className="text-xs text-gray-500 dark:text-slate-400 italic">

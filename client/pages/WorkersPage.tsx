@@ -132,7 +132,7 @@ const WorkersPage = () => {
                         {worker.location && <p className="mt-1 flex items-center gap-1 text-xs text-muted-foreground"><MapPin className="h-3 w-3" />{worker.location}</p>}
                       </div>
                       <div className="text-right">
-                        <div className="flex items-center justify-end gap-1 font-semibold text-sheraton-navy-text"><Star className="h-4 w-4 fill-sheraton-gold text-sheraton-gold" />{Number(worker.average_rating).toFixed(1)}</div>
+                        <div className="flex items-center justify-end gap-1 font-semibold text-sheraton-navy-text"><Star className="h-4 w-4 fill-sheraton-gold text-sheraton-gold-text" />{Number(worker.average_rating).toFixed(1)}</div>
                         <p className="text-xs text-muted-foreground">{worker.review_count} reviews</p>
                       </div>
                     </div>

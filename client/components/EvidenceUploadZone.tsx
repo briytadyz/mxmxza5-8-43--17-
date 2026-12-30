@@ -88,12 +88,12 @@ const EvidenceUploadZone: React.FC<EvidenceUploadZoneProps> = ({
       <label htmlFor="evidence-upload" className="flex flex-col items-center">
         {isUploading ? (
           <>
-            <Loader className="h-8 w-8 text-sheraton-gold mb-2 animate-spin" />
+            <Loader className="h-8 w-8 text-sheraton-gold-text mb-2 animate-spin" />
             <p className="text-sm font-medium text-gray-700">Uploading...</p>
           </>
         ) : (
           <>
-            <Upload className="h-8 w-8 text-sheraton-gold mb-2" />
+            <Upload className="h-8 w-8 text-sheraton-gold-text mb-2" />
             <p className="text-sm font-medium text-gray-700">
               Drag files here or click to upload
             </p>

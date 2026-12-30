@@ -244,7 +244,7 @@ const BlogPage: React.FC = () => {
       {/* Featured Posts */}
       <div className="mb-8">
         <h3 className="text-xl font-semibold mb-4 text-sheraton-navy-text flex items-center">
-          <Star className="h-5 w-5 mr-2 text-sheraton-gold" />
+          <Star className="h-5 w-5 mr-2 text-sheraton-gold-text" />
           Featured Stories
         </h3>
         <div className="grid md:grid-cols-2 gap-6">
@@ -256,7 +256,7 @@ const BlogPage: React.FC = () => {
                 className="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow"
               >
                 <div className="h-48 bg-gradient-to-br from-sheraton-cream to-sheraton-pearl flex items-center justify-center">
-                  <Camera className="h-16 w-16 text-sheraton-gold" />
+                  <Camera className="h-16 w-16 text-sheraton-gold-text" />
                 </div>
                 <div className="p-6">
                   <div className="flex items-center gap-2 mb-3">
@@ -309,8 +309,8 @@ const BlogPage: React.FC = () => {
                       </div>
                       <button
                         onClick={() => handleSave(post.id)}
-                        className={`hover:text-sheraton-gold transition-colors ${
-                          savedPosts.has(post.id) ? "text-sheraton-gold" : ""
+                        className={`hover:text-sheraton-gold-text transition-colors ${
+                          savedPosts.has(post.id) ? "text-sheraton-gold-text" : ""
                         }`}
                       >
                         <Bookmark
@@ -340,7 +340,7 @@ const BlogPage: React.FC = () => {
             >
               <div className="flex flex-col md:flex-row gap-4">
                 <div className="w-full md:w-32 h-24 bg-gradient-to-br from-sheraton-cream to-sheraton-pearl rounded-lg flex items-center justify-center flex-shrink-0">
-                  <Camera className="h-8 w-8 text-sheraton-gold" />
+                  <Camera className="h-8 w-8 text-sheraton-gold-text" />
                 </div>
                 <div className="flex-1">
                   <div className="flex items-center gap-2 mb-2">
@@ -536,7 +536,7 @@ const BlogPage: React.FC = () => {
   const renderTrending = () => (
     <div className="space-y-6">
       <h3 className="text-xl font-semibold text-sheraton-navy-text flex items-center">
-        <TrendingUp className="h-5 w-5 mr-2 text-sheraton-gold" />
+        <TrendingUp className="h-5 w-5 mr-2 text-sheraton-gold-text" />
         Trending Topics
       </h3>
 

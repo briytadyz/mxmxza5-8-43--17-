@@ -45,7 +45,7 @@ const LiveChatTab: React.FC<LiveChatTabProps> = ({
       <Card className="border-2 border-dashed border-sheraton-gold bg-sheraton-cream">
         <CardContent className="p-12 text-center">
           <div className="flex justify-center mb-6">
-            <MessageSquare className="h-16 w-16 text-sheraton-gold opacity-40" />
+            <MessageSquare className="h-16 w-16 text-sheraton-gold-text opacity-40" />
           </div>
           <h3 className="text-xl font-semibold text-sheraton-navy-text mb-2">
             Select a task to view chat

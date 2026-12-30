@@ -559,7 +559,7 @@ const RegisterPage: React.FC = () => {
             I'm a guest booking a stay or dining experience
           </p>
           {formData.role === "guest" && (
-            <div className="mt-4 text-sheraton-gold font-semibold">✓ Selected</div>
+            <div className="mt-4 text-sheraton-gold-text font-semibold">✓ Selected</div>
           )}
         </button>
 
@@ -587,7 +587,7 @@ const RegisterPage: React.FC = () => {
             I manage hotel operations and teams
           </p>
           {formData.role === "manager" && (
-            <div className="mt-4 text-sheraton-gold font-semibold">✓ Selected</div>
+            <div className="mt-4 text-sheraton-gold-text font-semibold">✓ Selected</div>
           )}
         </button>
 
@@ -612,7 +612,7 @@ const RegisterPage: React.FC = () => {
             I provide services (internal staff or external vendor)
           </p>
           {formData.role === "worker" && (
-            <div className="mt-4 text-sheraton-gold font-semibold">✓ Selected</div>
+            <div className="mt-4 text-sheraton-gold-text font-semibold">✓ Selected</div>
           )}
         </button>
       </div>

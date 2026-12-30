@@ -58,7 +58,7 @@ const HomePage = ({ displayName = "Special Guest" }: HomePageProps) => {
 
   const offerIcons = { Crown, Utensils, Coffee };
   const offerColors = {
-    gold: "text-sheraton-gold",
+    gold: "text-sheraton-gold-text",
     green: "text-green-500",
     purple: "text-purple-500",
   };
@@ -274,7 +274,7 @@ const HomePage = ({ displayName = "Special Guest" }: HomePageProps) => {
                       {experience.image}
                     </div>
                     <CardTitle className="text-sheraton-navy-text flex items-center justify-center gap-2">
-                      <experience.icon className="h-5 w-5 text-sheraton-gold" />
+                      <experience.icon className="h-5 w-5 text-sheraton-gold-text" />
                       {experience.title}
                     </CardTitle>
                   </CardHeader>
@@ -306,7 +306,7 @@ const HomePage = ({ displayName = "Special Guest" }: HomePageProps) => {
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               <Card className="text-center p-6 border-sheraton-gold border-2">
-                <Bell className="h-12 w-12 text-sheraton-gold mx-auto mb-4" />
+                <Bell className="h-12 w-12 text-sheraton-gold-text mx-auto mb-4" />
                 <h3 className="font-semibold text-sheraton-navy-text mb-2">
                   Smart Notifications
                 </h3>
@@ -316,7 +316,7 @@ const HomePage = ({ displayName = "Special Guest" }: HomePageProps) => {
               </Card>
 
               <Card className="text-center p-6 border-sheraton-gold border-2">
-                <Zap className="h-12 w-12 text-sheraton-gold mx-auto mb-4" />
+                <Zap className="h-12 w-12 text-sheraton-gold-text mx-auto mb-4" />
                 <h3 className="font-semibold text-sheraton-navy-text mb-2">
                   Instant Booking
                 </h3>
@@ -326,7 +326,7 @@ const HomePage = ({ displayName = "Special Guest" }: HomePageProps) => {
               </Card>
 
               <Card className="text-center p-6 border-sheraton-gold border-2">
-                <Heart className="h-12 w-12 text-sheraton-gold mx-auto mb-4" />
+                <Heart className="h-12 w-12 text-sheraton-gold-text mx-auto mb-4" />
                 <h3 className="font-semibold text-sheraton-navy-text mb-2">
                   Personal Touch
                 </h3>

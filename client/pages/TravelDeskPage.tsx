@@ -399,7 +399,7 @@ const TravelDeskPage = () => {
         {/* Header */}
         <div className="text-center mb-8">
           <div className="flex items-center justify-center mb-4">
-            <MapPin className="h-8 w-8 text-sheraton-gold mr-2" />
+            <MapPin className="h-8 w-8 text-sheraton-gold-text mr-2" />
             <Badge className="bg-sheraton-gold text-sheraton-gold-foreground px-4 py-2">
               Travel & Experiences
             </Badge>
@@ -465,7 +465,7 @@ const TravelDeskPage = () => {
                 <Card>
                   <CardHeader>
                     <CardTitle className="flex items-center gap-2">
-                      <Search className="h-5 w-5 text-sheraton-gold" />
+                      <Search className="h-5 w-5 text-sheraton-gold-text" />
                       Find Experiences
                     </CardTitle>
                   </CardHeader>
@@ -534,7 +534,7 @@ const TravelDeskPage = () => {
                 {/* Special Offers */}
                 <Card className="border-sheraton-gold">
                   <CardHeader>
-                    <CardTitle className="flex items-center gap-2 text-sheraton-gold">
+                    <CardTitle className="flex items-center gap-2 text-sheraton-gold-text">
                       <Gift className="h-5 w-5" />
                       Special Guest Offers
                     </CardTitle>
@@ -699,7 +699,7 @@ const TravelDeskPage = () => {
               {travelServices.map((service) => (
                 <Card key={service.id}>
                   <CardHeader className="text-center">
-                    <service.icon className="h-12 w-12 mx-auto mb-4 text-sheraton-gold" />
+                    <service.icon className="h-12 w-12 mx-auto mb-4 text-sheraton-gold-text" />
                     <CardTitle>{service.title}</CardTitle>
                   </CardHeader>
                   <CardContent className="text-center">
@@ -723,7 +723,7 @@ const TravelDeskPage = () => {
             <Card>
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
-                  <CalendarIcon className="h-5 w-5 text-sheraton-gold" />
+                  <CalendarIcon className="h-5 w-5 text-sheraton-gold-text" />
                   Create Your Personal Itinerary
                 </CardTitle>
               </CardHeader>
@@ -869,7 +869,7 @@ const TravelDeskPage = () => {
               <Card>
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
-                    <Phone className="h-5 w-5 text-sheraton-gold" />
+                    <Phone className="h-5 w-5 text-sheraton-gold-text" />
                     Travel Desk Support
                   </CardTitle>
                 </CardHeader>
@@ -924,7 +924,7 @@ const TravelDeskPage = () => {
               <Card>
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
-                    <FileText className="h-5 w-5 text-sheraton-gold" />
+                    <FileText className="h-5 w-5 text-sheraton-gold-text" />
                     Additional Services
                   </CardTitle>
                 </CardHeader>

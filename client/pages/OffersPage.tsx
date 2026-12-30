@@ -232,7 +232,7 @@ const OffersPage: React.FC = () => {
         {/* Header */}
         <div className="text-center mb-8">
           <div className="flex items-center justify-center space-x-3 mb-4">
-            <Crown className="h-10 w-10 text-sheraton-gold" />
+            <Crown className="h-10 w-10 text-sheraton-gold-text" />
             <h1 className="text-4xl font-bold text-sheraton-navy-text">
               Special Offers
             </h1>
@@ -260,7 +260,7 @@ const OffersPage: React.FC = () => {
               </div>
               <div className="text-center">
                 <div className="text-sm text-gray-600 mb-1">Ends in:</div>
-                <div className="text-3xl font-bold text-sheraton-gold">
+                <div className="text-3xl font-bold text-sheraton-gold-text">
                   {(() => {
                     const timeLeft = getTimeRemaining(
                       new Date("2024-03-15T23:59:59"),
@@ -504,7 +504,7 @@ const OffersPage: React.FC = () => {
         <div className="grid md:grid-cols-3 gap-6 mt-8">
           <Card>
             <CardContent className="p-6 text-center">
-              <Phone className="h-8 w-8 text-sheraton-gold mx-auto mb-3" />
+              <Phone className="h-8 w-8 text-sheraton-gold-text mx-auto mb-3" />
               <h4 className="font-semibold text-sheraton-navy-text mb-2">
                 Call for Exclusive Deals
               </h4>
@@ -517,7 +517,7 @@ const OffersPage: React.FC = () => {
 
           <Card>
             <CardContent className="p-6 text-center">
-              <Mail className="h-8 w-8 text-sheraton-gold mx-auto mb-3" />
+              <Mail className="h-8 w-8 text-sheraton-gold-text mx-auto mb-3" />
               <h4 className="font-semibold text-sheraton-navy-text mb-2">
                 Email Updates
               </h4>
@@ -530,7 +530,7 @@ const OffersPage: React.FC = () => {
 
           <Card>
             <CardContent className="p-6 text-center">
-              <Crown className="h-8 w-8 text-sheraton-gold mx-auto mb-3" />
+              <Crown className="h-8 w-8 text-sheraton-gold-text mx-auto mb-3" />
               <h4 className="font-semibold text-sheraton-navy-text mb-2">
                 Loyalty Benefits
               </h4>

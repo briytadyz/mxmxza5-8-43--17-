@@ -43,7 +43,7 @@ function Calendar({
           "h-10 w-10 rounded-full p-0 font-normal hover:bg-muted aria-selected:font-semibold",
         ),
         selected: "bg-sheraton-navy text-sheraton-navy-foreground hover:bg-sheraton-navy hover:text-sheraton-navy-foreground focus:bg-sheraton-navy focus:text-sheraton-navy-foreground",
-        today: "font-semibold text-sheraton-gold ring-1 ring-inset ring-sheraton-gold/50",
+        today: "font-semibold text-sheraton-gold-text ring-1 ring-inset ring-sheraton-gold/50",
         outside: "text-muted-foreground opacity-40",
         disabled: "cursor-not-allowed text-muted-foreground opacity-30",
         range_start: "day-range-start",

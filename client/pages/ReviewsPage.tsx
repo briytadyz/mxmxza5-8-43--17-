@@ -446,7 +446,7 @@ const ReviewsPage: React.FC = () => {
             {review.response && (
               <div className="mt-4 bg-sheraton-cream rounded-lg p-4">
                 <div className="flex items-center space-x-2 mb-2">
-                  <Crown className="h-4 w-4 text-sheraton-gold" />
+                  <Crown className="h-4 w-4 text-sheraton-gold-text" />
                   <span className="font-medium text-sheraton-navy-text">
                     {review.response.author}
                   </span>

@@ -197,7 +197,7 @@ const ManagerReportView: React.FC<ManagerReportViewProps> = ({
         <div className="mb-6">
           <div className="flex justify-between items-center mb-2">
             <span className="text-sm font-medium text-gray-700">Completion Status</span>
-            <span className="text-2xl font-bold text-sheraton-gold">{completionPercentage}%</span>
+            <span className="text-2xl font-bold text-sheraton-gold-text">{completionPercentage}%</span>
           </div>
           <div className="w-full bg-gray-200 rounded-full h-3">
             <div
@@ -423,7 +423,7 @@ const ManagerReportView: React.FC<ManagerReportViewProps> = ({
                 onClick={() => setReviewRating(rating)}
                 className="rounded p-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
-                <Star className={`h-6 w-6 ${reviewRating >= rating ? "fill-sheraton-gold text-sheraton-gold" : "text-muted-foreground"}`} />
+                <Star className={`h-6 w-6 ${reviewRating >= rating ? "fill-sheraton-gold text-sheraton-gold-text" : "text-muted-foreground"}`} />
               </button>
             ))}
           </div>

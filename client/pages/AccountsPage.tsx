@@ -189,7 +189,7 @@ const AccountsPage: React.FC = () => {
         {/* Header */}
         <div className="text-center mb-8">
           <div className="flex items-center justify-center mb-4">
-            <Users className="h-8 w-8 text-sheraton-gold mr-2" />
+            <Users className="h-8 w-8 text-sheraton-gold-text mr-2" />
             <Badge className="bg-sheraton-gold text-sheraton-gold-foreground px-4 py-2">
               Account Management
             </Badge>
