@@ -82,7 +82,7 @@ const tenantThemeVariables = (tenant: HotelTenant) => {
   }
   if (accent && tenant.accentColor) {
     const textSafeAccent = hexToHsl(textSafeColor(tenant.accentColor));
-    Object.assign(variables, { "--sheraton-gold": accent, "--sheraton-gold-light": accent, "--sheraton-gold-dark": accent, "--sheraton-gold-foreground": readableForeground(tenant.accentColor), "--sheraton-gold-text": textSafeAccent, "--sheraton-hero-gold": textSafeAccent });
+    Object.assign(variables, { "--sheraton-gold": accent, "--sheraton-gold-light": accent, "--sheraton-gold-dark": accent, "--sheraton-gold-foreground": readableForeground(tenant.accentColor), "--sheraton-gold-text": accent, "--sheraton-hero-gold": textSafeAccent });
   }
   return variables;
 };
