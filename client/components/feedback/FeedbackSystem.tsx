@@ -165,7 +165,7 @@ const FeedbackSystem: React.FC<FeedbackProps> = ({
               <Button
                 onClick={handleRatingSubmit}
                 disabled={rating === 0}
-                className="w-full bg-sheraton-gold hover:bg-sheraton-gold/90 text-sheraton-navy"
+                className="w-full bg-sheraton-gold hover:bg-sheraton-gold/90 text-sheraton-gold-foreground"
               >
                 Continue
               </Button>
@@ -250,7 +250,7 @@ const FeedbackSystem: React.FC<FeedbackProps> = ({
                 </Button>
                 <Button
                   onClick={handleFeedbackSubmit}
-                  className="flex-1 bg-sheraton-gold hover:bg-sheraton-gold/90 text-sheraton-navy"
+                  className="flex-1 bg-sheraton-gold hover:bg-sheraton-gold/90 text-sheraton-gold-foreground"
                 >
                   <Send className="h-4 w-4 mr-2" />
                   Submit
@@ -304,7 +304,7 @@ const FeedbackSystem: React.FC<FeedbackProps> = ({
                 {onClose && (
                   <Button
                     onClick={onClose}
-                    className="flex-1 bg-sheraton-gold hover:bg-sheraton-gold/90 text-sheraton-navy"
+                    className="flex-1 bg-sheraton-gold hover:bg-sheraton-gold/90 text-sheraton-gold-foreground"
                   >
                     Close
                   </Button>

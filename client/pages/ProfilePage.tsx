@@ -337,7 +337,7 @@ const ProfilePage = () => {
         <div className="text-center mb-8">
           <div className="flex items-center justify-center mb-4">
             <Crown className="h-8 w-8 text-sheraton-gold mr-2" />
-            <Badge className="bg-sheraton-gold text-sheraton-navy px-4 py-2">
+            <Badge className="bg-sheraton-gold text-sheraton-gold-foreground px-4 py-2">
               Special Guest Member
             </Badge>
           </div>
@@ -410,7 +410,7 @@ const ProfilePage = () => {
                   <div className="relative w-24 h-24 mx-auto mb-4">
                     <Avatar className="w-24 h-24">
                       <AvatarImage src={userData.profilePicture} />
-                      <AvatarFallback className="text-2xl font-bold bg-sheraton-gold text-sheraton-navy">
+                      <AvatarFallback className="text-2xl font-bold bg-sheraton-gold text-sheraton-gold-foreground">
                         {userData.firstName[0]}
                         {userData.lastName[0]}
                       </AvatarFallback>
@@ -435,7 +435,7 @@ const ProfilePage = () => {
                   <CardTitle className="text-sheraton-navy">
                     {userData.firstName} {userData.lastName}
                   </CardTitle>
-                  <Badge className="sheraton-gradient text-white">
+                  <Badge className="sheraton-gradient text-sheraton-gold-foreground">
                     {loyaltyData.currentTier}
                   </Badge>
                 </CardHeader>
@@ -558,7 +558,7 @@ const ProfilePage = () => {
                   {/* Quick Actions */}
                   <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                     <Link to="/book">
-                      <Button className="w-full h-20 flex flex-col gap-2 sheraton-gradient text-white">
+                      <Button className="w-full h-20 flex flex-col gap-2 sheraton-gradient text-sheraton-gold-foreground">
                         <Hotel className="h-6 w-6" />
                         <span className="text-xs">Book Stay</span>
                       </Button>
@@ -622,7 +622,7 @@ const ProfilePage = () => {
                           <Link to={offer.actionPath}>
                             <Button
                               size="sm"
-                              className="sheraton-gradient text-white"
+                              className="sheraton-gradient text-sheraton-gold-foreground"
                             >
                               Claim
                             </Button>
@@ -696,7 +696,7 @@ const ProfilePage = () => {
           <TabsContent value="loyalty" className="space-y-6">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
               {/* Points Wallet */}
-              <Card className="sheraton-gradient text-white">
+              <Card className="sheraton-gradient text-sheraton-gold-foreground">
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
                     <Wallet className="h-5 w-5" />
@@ -708,21 +708,21 @@ const ProfilePage = () => {
                     <div className="text-4xl font-bold mb-2">
                       {loyaltyData.currentPoints.toLocaleString()}
                     </div>
-                    <div className="text-white/80">Available Points</div>
+                    <div className="text-sheraton-gold-foreground/80">Available Points</div>
                   </div>
 
                   <div className="grid grid-cols-3 gap-4 text-center">
                     <div>
                       <div className="text-lg font-semibold">UGX {cashValue.toLocaleString()}</div>
-                      <div className="text-xs text-white/70">Cash Value</div>
+                      <div className="text-xs text-sheraton-gold-foreground/70">Cash Value</div>
                     </div>
                     <div>
                       <div className="text-lg font-semibold">{formatCompact(loyaltyData.lifetimePoints)}</div>
-                      <div className="text-xs text-white/70">Lifetime</div>
+                      <div className="text-xs text-sheraton-gold-foreground/70">Lifetime</div>
                     </div>
                     <div>
                       <div className="text-lg font-semibold">{loyaltyData.nextTier ? formatCompact(loyaltyData.pointsToNextTier) : "—"}</div>
-                      <div className="text-xs text-white/70">To Next Tier</div>
+                      <div className="text-xs text-sheraton-gold-foreground/70">To Next Tier</div>
                     </div>
                   </div>
 
@@ -733,7 +733,7 @@ const ProfilePage = () => {
                     </Button>
                     <Button
                       variant="outline"
-                      className="border-white bg-white/10 text-white hover:bg-white/20"
+                      className="border-sheraton-gold-foreground/60 bg-white/10 text-sheraton-gold-foreground hover:bg-white/20"
                     >
                       <Gift className="h-4 w-4 mr-2" />
                       Redeem
@@ -819,7 +819,7 @@ const ProfilePage = () => {
                   onClick={() =>
                     isEditing ? handleSaveProfile() : setIsEditing(true)
                   }
-                  className={isEditing ? "sheraton-gradient text-white" : ""}
+                  className={isEditing ? "sheraton-gradient text-sheraton-gold-foreground" : ""}
                 >
                   {isEditing ? (
                     <>
@@ -1118,7 +1118,7 @@ const ProfilePage = () => {
                       )}
                     </Button>
                   </div>
-                  <Button className="mt-4 sheraton-gradient text-white" onClick={shareReferral} disabled={!rewards?.referralCode}>
+                  <Button className="mt-4 sheraton-gradient text-sheraton-gold-foreground" onClick={shareReferral} disabled={!rewards?.referralCode}>
                     <Share2 className="h-4 w-4 mr-2" />
                     Share Invitation
                   </Button>

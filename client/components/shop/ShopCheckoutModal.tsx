@@ -315,7 +315,7 @@ const ShopCheckoutModal: React.FC<ShopCheckoutModalProps> = ({
             <div className="space-y-3">
               <Button 
                 onClick={handleClose} 
-                className="w-full bg-sheraton-gold hover:bg-sheraton-gold/90 text-sheraton-navy"
+                className="w-full bg-sheraton-gold hover:bg-sheraton-gold/90 text-sheraton-gold-foreground"
               >
                 Continue Shopping
               </Button>
@@ -907,7 +907,7 @@ const ShopCheckoutModal: React.FC<ShopCheckoutModalProps> = ({
                   <Button 
                     onClick={handleNext} 
                     disabled={!validateStep()}
-                    className="flex-1 bg-sheraton-gold hover:bg-sheraton-gold/90 text-sheraton-navy"
+                    className="flex-1 bg-sheraton-gold hover:bg-sheraton-gold/90 text-sheraton-gold-foreground"
                   >
                     Continue
                     <ArrowRight className="h-4 w-4 ml-2" />
@@ -916,7 +916,7 @@ const ShopCheckoutModal: React.FC<ShopCheckoutModalProps> = ({
                   <Button 
                     onClick={handlePlaceOrder}
                     disabled={isProcessing}
-                    className="flex-1 bg-sheraton-gold hover:bg-sheraton-gold/90 text-sheraton-navy"
+                    className="flex-1 bg-sheraton-gold hover:bg-sheraton-gold/90 text-sheraton-gold-foreground"
                   >
                     {isProcessing ? "Processing..." : "Place Order"}
                   </Button>

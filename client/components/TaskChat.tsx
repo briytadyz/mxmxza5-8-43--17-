@@ -180,7 +180,7 @@ export const TaskChat: React.FC<TaskChatProps> = ({
                 <div
                   className={`max-w-xs lg:max-w-md px-4 py-3 rounded-lg ${
                     message.sender_id === currentUserId
-                      ? "bg-sheraton-gold text-sheraton-navy rounded-br-none"
+                      ? "bg-sheraton-gold text-sheraton-gold-foreground rounded-br-none"
                       : "bg-white border border-gray-300 text-gray-900 rounded-bl-none"
                   }`}
                 >
@@ -222,7 +222,7 @@ export const TaskChat: React.FC<TaskChatProps> = ({
             <Button
               onClick={handleSendMessage}
               disabled={isSubmitting || !messageText.trim()}
-              className="sheraton-gradient text-white gap-2"
+              className="sheraton-gradient text-sheraton-gold-foreground gap-2"
               size="icon"
             >
               {isSubmitting ? (

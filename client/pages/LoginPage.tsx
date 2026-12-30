@@ -313,7 +313,7 @@ const LoginPage: React.FC = () => {
           <Button
             type="submit"
             disabled={isLoading}
-            className="w-full bg-sheraton-gold hover:bg-sheraton-gold/90 text-sheraton-navy font-semibold py-3 rounded-md transition"
+            className="w-full bg-sheraton-gold hover:bg-sheraton-gold/90 text-sheraton-gold-foreground font-semibold py-3 rounded-md transition"
           >
             {isLoading && !isGoogleLoading ? "Signing in..." : "Sign In"}
           </Button>

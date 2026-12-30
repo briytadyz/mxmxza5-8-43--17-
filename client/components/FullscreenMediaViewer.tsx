@@ -298,7 +298,7 @@ const FullscreenMediaViewer: React.FC<FullscreenMediaViewerProps> = ({
                     href={selectedItem.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-lg bg-sheraton-gold px-6 py-3 font-semibold text-sheraton-navy transition-all hover:bg-opacity-90"
+                    className="inline-flex items-center gap-2 rounded-lg bg-sheraton-gold px-6 py-3 font-semibold text-sheraton-gold-foreground transition-all hover:bg-opacity-90"
                   >
                     <ExternalLink className="h-4 w-4" />
                     Open PDF
@@ -326,7 +326,7 @@ const FullscreenMediaViewer: React.FC<FullscreenMediaViewerProps> = ({
                       {(selectedItem.fileSize / 1024 / 1024).toFixed(2)} MB
                     </p>
                   )}
-                  {renderDownloadControl("inline-flex items-center gap-2 rounded-lg bg-sheraton-gold px-6 py-3 font-semibold text-sheraton-navy transition-all hover:bg-opacity-90")}
+                  {renderDownloadControl("inline-flex items-center gap-2 rounded-lg bg-sheraton-gold px-6 py-3 font-semibold text-sheraton-gold-foreground transition-all hover:bg-opacity-90")}
                 </div>
               )}
             </div>

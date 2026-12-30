@@ -81,7 +81,7 @@ export default function BillingPlansPage() {
               }`}
             >
               {plan.isCurrent && (
-                <Badge className="absolute top-4 right-4 bg-sheraton-gold text-black">
+                <Badge className="absolute top-4 right-4 bg-sheraton-gold text-sheraton-gold-foreground">
                   Current Plan
                 </Badge>
               )}

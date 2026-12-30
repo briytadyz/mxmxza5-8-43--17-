@@ -210,7 +210,7 @@ const TodoListTab: React.FC<TodoListTabProps> = ({
 
                   <Button
                     onClick={() => onTaskResponseOpen(task)}
-                    className="mt-3 w-full sheraton-gradient text-white"
+                    className="mt-3 w-full sheraton-gradient text-sheraton-gold-foreground"
                   >
                     <AlertCircle className="mr-2 h-4 w-4" />
                     Respond to Task
@@ -363,7 +363,7 @@ const TodoListTab: React.FC<TodoListTabProps> = ({
             variant={viewMode === "grid" ? "default" : "outline"}
             size="sm"
             onClick={() => setViewMode("grid")}
-            className={viewMode === "grid" ? "sheraton-gradient text-white" : ""}
+            className={viewMode === "grid" ? "sheraton-gradient text-sheraton-gold-foreground" : ""}
             title="Grid view"
           >
             <Grid3x3 className="h-4 w-4" />
@@ -372,7 +372,7 @@ const TodoListTab: React.FC<TodoListTabProps> = ({
             variant={viewMode === "list" ? "default" : "outline"}
             size="sm"
             onClick={() => setViewMode("list")}
-            className={viewMode === "list" ? "sheraton-gradient text-white" : ""}
+            className={viewMode === "list" ? "sheraton-gradient text-sheraton-gold-foreground" : ""}
             title="List view"
           >
             <List className="h-4 w-4" />
@@ -542,7 +542,7 @@ const TodoListTab: React.FC<TodoListTabProps> = ({
             </p>
             <Button
               onClick={() => onTabChange("new-task")}
-              className="sheraton-gradient text-white"
+              className="sheraton-gradient text-sheraton-gold-foreground"
             >
               <PlusCircle className="h-4 w-4 mr-2" />
               Create New Task

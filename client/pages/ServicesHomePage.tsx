@@ -123,7 +123,7 @@ const ServicesHomePage = ({
           <div className="max-w-4xl mx-auto text-center text-white">
             <div className="flex items-center justify-center mb-6">
               <Briefcase className="h-12 w-12 text-sheraton-gold mr-4" />
-              <Badge className="bg-sheraton-gold text-sheraton-navy text-lg px-4 py-2">
+              <Badge className="bg-sheraton-gold text-sheraton-gold-foreground text-lg px-4 py-2">
                 Service Management Platform
               </Badge>
             </div>
@@ -144,7 +144,7 @@ const ServicesHomePage = ({
               <Link to="/tasks/list">
                 <Button
                   size="lg"
-                  className="sheraton-gradient text-white px-8 py-6 text-lg font-semibold luxury-shadow hover:scale-105 transition-transform"
+                  className="sheraton-gradient text-sheraton-gold-foreground px-8 py-6 text-lg font-semibold luxury-shadow hover:scale-105 transition-transform"
                 >
                   <CheckCircle className="mr-2 h-5 w-5" />
                   View Your Tasks
@@ -324,7 +324,7 @@ const ServicesHomePage = ({
             <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
               <div className="space-y-2">
                 <div className="w-16 h-16 mx-auto rounded-full sheraton-gradient flex items-center justify-center">
-                  <Award className="h-8 w-8 text-white" />
+                  <Award className="h-8 w-8 text-sheraton-gold-foreground" />
                 </div>
                 <h3 className="font-semibold text-sheraton-navy">
                   Premium Quality
@@ -336,7 +336,7 @@ const ServicesHomePage = ({
 
               <div className="space-y-2">
                 <div className="w-16 h-16 mx-auto rounded-full sheraton-gradient flex items-center justify-center">
-                  <Shield className="h-8 w-8 text-white" />
+                  <Shield className="h-8 w-8 text-sheraton-gold-foreground" />
                 </div>
                 <h3 className="font-semibold text-sheraton-navy">
                   Secure & Reliable
@@ -348,7 +348,7 @@ const ServicesHomePage = ({
 
               <div className="space-y-2">
                 <div className="w-16 h-16 mx-auto rounded-full sheraton-gradient flex items-center justify-center">
-                  <Clock className="h-8 w-8 text-white" />
+                  <Clock className="h-8 w-8 text-sheraton-gold-foreground" />
                 </div>
                 <h3 className="font-semibold text-sheraton-navy">
                   24/7 Support
@@ -360,7 +360,7 @@ const ServicesHomePage = ({
 
               <div className="space-y-2">
                 <div className="w-16 h-16 mx-auto rounded-full sheraton-gradient flex items-center justify-center">
-                  <Zap className="h-8 w-8 text-white" />
+                  <Zap className="h-8 w-8 text-sheraton-gold-foreground" />
                 </div>
                 <h3 className="font-semibold text-sheraton-navy">
                   Rapid Deployment
@@ -394,12 +394,12 @@ const ServicesHomePage = ({
       {/* Call to Action */}
       <section className="py-20 sheraton-gradient">
         <div className="container text-center">
-          <div className="max-w-3xl mx-auto text-white">
-            <Briefcase className="h-16 w-16 mx-auto mb-6 text-white" />
+          <div className="max-w-3xl mx-auto text-sheraton-gold-foreground">
+            <Briefcase className="h-16 w-16 mx-auto mb-6 text-sheraton-gold-foreground" />
             <h2 className="text-3xl md:text-4xl font-bold mb-6">
               Ready to Optimize Your Operations?
             </h2>
-            <p className="text-xl mb-8 text-white/90">
+            <p className="text-xl mb-8 text-sheraton-gold-foreground/90">
               Take control of your property management with intelligent task coordination, 
               real-time analytics, and comprehensive service delivery tools. Start managing 
               your operations more efficiently today.
@@ -418,7 +418,7 @@ const ServicesHomePage = ({
                 <Button
                   size="lg"
                   variant="outline"
-                  className="border-white text-white hover:bg-white/10 px-8 py-6 text-lg"
+                  className="border-sheraton-gold-foreground text-sheraton-gold-foreground hover:bg-white/10 px-8 py-6 text-lg"
                 >
                   <BarChart3 className="mr-2 h-5 w-5" />
                   View Analytics

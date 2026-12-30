@@ -293,7 +293,7 @@ const ConciergePage: React.FC = () => {
                     {category.title}
                   </h3>
                   {category.popular && (
-                    <Badge className="bg-sheraton-gold text-sheraton-navy text-xs">
+                    <Badge className="bg-sheraton-gold text-sheraton-gold-foreground text-xs">
                       Popular
                     </Badge>
                   )}
@@ -314,7 +314,7 @@ const ConciergePage: React.FC = () => {
                 </li>
               )}
             </ul>
-            <Button className="w-full bg-sheraton-gold hover:bg-sheraton-gold/90 text-sheraton-navy">
+            <Button className="w-full bg-sheraton-gold hover:bg-sheraton-gold/90 text-sheraton-gold-foreground">
               Request Service
             </Button>
           </div>
@@ -492,7 +492,7 @@ const ConciergePage: React.FC = () => {
               <div
                 className={`max-w-xs lg:max-w-md px-4 py-2 rounded-lg ${
                   message.sender === "guest"
-                    ? "bg-sheraton-gold text-sheraton-navy"
+                    ? "bg-sheraton-gold text-sheraton-gold-foreground"
                     : "bg-gray-100 text-gray-800"
                 }`}
               >
@@ -527,7 +527,7 @@ const ConciergePage: React.FC = () => {
                 }
               }}
             />
-            <Button className="bg-sheraton-gold hover:bg-sheraton-gold/90 text-sheraton-navy">
+            <Button className="bg-sheraton-gold hover:bg-sheraton-gold/90 text-sheraton-gold-foreground">
               <Send className="h-4 w-4" />
             </Button>
           </div>
@@ -671,7 +671,7 @@ const ConciergePage: React.FC = () => {
           />
         </div>
         <div className="mt-6 flex space-x-4">
-          <Button className="flex-1 bg-sheraton-gold hover:bg-sheraton-gold/90 text-sheraton-navy">
+          <Button className="flex-1 bg-sheraton-gold hover:bg-sheraton-gold/90 text-sheraton-gold-foreground">
             Submit Request
           </Button>
           <Button variant="outline" className="flex-1">
@@ -822,7 +822,7 @@ const ConciergePage: React.FC = () => {
                 onClick={() => setActiveTab(tab.id)}
                 className={`px-4 py-3 rounded-md font-medium transition-colors whitespace-nowrap ${
                   activeTab === tab.id
-                    ? "bg-sheraton-gold text-sheraton-navy shadow-sm"
+                    ? "bg-sheraton-gold text-sheraton-gold-foreground shadow-sm"
                     : "text-gray-600 hover:text-sheraton-navy"
                 }`}
               >

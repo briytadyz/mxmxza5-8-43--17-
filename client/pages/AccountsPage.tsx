@@ -190,7 +190,7 @@ const AccountsPage: React.FC = () => {
         <div className="text-center mb-8">
           <div className="flex items-center justify-center mb-4">
             <Users className="h-8 w-8 text-sheraton-gold mr-2" />
-            <Badge className="bg-sheraton-gold text-sheraton-navy px-4 py-2">
+            <Badge className="bg-sheraton-gold text-sheraton-gold-foreground px-4 py-2">
               Account Management
             </Badge>
           </div>
@@ -223,7 +223,7 @@ const AccountsPage: React.FC = () => {
             <div className="flex justify-between items-center">
               <h2 className="text-2xl font-bold">Active Vendors</h2>
               <Button
-                className="sheraton-gradient text-white"
+                className="sheraton-gradient text-sheraton-gold-foreground"
                 onClick={() => setShowAddVendor(!showAddVendor)}
               >
                 <Plus className="h-4 w-4 mr-2" />
@@ -278,7 +278,7 @@ const AccountsPage: React.FC = () => {
 
                     <div className="flex gap-2 md:col-span-2">
                       <Button
-                        className="flex-1 sheraton-gradient text-white"
+                        className="flex-1 sheraton-gradient text-sheraton-gold-foreground"
                         onClick={() => setShowAddVendor(false)}
                       >
                         <Plus className="h-4 w-4 mr-2" />

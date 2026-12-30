@@ -215,7 +215,7 @@ const HotelOffersPage = () => {
 
     return (
       <Card key={`${offer.source}-${offer.id}`} className={`overflow-hidden transition-shadow hover:shadow-lg ${offer.featured ? "ring-2 ring-sheraton-gold" : ""} ${expired ? "opacity-60" : ""}`}>
-        {offer.featured && <div className="bg-sheraton-gold py-1 text-center text-sm font-medium text-sheraton-navy">⭐ FEATURED OFFER ⭐</div>}
+        {offer.featured && <div className="bg-sheraton-gold py-1 text-center text-sm font-medium text-sheraton-gold-foreground">⭐ FEATURED OFFER ⭐</div>}
         <CardContent className="p-6">
           <div className="mb-4 flex items-start justify-between gap-3">
             <div className="flex items-center gap-3">
@@ -255,7 +255,7 @@ const HotelOffersPage = () => {
           </details>}
 
           <Link to={linkFor(offer)} className="block">
-            <Button className="w-full bg-sheraton-gold text-sheraton-navy hover:bg-sheraton-gold/90" disabled={expired || offer.availability === 0 || (offer.source === "booking" && offer.max_uses !== null && offer.max_uses !== undefined && offer.usage_count !== undefined && offer.usage_count >= offer.max_uses)}>
+            <Button className="w-full bg-sheraton-gold text-sheraton-gold-foreground hover:bg-sheraton-gold/90" disabled={expired || offer.availability === 0 || (offer.source === "booking" && offer.max_uses !== null && offer.max_uses !== undefined && offer.usage_count !== undefined && offer.usage_count >= offer.max_uses)}>
               {offer.source === "event" && isUpcoming ? <><Calendar className="mr-2 h-4 w-4" />View upcoming events</> : offer.source === "booking" && offer.promo_code ? "Use Code & Book" : action}
             </Button>
           </Link>
@@ -281,12 +281,12 @@ const HotelOffersPage = () => {
         <Card className="mb-8 border-sheraton-gold bg-gradient-to-r from-sheraton-gold/20 to-sheraton-navy/20">
           <CardContent className="flex flex-col items-center justify-between gap-4 p-6 text-center md:flex-row md:text-left">
             <div className="flex items-center gap-4"><div className="text-6xl">{featuredOffer ? iconFor(featuredOffer.category) : "🎉"}</div><div><h2 className="mb-2 text-2xl font-bold text-sheraton-navy">{featuredOffer?.title || `Offers at ${hotelName}`}</h2><p className="text-gray-700">{featuredOffer?.description || `Offers published by ${hotelName} will appear here.`}</p></div></div>
-            {featuredOffer && <Badge className="bg-sheraton-gold px-4 py-2 text-sheraton-navy">Featured</Badge>}
+            {featuredOffer && <Badge className="bg-sheraton-gold px-4 py-2 text-sheraton-gold-foreground">Featured</Badge>}
           </CardContent>
         </Card>
 
         <nav aria-label="Offer categories" className="mb-8 flex flex-wrap justify-center gap-2">
-          {categories.map((category) => <Button key={category.id} variant={selectedCategory === category.id ? "default" : "outline"} onClick={() => setSelectedCategory(category.id)} className={`flex items-center gap-2 ${selectedCategory === category.id ? "bg-sheraton-gold text-sheraton-navy" : ""}`}><category.icon className="h-4 w-4" /><span>{category.label}</span></Button>)}
+          {categories.map((category) => <Button key={category.id} variant={selectedCategory === category.id ? "default" : "outline"} onClick={() => setSelectedCategory(category.id)} className={`flex items-center gap-2 ${selectedCategory === category.id ? "bg-sheraton-gold text-sheraton-gold-foreground" : ""}`}><category.icon className="h-4 w-4" /><span>{category.label}</span></Button>)}
         </nav>
 
         {error && <Card className="mb-6 border-destructive/30"><CardContent className="flex flex-col items-center gap-3 p-6 text-center text-sm"><p role="alert">{error}</p><Button variant="outline" onClick={() => setReloadKey((value) => value + 1)}>Try again</Button></CardContent></Card>}
@@ -296,7 +296,7 @@ const HotelOffersPage = () => {
           {!loading && !error && visibleOffers.length === 0 && <div className="rounded-xl border border-dashed p-10 text-center text-gray-600 md:col-span-2 lg:col-span-3">No current offers in this category.</div>}
         </div>
 
-        <Card className="mb-8 bg-sheraton-navy text-white"><CardContent className="p-8 text-center"><div className="mb-3 flex items-center justify-center gap-2"><Mail className="h-5 w-5 text-sheraton-gold" /><h2 className="text-2xl font-bold">Never Miss a Special Offer</h2></div><p className="mx-auto mb-5 max-w-xl text-sm text-white/80">Subscribe to receive offers and seasonal updates from {hotelName}.</p><form onSubmit={(event) => void submitNewsletter(event)} className="mx-auto flex max-w-lg flex-col gap-3 text-left"><label htmlFor="offers-newsletter-email" className="sr-only">Email address</label><Input id="offers-newsletter-email" type="email" autoComplete="email" placeholder="Enter your email" value={newsletterEmail} onChange={(event) => setNewsletterEmail(event.target.value)} required className="bg-white text-gray-900" /><label className="flex items-start gap-2 text-sm text-white/90"><input type="checkbox" checked={newsletterConsent} onChange={(event) => setNewsletterConsent(event.target.checked)} required className="mt-1" /><span>I agree to receive hotel offers by email. I can unsubscribe at any time.</span></label><Button type="submit" disabled={newsletterBusy || !newsletterConsent} className="self-center bg-sheraton-gold text-sheraton-navy hover:bg-sheraton-gold/90">{newsletterBusy ? "Submitting…" : "Subscribe"}</Button></form>{newsletterMessage && <p className="mx-auto mt-4 max-w-xl text-sm" role="status">{newsletterMessage}{unsubscribeUrl && <> <a href={unsubscribeUrl} className="underline">Unsubscribe</a></>}</p>}</CardContent></Card>
+        <Card className="mb-8 bg-sheraton-navy text-white"><CardContent className="p-8 text-center"><div className="mb-3 flex items-center justify-center gap-2"><Mail className="h-5 w-5 text-sheraton-gold" /><h2 className="text-2xl font-bold">Never Miss a Special Offer</h2></div><p className="mx-auto mb-5 max-w-xl text-sm text-white/80">Subscribe to receive offers and seasonal updates from {hotelName}.</p><form onSubmit={(event) => void submitNewsletter(event)} className="mx-auto flex max-w-lg flex-col gap-3 text-left"><label htmlFor="offers-newsletter-email" className="sr-only">Email address</label><Input id="offers-newsletter-email" type="email" autoComplete="email" placeholder="Enter your email" value={newsletterEmail} onChange={(event) => setNewsletterEmail(event.target.value)} required className="bg-white text-gray-900" /><label className="flex items-start gap-2 text-sm text-white/90"><input type="checkbox" checked={newsletterConsent} onChange={(event) => setNewsletterConsent(event.target.checked)} required className="mt-1" /><span>I agree to receive hotel offers by email. I can unsubscribe at any time.</span></label><Button type="submit" disabled={newsletterBusy || !newsletterConsent} className="self-center bg-sheraton-gold text-sheraton-gold-foreground hover:bg-sheraton-gold/90">{newsletterBusy ? "Submitting…" : "Subscribe"}</Button></form>{newsletterMessage && <p className="mx-auto mt-4 max-w-xl text-sm" role="status">{newsletterMessage}{unsubscribeUrl && <> <a href={unsubscribeUrl} className="underline">Unsubscribe</a></>}</p>}</CardContent></Card>
 
         <div className="mt-8 grid gap-6 md:grid-cols-3">
           <Card><CardContent className="p-6 text-center"><Phone className="mx-auto mb-3 h-8 w-8 text-sheraton-gold" /><h3 className="mb-2 font-semibold text-sheraton-navy">Reservations</h3><p className="mb-3 text-sm text-gray-600">Browse available rooms and eligible stay discounts.</p><Link to="/book"><Button variant="outline" size="sm">View Rooms</Button></Link></CardContent></Card>

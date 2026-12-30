@@ -421,7 +421,7 @@ const MenuPage = () => {
         <div className="text-center mb-8">
           <div className="flex items-center justify-center mb-4">
             <QrCode className="h-8 w-8 text-sheraton-gold mr-2" />
-            <Badge className="bg-sheraton-gold text-sheraton-navy px-4 py-2">
+            <Badge className="bg-sheraton-gold text-sheraton-gold-foreground px-4 py-2">
               Digital Menu - Always Fresh
             </Badge>
           </div>
@@ -444,7 +444,7 @@ const MenuPage = () => {
 
         <MenuSpecialOffer />
 
-        {resumableOrder && <Card className="mb-6 border-sheraton-gold/40 bg-sheraton-gold/5"><CardContent className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between"><div><p className="font-semibold text-sheraton-navy">Unfinished order {resumableOrder.orderNumber}</p><p className="text-sm text-muted-foreground">Your menu is ready to browse. Resume payment whenever you’re ready.</p></div><Button className="sheraton-gradient text-white" onClick={() => { setResumeCart(resumableOrder.cart); setShowCheckoutPage(true); }}>Resume Order</Button></CardContent></Card>}
+        {resumableOrder && <Card className="mb-6 border-sheraton-gold/40 bg-sheraton-gold/5"><CardContent className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between"><div><p className="font-semibold text-sheraton-navy">Unfinished order {resumableOrder.orderNumber}</p><p className="text-sm text-muted-foreground">Your menu is ready to browse. Resume payment whenever you’re ready.</p></div><Button className="sheraton-gradient text-sheraton-gold-foreground" onClick={() => { setResumeCart(resumableOrder.cart); setShowCheckoutPage(true); }}>Resume Order</Button></CardContent></Card>}
 
         <section aria-labelledby="menu-categories-heading" className="mb-8 lg:hidden">
           <h2 id="menu-categories-heading" className="mb-4 flex items-center justify-center gap-2 text-lg font-semibold text-sheraton-navy">
@@ -458,7 +458,7 @@ const MenuPage = () => {
                 variant={selectedCategory === category.id ? "default" : "outline"}
                 aria-pressed={selectedCategory === category.id}
                 className={`flex items-center gap-2 ${
-                  selectedCategory === category.id ? "bg-sheraton-gold text-sheraton-navy hover:bg-sheraton-gold" : ""
+                  selectedCategory === category.id ? "bg-sheraton-gold text-sheraton-gold-foreground hover:bg-sheraton-gold" : ""
                 }`}
                 onClick={() => setSelectedCategory(category.id)}
               >
@@ -504,7 +504,7 @@ const MenuPage = () => {
                     variant={selectedCategory === category.id ? "default" : "ghost"}
                     aria-pressed={selectedCategory === category.id}
                     className={`w-auto shrink-0 justify-start gap-2 md:w-full ${
-                      selectedCategory === category.id ? "sheraton-gradient text-white" : ""
+                      selectedCategory === category.id ? "sheraton-gradient text-sheraton-gold-foreground" : ""
                     }`}
                     onClick={() => setSelectedCategory(category.id)}
                   >
@@ -630,7 +630,7 @@ const MenuPage = () => {
                                     ) : item.availability > 0 ? (
                                       <Button
                                         onClick={() => addToCart(item.id)}
-                                        className="pointer-events-auto h-10 shrink-0 rounded-full bg-sheraton-gold px-4 text-sheraton-navy shadow-lg hover:bg-sheraton-gold/90"
+                                        className="pointer-events-auto h-10 shrink-0 rounded-full bg-sheraton-gold px-4 text-sheraton-gold-foreground shadow-lg hover:bg-sheraton-gold/90"
                                       >
                                         <Plus className="mr-1.5 h-4 w-4" />
                                         <span className="hidden sm:inline">Add to order</span>
@@ -696,7 +696,7 @@ const MenuPage = () => {
                                       </Badge>
                                     )}
                                     {item.special_offer && (
-                                      <Badge className="bg-sheraton-gold text-sheraton-navy">
+                                      <Badge className="bg-sheraton-gold text-sheraton-gold-foreground">
                                         <Gift className="h-3 w-3 mr-1" />
                                         Promotion
                                       </Badge>
@@ -844,7 +844,7 @@ const MenuPage = () => {
                                 <Button
                                   onClick={() => addToCart(item.id)}
                                   disabled={item.availability === 0}
-                                  className="sheraton-gradient text-white"
+                                  className="sheraton-gradient text-sheraton-gold-foreground"
                                 >
                                   <Plus className="h-4 w-4 mr-2" />
                                   Add to Order
@@ -883,7 +883,7 @@ const MenuPage = () => {
         {/* Floating Cart */}
         {getTotalItems() > 0 && (
           <div className="fixed bottom-4 left-4 right-4 z-50 md:bottom-6 md:left-auto md:right-6">
-            <Card className="sheraton-gradient border-0 text-white luxury-shadow">
+            <Card className="sheraton-gradient border-0 text-sheraton-gold-foreground luxury-shadow">
               <CardContent className="p-3 md:p-4">
                 <div className="flex items-center justify-between gap-2 md:gap-4">
                   <div className="relative">

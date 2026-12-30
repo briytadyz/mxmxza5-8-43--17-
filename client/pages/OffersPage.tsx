@@ -283,7 +283,7 @@ const OffersPage: React.FC = () => {
               onClick={() => setSelectedCategory(category.id)}
               className={`flex items-center space-x-2 ${
                 selectedCategory === category.id
-                  ? "bg-sheraton-gold text-sheraton-navy"
+                  ? "bg-sheraton-gold text-sheraton-gold-foreground"
                   : ""
               }`}
             >
@@ -307,7 +307,7 @@ const OffersPage: React.FC = () => {
                 } ${!isValid ? "opacity-60" : ""}`}
               >
                 {offer.featured && (
-                  <div className="bg-sheraton-gold text-sheraton-navy text-center py-1 text-sm font-medium">
+                  <div className="bg-sheraton-gold text-sheraton-gold-foreground text-center py-1 text-sm font-medium">
                     ⭐ FEATURED OFFER ⭐
                   </div>
                 )}
@@ -424,7 +424,7 @@ const OffersPage: React.FC = () => {
                     {offer.category === "accommodation" && (
                       <Link to="/book" className="flex-1">
                         <Button
-                          className="w-full bg-sheraton-gold hover:bg-sheraton-gold/90 text-sheraton-navy"
+                          className="w-full bg-sheraton-gold hover:bg-sheraton-gold/90 text-sheraton-gold-foreground"
                           disabled={!isValid}
                         >
                           Book Now
@@ -434,7 +434,7 @@ const OffersPage: React.FC = () => {
                     {offer.category === "dining" && (
                       <Link to="/menu" className="flex-1">
                         <Button
-                          className="w-full bg-sheraton-gold hover:bg-sheraton-gold/90 text-sheraton-navy"
+                          className="w-full bg-sheraton-gold hover:bg-sheraton-gold/90 text-sheraton-gold-foreground"
                           disabled={!isValid}
                         >
                           View Menu
@@ -444,7 +444,7 @@ const OffersPage: React.FC = () => {
                     {offer.category === "spa" && (
                       <Link to="/spa" className="flex-1">
                         <Button
-                          className="w-full bg-sheraton-gold hover:bg-sheraton-gold/90 text-sheraton-navy"
+                          className="w-full bg-sheraton-gold hover:bg-sheraton-gold/90 text-sheraton-gold-foreground"
                           disabled={!isValid}
                         >
                           Book Spa
@@ -454,7 +454,7 @@ const OffersPage: React.FC = () => {
                     {(offer.category === "loyalty" ||
                       offer.category === "seasonal") && (
                       <Button
-                        className="w-full bg-sheraton-gold hover:bg-sheraton-gold/90 text-sheraton-navy"
+                        className="w-full bg-sheraton-gold hover:bg-sheraton-gold/90 text-sheraton-gold-foreground"
                         disabled={!isValid}
                       >
                         Learn More
@@ -490,7 +490,7 @@ const OffersPage: React.FC = () => {
                 placeholder="Enter your email"
                 className="bg-white text-gray-900 flex-1"
               />
-              <Button className="bg-sheraton-gold hover:bg-sheraton-gold/90 text-sheraton-navy">
+              <Button className="bg-sheraton-gold hover:bg-sheraton-gold/90 text-sheraton-gold-foreground">
                 Subscribe
               </Button>
             </div>

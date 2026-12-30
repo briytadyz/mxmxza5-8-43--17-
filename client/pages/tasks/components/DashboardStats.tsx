@@ -26,7 +26,7 @@ const DashboardStats: React.FC<DashboardStatsProps> = ({ stats }) => {
         value={stats.open}
         icon={Clock}
         iconColor="text-blue-500"
-        cardBorder="border-l-4 border-l-blue-500 sheraton-gradient text-white"
+        cardBorder="border-l-4 border-l-blue-500 sheraton-gradient text-sheraton-gold-foreground"
         isGradient={true}
       />
 

@@ -325,7 +325,7 @@ export const WorkerProposalReview: React.FC<WorkerProposalReviewProps> = ({
 
               <Button
                 size="sm"
-                className="sheraton-gradient text-white"
+                className="sheraton-gradient text-sheraton-gold-foreground"
                 onClick={() => {
                   setSelectedAction("counter");
                   setIsDialogOpen(true);
@@ -541,7 +541,7 @@ export const WorkerProposalReview: React.FC<WorkerProposalReviewProps> = ({
                   ? "bg-green-600 hover:bg-green-700 text-white"
                   : selectedAction === "decline"
                     ? "bg-red-600 hover:bg-red-700 text-white"
-                    : "sheraton-gradient text-white"
+                    : "sheraton-gradient text-sheraton-gold-foreground"
               }
             >
               {isSubmitting ? (

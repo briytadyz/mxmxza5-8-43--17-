@@ -1158,7 +1158,7 @@ const RegisterPage: React.FC = () => {
               onClick={() => handleInterestToggle(interest)}
               className={`p-2 text-sm rounded-lg border transition-colors ${
                 formData.interests.includes(interest)
-                  ? "bg-sheraton-gold text-sheraton-navy border-sheraton-gold"
+                  ? "bg-sheraton-gold text-sheraton-gold-foreground border-sheraton-gold"
                   : "bg-card text-foreground border-border hover:border-sheraton-gold"
               }`}
             >
@@ -1360,7 +1360,7 @@ const RegisterPage: React.FC = () => {
 
       <div className="space-y-3">
         <Link to="/profile">
-          <Button className="w-full bg-sheraton-gold hover:bg-sheraton-gold/90 text-sheraton-navy">
+          <Button className="w-full bg-sheraton-gold hover:bg-sheraton-gold/90 text-sheraton-gold-foreground">
             View My Profile
           </Button>
         </Link>
@@ -1406,7 +1406,7 @@ const RegisterPage: React.FC = () => {
                     isCompleted
                       ? "bg-green-500 text-white"
                       : isActive
-                        ? "bg-sheraton-gold text-sheraton-navy"
+                        ? "bg-sheraton-gold text-sheraton-gold-foreground"
                         : "bg-muted text-muted-foreground"
                   }`}
                 >
@@ -1481,7 +1481,7 @@ const RegisterPage: React.FC = () => {
                 )}
                 <Button
                   onClick={handleNext}
-                  className="flex-1 bg-sheraton-gold hover:bg-sheraton-gold/90 text-sheraton-navy"
+                  className="flex-1 bg-sheraton-gold hover:bg-sheraton-gold/90 text-sheraton-gold-foreground"
                   disabled={isLoading}
                 >
                   {isLoading

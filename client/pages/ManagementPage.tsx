@@ -329,7 +329,7 @@ const ManagementPage = () => {
           <div>
             <div className="flex items-center mb-4">
               <Crown className="h-8 w-8 text-sheraton-gold mr-2" />
-              <Badge className="bg-sheraton-gold text-sheraton-navy px-4 py-2">
+              <Badge className="bg-sheraton-gold text-sheraton-gold-foreground px-4 py-2">
                 Management Dashboard
               </Badge>
             </div>
@@ -357,7 +357,7 @@ const ManagementPage = () => {
               <Download className="h-4 w-4 mr-2" />
               Export
             </Button>
-            <Button className="sheraton-gradient text-white">
+            <Button className="sheraton-gradient text-sheraton-gold-foreground">
               <RefreshCw className="h-4 w-4 mr-2" />
               Refresh
             </Button>
@@ -1043,7 +1043,7 @@ const ManagementPage = () => {
                 <CardContent className="space-y-3">
                   <Button
                     variant="outline"
-                    className="w-full justify-start sheraton-gradient text-white border-0"
+                    className="w-full justify-start sheraton-gradient text-sheraton-gold-foreground border-0"
                   >
                     <Download className="h-4 w-4 mr-2" />
                     QuickBooks Export

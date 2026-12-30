@@ -418,7 +418,7 @@ const StaffPortalPage = () => {
         <div className="text-center mb-8">
           <div className="flex items-center justify-center mb-4">
             <Briefcase className="h-8 w-8 text-sheraton-gold mr-2" />
-            <Badge className="bg-sheraton-gold text-sheraton-navy px-4 py-2">
+            <Badge className="bg-sheraton-gold text-sheraton-gold-foreground px-4 py-2">
               Staff Portal
             </Badge>
           </div>
@@ -492,7 +492,7 @@ const StaffPortalPage = () => {
                 <CardHeader className="text-center">
                   <Avatar className="w-20 h-20 mx-auto mb-4">
                     <AvatarImage src={staffData.avatar} />
-                    <AvatarFallback className="text-xl font-bold bg-sheraton-gold text-sheraton-navy">
+                    <AvatarFallback className="text-xl font-bold bg-sheraton-gold text-sheraton-gold-foreground">
                       {staffData.name
                         .split(" ")
                         .map((n) => n[0])
@@ -502,7 +502,7 @@ const StaffPortalPage = () => {
                   <CardTitle className="text-sheraton-navy">
                     {staffData.name}
                   </CardTitle>
-                  <Badge className="sheraton-gradient text-white">
+                  <Badge className="sheraton-gradient text-sheraton-gold-foreground">
                     {staffData.position}
                   </Badge>
                 </CardHeader>
@@ -605,7 +605,7 @@ const StaffPortalPage = () => {
                         <Button
                           size="sm"
                           onClick={() => setSelectedTask(task.id)}
-                          className="sheraton-gradient text-white"
+                          className="sheraton-gradient text-sheraton-gold-foreground"
                         >
                           Start Task
                         </Button>
@@ -711,7 +711,7 @@ const StaffPortalPage = () => {
                       </div>
                     </div>
                     {!announcement.read && (
-                      <Badge className="bg-sheraton-gold text-sheraton-navy">
+                      <Badge className="bg-sheraton-gold text-sheraton-gold-foreground">
                         New
                       </Badge>
                     )}
@@ -775,7 +775,7 @@ const StaffPortalPage = () => {
                           <Button
                             size="sm"
                             onClick={() => handleTaskComplete(task.id)}
-                            className="sheraton-gradient text-white"
+                            className="sheraton-gradient text-sheraton-gold-foreground"
                           >
                             <CheckCircle className="h-4 w-4 mr-2" />
                             Complete
@@ -1043,7 +1043,7 @@ const StaffPortalPage = () => {
 
                     {/* Action Button */}
                     <Button
-                      className="w-full sheraton-gradient text-white"
+                      className="w-full sheraton-gradient text-sheraton-gold-foreground"
                       onClick={handleCreateTask}
                     >
                       <Send className="h-4 w-4 mr-2" />
@@ -1187,7 +1187,7 @@ const StaffPortalPage = () => {
                               className={
                                 module.completed
                                   ? "bg-green-500 text-white"
-                                  : "sheraton-gradient text-white"
+                                  : "sheraton-gradient text-sheraton-gold-foreground"
                               }
                             >
                               {module.completed ? "Review" : "Continue"}
@@ -1262,7 +1262,7 @@ const StaffPortalPage = () => {
 
                 <Button
                   onClick={handleSubmitReport}
-                  className="w-full sheraton-gradient text-white"
+                  className="w-full sheraton-gradient text-sheraton-gold-foreground"
                   disabled={!reportContent.trim()}
                 >
                   <Send className="h-4 w-4 mr-2" />

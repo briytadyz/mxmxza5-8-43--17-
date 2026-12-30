@@ -388,7 +388,7 @@ const WorkerReportForm: React.FC<WorkerReportFormProps> = ({
           <button
             onClick={handleSubmitReport}
             disabled={isSubmitting}
-            className="w-full px-4 py-2 bg-sheraton-gold text-sheraton-navy rounded-lg font-medium hover:bg-opacity-90 disabled:opacity-50"
+            className="w-full px-4 py-2 bg-sheraton-gold text-sheraton-gold-foreground rounded-lg font-medium hover:bg-opacity-90 disabled:opacity-50"
           >
             {isSubmitting ? "Saving..." : "Save Progress Report"}
           </button>
@@ -695,7 +695,7 @@ const WorkerReportForm: React.FC<WorkerReportFormProps> = ({
             disabled={isSubmitting || !isReportComplete}
             className={`w-full px-6 py-3 rounded-lg font-semibold transition-all ${
               isReportComplete
-                ? "bg-sheraton-gold text-sheraton-navy hover:bg-opacity-90"
+                ? "bg-sheraton-gold text-sheraton-gold-foreground hover:bg-opacity-90"
                 : "bg-gray-300 text-gray-600 cursor-not-allowed"
             } disabled:opacity-50`}
           >

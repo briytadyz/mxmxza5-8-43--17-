@@ -154,7 +154,7 @@ const HomePage = ({ displayName = "Special Guest" }: HomePageProps) => {
           <div className="max-w-4xl mx-auto text-center text-white">
             <div className="flex items-center justify-center mb-6">
               <Crown className="h-12 w-12 text-sheraton-gold mr-4" />
-              <Badge className="bg-sheraton-gold text-sheraton-navy text-lg px-4 py-2">
+              <Badge className="bg-sheraton-gold text-sheraton-gold-foreground text-lg px-4 py-2">
                 You Are Special
               </Badge>
             </div>
@@ -175,7 +175,7 @@ const HomePage = ({ displayName = "Special Guest" }: HomePageProps) => {
               <Link to="/book">
                 <Button
                   size="lg"
-                  className="sheraton-gradient text-white px-8 py-6 text-lg font-semibold luxury-shadow"
+                  className="sheraton-gradient text-sheraton-gold-foreground px-8 py-6 text-lg font-semibold luxury-shadow"
                 >
                   <Hotel className="mr-2 h-5 w-5" />
                   Book Your Special Stay
@@ -357,7 +357,7 @@ const HomePage = ({ displayName = "Special Guest" }: HomePageProps) => {
               {tenant?.hotelClassification && (
                 <div className="space-y-2">
                   <div className="w-16 h-16 mx-auto rounded-full sheraton-gradient flex items-center justify-center">
-                    <Award className="h-8 w-8 text-white" />
+                    <Award className="h-8 w-8 text-sheraton-gold-foreground" />
                   </div>
                   <h3 className="font-semibold text-sheraton-navy">
                     {tenant.hotelClassification}-Star Luxury
@@ -370,7 +370,7 @@ const HomePage = ({ displayName = "Special Guest" }: HomePageProps) => {
 
               <div className="space-y-2">
                 <div className="w-16 h-16 mx-auto rounded-full sheraton-gradient flex items-center justify-center">
-                  <Shield className="h-8 w-8 text-white" />
+                  <Shield className="h-8 w-8 text-sheraton-gold-foreground" />
                 </div>
                 <h3 className="font-semibold text-sheraton-navy">
                   Secure & Private
@@ -382,7 +382,7 @@ const HomePage = ({ displayName = "Special Guest" }: HomePageProps) => {
 
               <div className="space-y-2">
                 <div className="w-16 h-16 mx-auto rounded-full sheraton-gradient flex items-center justify-center">
-                  <Clock className="h-8 w-8 text-white" />
+                  <Clock className="h-8 w-8 text-sheraton-gold-foreground" />
                 </div>
                 <h3 className="font-semibold text-sheraton-navy">
                   24/7 Service
@@ -394,7 +394,7 @@ const HomePage = ({ displayName = "Special Guest" }: HomePageProps) => {
 
               <div className="space-y-2">
                 <div className="w-16 h-16 mx-auto rounded-full sheraton-gradient flex items-center justify-center">
-                  <Sparkles className="h-8 w-8 text-white" />
+                  <Sparkles className="h-8 w-8 text-sheraton-gold-foreground" />
                 </div>
                 <h3 className="font-semibold text-sheraton-navy">
                   Special Status
@@ -428,12 +428,12 @@ const HomePage = ({ displayName = "Special Guest" }: HomePageProps) => {
       {/* Call to Action */}
       <section className="py-20 sheraton-gradient">
         <div className="container text-center">
-          <div className="max-w-3xl mx-auto text-white">
-            <Crown className="h-16 w-16 mx-auto mb-6 text-white" />
+          <div className="max-w-3xl mx-auto text-sheraton-gold-foreground">
+            <Crown className="h-16 w-16 mx-auto mb-6 text-sheraton-gold-foreground" />
             <h2 className="text-3xl md:text-4xl font-bold mb-6">
               Ready to Feel Special?
             </h2>
-            <p className="text-xl mb-8 text-white/90">
+            <p className="text-xl mb-8 text-sheraton-gold-foreground/90">
               Join our community of special guests and discover what makes every
               stay an extraordinary experience. Your journey to feeling truly
               special starts now.

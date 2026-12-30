@@ -604,7 +604,7 @@ const TaskCreationForm: React.FC<TaskCreationFormProps> = ({
             <Button
               onClick={onCreateTask}
               disabled={isSubmitting}
-              className="w-full sheraton-gradient text-white hover:opacity-90"
+              className="w-full sheraton-gradient text-sheraton-gold-foreground hover:opacity-90"
             >
               <Send className="h-4 w-4 mr-2" />
               {isSubmitting ? "Creating Task..." : "Create & Send Task"}

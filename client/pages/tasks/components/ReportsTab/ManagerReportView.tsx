@@ -393,7 +393,7 @@ const ManagerReportView: React.FC<ManagerReportViewProps> = ({
           <button
             onClick={handleApproveTask}
             disabled={isSubmitting || (isConvertedSettlement && settlementAction === "edit" && approvalManualRate.trim() === "")}
-            className="w-full px-6 py-3 bg-sheraton-gold text-sheraton-navy rounded-lg font-semibold hover:bg-opacity-90 disabled:opacity-50"
+            className="w-full px-6 py-3 bg-sheraton-gold text-sheraton-gold-foreground rounded-lg font-semibold hover:bg-opacity-90 disabled:opacity-50"
           >
             {isSubmitting ? "Approving..." : "✓ Approve & Complete Task"}
           </button>
@@ -439,7 +439,7 @@ const ManagerReportView: React.FC<ManagerReportViewProps> = ({
             type="button"
             onClick={() => void handleSaveWorkerReview()}
             disabled={isReviewLoading || isReviewSaving}
-            className="mt-4 rounded-md bg-sheraton-gold px-4 py-2 font-medium text-sheraton-navy disabled:opacity-50"
+            className="mt-4 rounded-md bg-sheraton-gold px-4 py-2 font-medium text-sheraton-gold-foreground disabled:opacity-50"
           >
             {isReviewLoading ? "Loading review..." : isReviewSaving ? "Saving..." : "Save manager review"}
           </button>

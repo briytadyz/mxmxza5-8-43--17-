@@ -503,7 +503,7 @@ const GuestComplaintForm: React.FC<GuestComplaintFormProps> = ({
               </Button>
               <Button
                 type="submit"
-                className="sheraton-gradient text-white"
+                className="sheraton-gradient text-sheraton-gold-foreground"
                 disabled={isSubmitting}
               >
                 {isSubmitting ? (

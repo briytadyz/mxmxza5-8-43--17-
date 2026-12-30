@@ -257,7 +257,7 @@ const ShopPage: React.FC = () => {
                   ${getTotalPrice().toFixed(2)}
                 </span>
                 <Button
-                  className="bg-sheraton-gold hover:bg-sheraton-gold/90 text-sheraton-navy"
+                  className="bg-sheraton-gold hover:bg-sheraton-gold/90 text-sheraton-gold-foreground"
                   onClick={() => setShowCheckout(true)}
                 >
                   Checkout
@@ -287,7 +287,7 @@ const ShopPage: React.FC = () => {
               onClick={() => setActiveCategory(category.id)}
               className={`flex items-center space-x-2 px-4 py-2 rounded-lg font-medium whitespace-nowrap transition-colors ${
                 activeCategory === category.id
-                  ? "bg-sheraton-gold text-sheraton-navy shadow-sm"
+                  ? "bg-sheraton-gold text-sheraton-gold-foreground shadow-sm"
                   : "bg-white text-gray-600 hover:text-sheraton-navy hover:bg-gray-50"
               }`}
             >
@@ -308,7 +308,7 @@ const ShopPage: React.FC = () => {
               <div className="relative h-48 bg-gradient-to-br from-sheraton-cream to-sheraton-pearl flex items-center justify-center">
                 <Package className="h-16 w-16 text-sheraton-gold" />
                 {product.bestseller && (
-                  <Badge className="absolute top-2 left-2 bg-sheraton-gold text-sheraton-navy">
+                  <Badge className="absolute top-2 left-2 bg-sheraton-gold text-sheraton-gold-foreground">
                     Bestseller
                   </Badge>
                 )}
@@ -396,7 +396,7 @@ const ShopPage: React.FC = () => {
                     </div>
                   ) : (
                     <Button
-                      className="flex-1 bg-sheraton-gold hover:bg-sheraton-gold/90 text-sheraton-navy"
+                      className="flex-1 bg-sheraton-gold hover:bg-sheraton-gold/90 text-sheraton-gold-foreground"
                       onClick={() => addToCart(product.id)}
                       disabled={!product.inStock}
                     >

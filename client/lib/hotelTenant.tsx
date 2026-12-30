@@ -53,7 +53,7 @@ const readCachedTenant = (): HotelTenant | null => {
   }
 };
 
-const readablePrimaryForeground = (hex: string) => {
+const readableForeground = (hex: string) => {
   const normalized = hex.replace("#", "");
   const [red, green, blue] = [0, 2, 4].map((index) => {
     const channel = parseInt(normalized.slice(index, index + 2), 16) / 255;
@@ -67,8 +67,8 @@ const tenantThemeVariables = (tenant: HotelTenant) => {
   const primary = tenant.primaryColor ? hexToHsl(tenant.primaryColor) : null;
   const accent = tenant.accentColor ? hexToHsl(tenant.accentColor) : null;
   const variables: Record<string, string> = {};
-  if (primary && tenant.primaryColor) Object.assign(variables, { "--primary": primary, "--primary-foreground": readablePrimaryForeground(tenant.primaryColor), "--ring": primary, "--sheraton-navy": primary, "--sheraton-navy-light": primary });
-  if (accent) Object.assign(variables, { "--sheraton-gold": accent, "--sheraton-gold-light": accent, "--sheraton-gold-dark": accent });
+  if (primary && tenant.primaryColor) Object.assign(variables, { "--primary": primary, "--primary-foreground": readableForeground(tenant.primaryColor), "--ring": primary, "--sheraton-navy": primary, "--sheraton-navy-light": primary });
+  if (accent && tenant.accentColor) Object.assign(variables, { "--sheraton-gold": accent, "--sheraton-gold-light": accent, "--sheraton-gold-dark": accent, "--sheraton-gold-foreground": readableForeground(tenant.accentColor) });
   return variables;
 };
 

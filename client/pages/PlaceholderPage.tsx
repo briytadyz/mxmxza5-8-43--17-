@@ -37,7 +37,7 @@ const PlaceholderPage = ({ section }: PlaceholderPageProps) => {
               {section}
             </h1>
 
-            <div className="sheraton-gradient rounded-2xl p-8 text-white mb-8">
+            <div className="sheraton-gradient rounded-2xl p-8 text-sheraton-gold-foreground mb-8">
               <Sparkles className="h-12 w-12 mx-auto mb-4" />
               <h2 className="text-2xl font-bold mb-4">
                 Coming Soon - Something Special!
@@ -108,7 +108,7 @@ const PlaceholderPage = ({ section }: PlaceholderPageProps) => {
 
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link to="/profile">
-                <Button className="sheraton-gradient text-white px-6 py-3">
+                <Button className="sheraton-gradient text-sheraton-gold-foreground px-6 py-3">
                   <Bell className="mr-2 h-4 w-4" />
                   Get Notified
                 </Button>

@@ -410,7 +410,7 @@ const BlogPage: React.FC = () => {
         <h3 className="text-xl font-semibold text-sheraton-navy">
           Guest Stories
         </h3>
-        <Button className="bg-sheraton-gold hover:bg-sheraton-gold/90 text-sheraton-navy">
+        <Button className="bg-sheraton-gold hover:bg-sheraton-gold/90 text-sheraton-gold-foreground">
           <Plus className="h-4 w-4 mr-2" />
           Share Your Story
         </Button>
@@ -613,7 +613,7 @@ const BlogPage: React.FC = () => {
                 onClick={() => setActiveTab(tab.id)}
                 className={`px-4 py-3 rounded-md font-medium transition-colors whitespace-nowrap ${
                   activeTab === tab.id
-                    ? "bg-sheraton-gold text-sheraton-navy shadow-sm"
+                    ? "bg-sheraton-gold text-sheraton-gold-foreground shadow-sm"
                     : "text-gray-600 hover:text-sheraton-navy"
                 }`}
               >

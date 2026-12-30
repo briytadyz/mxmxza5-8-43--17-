@@ -52,7 +52,7 @@ export const BillingTab = ({ userRole, userData }: BillingTabProps) => {
               <CardContent className="space-y-4">
                 <div className="flex items-center justify-between">
                   <span className="text-sm font-medium">Plan Type</span>
-                  <Badge className="bg-sheraton-gold text-black">
+                  <Badge className="bg-sheraton-gold text-sheraton-gold-foreground">
                     {userRole === 'manager' ? 'Professional' : 'Worker'}
                   </Badge>
                 </div>

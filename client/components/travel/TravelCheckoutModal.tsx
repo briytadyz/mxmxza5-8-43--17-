@@ -282,7 +282,7 @@ const TravelCheckoutModal: React.FC<TravelCheckoutModalProps> = ({
             <div className="space-y-3">
               <Button 
                 onClick={handleClose} 
-                className="w-full bg-sheraton-gold hover:bg-sheraton-gold/90 text-sheraton-navy"
+                className="w-full bg-sheraton-gold hover:bg-sheraton-gold/90 text-sheraton-gold-foreground"
               >
                 <Camera className="h-4 w-4 mr-2" />
                 View My Bookings
@@ -858,7 +858,7 @@ const TravelCheckoutModal: React.FC<TravelCheckoutModalProps> = ({
                   <Button 
                     onClick={handleNext} 
                     disabled={!validateStep()}
-                    className="flex-1 bg-sheraton-gold hover:bg-sheraton-gold/90 text-sheraton-navy"
+                    className="flex-1 bg-sheraton-gold hover:bg-sheraton-gold/90 text-sheraton-gold-foreground"
                   >
                     Continue
                     <ArrowRight className="h-4 w-4 ml-2" />
@@ -867,7 +867,7 @@ const TravelCheckoutModal: React.FC<TravelCheckoutModalProps> = ({
                   <Button 
                     onClick={handleBookExperiences}
                     disabled={isProcessing}
-                    className="flex-1 bg-sheraton-gold hover:bg-sheraton-gold/90 text-sheraton-navy"
+                    className="flex-1 bg-sheraton-gold hover:bg-sheraton-gold/90 text-sheraton-gold-foreground"
                   >
                     {isProcessing ? "Processing..." : "Book Experiences"}
                   </Button>

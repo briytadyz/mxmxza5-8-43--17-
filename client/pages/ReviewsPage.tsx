@@ -295,7 +295,7 @@ const ReviewsPage: React.FC = () => {
           </div>
           <Button
             onClick={() => setShowFeedback(true)}
-            className="bg-sheraton-gold hover:bg-sheraton-gold/90 text-sheraton-navy"
+            className="bg-sheraton-gold hover:bg-sheraton-gold/90 text-sheraton-gold-foreground"
           >
             <Plus className="h-4 w-4 mr-2" />
             Write Review
@@ -370,7 +370,7 @@ const ReviewsPage: React.FC = () => {
                         Verified Guest
                       </Badge>
                     )}
-                    <Badge className="bg-sheraton-gold text-sheraton-navy text-xs">
+                    <Badge className="bg-sheraton-gold text-sheraton-gold-foreground text-xs">
                       {review.author.loyaltyLevel}
                     </Badge>
                   </div>
@@ -499,7 +499,7 @@ const ReviewsPage: React.FC = () => {
                 onClick={() => setActiveTab(tab.id)}
                 className={`px-6 py-3 rounded-md font-medium transition-colors ${
                   activeTab === tab.id
-                    ? "bg-sheraton-gold text-sheraton-navy shadow-sm"
+                    ? "bg-sheraton-gold text-sheraton-gold-foreground shadow-sm"
                     : "text-gray-600 hover:text-sheraton-navy"
                 }`}
               >

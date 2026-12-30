@@ -55,7 +55,7 @@ const LiveChatTab: React.FC<LiveChatTabProps> = ({
           </p>
           <Button
             onClick={() => onTabChange("todo-list")}
-            className="sheraton-gradient text-white"
+            className="sheraton-gradient text-sheraton-gold-foreground"
           >
             <CheckSquare className="h-4 w-4 mr-2" />
             Go to Task List

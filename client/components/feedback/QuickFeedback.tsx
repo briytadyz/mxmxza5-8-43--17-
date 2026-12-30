@@ -124,7 +124,7 @@ const QuickFeedback: React.FC<QuickFeedbackProps> = ({
                   setShowQuickActions(false);
                   setShowFeedback(true);
                 }}
-                className="flex-1 bg-sheraton-gold hover:bg-sheraton-gold/90 text-sheraton-navy text-xs"
+                className="flex-1 bg-sheraton-gold hover:bg-sheraton-gold/90 text-sheraton-gold-foreground text-xs"
               >
                 Detailed
               </Button>
@@ -134,7 +134,7 @@ const QuickFeedback: React.FC<QuickFeedbackProps> = ({
 
         <button
           onClick={() => setShowQuickActions(!showQuickActions)}
-          className="bg-sheraton-gold hover:bg-sheraton-gold/90 text-sheraton-navy rounded-full p-3 shadow-lg hover:shadow-xl transition-all transform hover:scale-105"
+          className="bg-sheraton-gold hover:bg-sheraton-gold/90 text-sheraton-gold-foreground rounded-full p-3 shadow-lg hover:shadow-xl transition-all transform hover:scale-105"
           title="Give feedback"
         >
           <MessageSquare className="h-5 w-5" />

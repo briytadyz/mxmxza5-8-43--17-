@@ -400,7 +400,7 @@ const TravelDeskPage = () => {
         <div className="text-center mb-8">
           <div className="flex items-center justify-center mb-4">
             <MapPin className="h-8 w-8 text-sheraton-gold mr-2" />
-            <Badge className="bg-sheraton-gold text-sheraton-navy px-4 py-2">
+            <Badge className="bg-sheraton-gold text-sheraton-gold-foreground px-4 py-2">
               Travel & Experiences
             </Badge>
           </div>
@@ -489,7 +489,7 @@ const TravelDeskPage = () => {
                             }
                             className={`w-full justify-start gap-2 ${
                               selectedCategory === category.id
-                                ? "sheraton-gradient text-white"
+                                ? "sheraton-gradient text-sheraton-gold-foreground"
                                 : ""
                             }`}
                             onClick={() => setSelectedCategory(category.id)}
@@ -573,7 +573,7 @@ const TravelDeskPage = () => {
                           <div className="h-48 bg-gradient-to-br from-sheraton-gold/20 to-sheraton-navy/20 flex items-center justify-center">
                             <div className="text-6xl">{experience.image}</div>
                           </div>
-                          <Badge className="absolute top-4 right-4 bg-sheraton-gold text-sheraton-navy">
+                          <Badge className="absolute top-4 right-4 bg-sheraton-gold text-sheraton-gold-foreground">
                             Special Price
                           </Badge>
                         </div>
@@ -668,7 +668,7 @@ const TravelDeskPage = () => {
                             ) : (
                               <Button
                                 onClick={() => addToCart(experience.id)}
-                                className="sheraton-gradient text-white"
+                                className="sheraton-gradient text-sheraton-gold-foreground"
                               >
                                 <Plus className="h-4 w-4 mr-2" />
                                 Book Experience
@@ -709,7 +709,7 @@ const TravelDeskPage = () => {
                     <div className="text-2xl font-bold text-sheraton-navy mb-4">
                       ${service.price}
                     </div>
-                    <Button className="w-full sheraton-gradient text-white">
+                    <Button className="w-full sheraton-gradient text-sheraton-gold-foreground">
                       Book Now
                     </Button>
                   </CardContent>
@@ -804,7 +804,7 @@ const TravelDeskPage = () => {
                   />
                 </div>
 
-                <Button className="w-full sheraton-gradient text-white">
+                <Button className="w-full sheraton-gradient text-sheraton-gold-foreground">
                   <Zap className="h-4 w-4 mr-2" />
                   Generate AI-Powered Itinerary
                 </Button>
@@ -820,7 +820,7 @@ const TravelDeskPage = () => {
                   <CardHeader>
                     <div className="flex items-center justify-between">
                       <CardTitle>{partner.name}</CardTitle>
-                      <Badge className="sheraton-gradient text-white">
+                      <Badge className="sheraton-gradient text-sheraton-gold-foreground">
                         {partner.badge}
                       </Badge>
                     </div>
@@ -958,7 +958,7 @@ const TravelDeskPage = () => {
         {/* Floating Booking Summary */}
         {getTotalItems() > 0 && (
           <div className="fixed bottom-6 right-6 z-50">
-            <Card className="sheraton-gradient text-white border-0 luxury-shadow">
+            <Card className="sheraton-gradient text-sheraton-gold-foreground border-0 luxury-shadow">
               <CardContent className="p-4">
                 <div className="flex items-center gap-4">
                   <div className="relative">

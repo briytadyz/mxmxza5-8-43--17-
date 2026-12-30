@@ -735,7 +735,7 @@ const Header = () => {
                 <Button
                   variant="outline"
                   size="sm"
-                  className="sheraton-gradient text-white border-0"
+                  className="sheraton-gradient text-sheraton-gold-foreground border-0"
                 >
                   <User className="h-4 w-4 mr-1" />
                   <span>Profile</span>

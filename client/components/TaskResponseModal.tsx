@@ -518,7 +518,7 @@ export const TaskResponseModal: React.FC<TaskResponseModalProps> = ({
                 ? "bg-green-600 hover:bg-green-700 text-white"
                 : selectedAction === "decline"
                   ? "bg-red-600 hover:bg-red-700 text-white"
-                  : "sheraton-gradient text-white"
+                  : "sheraton-gradient text-sheraton-gold-foreground"
             }
           >
             {isSubmitting ? (

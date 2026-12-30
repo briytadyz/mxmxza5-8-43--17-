@@ -147,7 +147,7 @@ const TaskPaymentPanel: React.FC<TaskPaymentPanelProps> = ({ task }) => {
             type="button"
             onClick={() => void handleRecordPayment()}
             disabled={!hasAgreedAmount || isSaving || !reference.trim()}
-            className="px-4 py-2 bg-sheraton-gold text-sheraton-navy rounded-lg font-semibold disabled:opacity-50"
+            className="px-4 py-2 bg-sheraton-gold text-sheraton-gold-foreground rounded-lg font-semibold disabled:opacity-50"
           >
             {isSaving ? "Recording..." : "Record payment"}
           </button>
