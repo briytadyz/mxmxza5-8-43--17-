@@ -993,25 +993,25 @@ const EventsPage: React.FC = () => {
     const isFavorite = favoriteIds.has(event.id);
     const remaining = Math.max(event.capacity - event.attendees_count, 0);
     return (
-      <div key={event.id} className={featured ? "relative bg-card rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow" : "bg-card rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow"}>
+      <div key={event.id} className={featured ? "relative flex flex-col bg-card rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow" : "flex flex-col bg-card rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow"}>
         {featured && <div className="absolute top-4 right-4 z-10"><Badge className="bg-sheraton-gold text-sheraton-gold-foreground">Featured</Badge></div>}
         {event.image_url ? (
-          <div className={`flex items-center justify-center bg-muted ${featured ? "h-64" : "h-56"}`}>
-            <img src={event.image_url} alt={event.title} loading="lazy" className="h-full w-full object-contain" />
+          <div className={`relative bg-muted ${featured ? "aspect-[4/3]" : "aspect-[4/5]"}`}>
+            <img src={event.image_url} alt={event.title} loading="lazy" className="absolute inset-0 h-full w-full object-contain" />
           </div>
-        ) : <div className={featured ? "h-64 bg-gradient-to-br from-sheraton-cream to-sheraton-pearl flex items-center justify-center" : "h-56 bg-gradient-to-br from-sheraton-cream to-sheraton-pearl flex items-center justify-center"}><Award className={featured ? "h-16 w-16 text-sheraton-gold-text" : "h-12 w-12 text-sheraton-gold-text"} /></div>}
-        <div className={featured ? "p-6" : "p-4"}>
+        ) : <div className={`bg-gradient-to-br from-sheraton-cream to-sheraton-pearl flex items-center justify-center ${featured ? "aspect-[4/3]" : "aspect-[4/5]"}`}><Award className={featured ? "h-16 w-16 text-sheraton-gold-text" : "h-12 w-12 text-sheraton-gold-text"} /></div>}
+        <div className={`flex flex-1 flex-col ${featured ? "p-6" : "p-4"}`}>
           {featured ? (
             <div className="flex items-center gap-2 mb-2"><Star className="h-4 w-4 text-yellow-500 fill-current" /><span className="text-sm text-muted-foreground">{event.rating.toFixed(1)}</span><span className="text-sm text-muted-foreground">• {event.host_name || tenant?.name || "Hotel"}</span></div>
           ) : <Badge variant="outline" className="mb-2">{event.category || "Experience"}</Badge>}
-          <h4 className="font-semibold text-sheraton-navy-text mb-2">{event.title}</h4>
-          {featured && <p className="text-muted-foreground text-sm mb-3">{event.description}</p>}
+          <h4 className="font-semibold text-sheraton-navy-text mb-2 line-clamp-2 min-h-[3rem]">{event.title}</h4>
+          {featured && <p className="text-muted-foreground text-sm mb-3 line-clamp-2 min-h-[2.5rem]">{event.description}</p>}
           <div className="space-y-2 mb-4">
             <div className="flex items-center text-sm text-muted-foreground"><Calendar className="h-4 w-4 mr-2" />{formatEventDate(event.starts_at, event.timezone)}</div>
             <div className="flex items-center text-sm text-muted-foreground"><MapPin className="h-4 w-4 mr-2" />{event.location}</div>
             {featured && <div className="flex items-center text-sm text-muted-foreground"><Users className="h-4 w-4 mr-2" />{event.attendees_count}/{event.capacity} attending</div>}
           </div>
-          <div className="flex items-center justify-between">
+          <div className="mt-auto flex items-center justify-between">
             <span className={featured ? "text-lg font-semibold text-sheraton-navy-text" : "font-semibold text-sheraton-navy-text"}>{formatEntry(event.price, event.currency)}</span>
             <div className="flex gap-2">
               {(canManageEvents || operationalEventIds.has(event.id)) && <Button variant="outline" size="sm" onClick={() => navigate(`/events/operations/${event.id}`)}>Operations</Button>}
