@@ -27,7 +27,7 @@ const formatDate = (iso: string) =>
 const planLink = (
   <Link
     to="/billing/plans"
-    className="inline-flex items-center justify-center rounded-full bg-sheraton-navy px-4 py-2 text-sm font-semibold text-white hover:opacity-90"
+    className="inline-flex items-center justify-center rounded-full bg-sheraton-navy px-4 py-2 text-sm font-semibold text-sheraton-navy-foreground hover:opacity-90"
   >
     Choose a plan
   </Link>

@@ -26,7 +26,7 @@ const ServicesFooter = ({ audience }: { audience: "manager" | "worker" }) => {
   const staffAddress = tenant?.staffContactAddress || tenant?.contactAddress;
 
   return (
-    <footer className="bg-sheraton-navy text-white">
+    <footer className="bg-sheraton-navy text-sheraton-navy-foreground">
       <div className="container py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           {/* Brand Section */}
@@ -49,28 +49,28 @@ const ServicesFooter = ({ audience }: { audience: "manager" | "worker" }) => {
               <Button
                 variant="ghost"
                 size="sm"
-                className="text-white hover:text-sheraton-gold"
+                className="text-sheraton-navy-foreground hover:text-sheraton-gold"
               >
                 <Facebook className="h-4 w-4" />
               </Button>
               <Button
                 variant="ghost"
                 size="sm"
-                className="text-white hover:text-sheraton-gold"
+                className="text-sheraton-navy-foreground hover:text-sheraton-gold"
               >
                 <Instagram className="h-4 w-4" />
               </Button>
               <Button
                 variant="ghost"
                 size="sm"
-                className="text-white hover:text-sheraton-gold"
+                className="text-sheraton-navy-foreground hover:text-sheraton-gold"
               >
                 <Twitter className="h-4 w-4" />
               </Button>
               <Button
                 variant="ghost"
                 size="sm"
-                className="text-white hover:text-sheraton-gold"
+                className="text-sheraton-navy-foreground hover:text-sheraton-gold"
               >
                 <Youtube className="h-4 w-4" />
               </Button>
@@ -182,7 +182,7 @@ const ServicesFooter = ({ audience }: { audience: "manager" | "worker" }) => {
                 <Input
                   type="email"
                   placeholder="Your email"
-                  className="bg-white/10 border-white/20 text-white placeholder:text-gray-400"
+                  className="bg-white/10 border-white/20 text-sheraton-navy-foreground placeholder:text-gray-400"
                 />
                 <Button className="sheraton-gradient">Subscribe</Button>
               </div>

@@ -475,13 +475,13 @@ const OffersPage: React.FC = () => {
         </div>
 
         {/* Newsletter Signup */}
-        <Card className="bg-sheraton-navy text-white">
+        <Card className="bg-sheraton-navy text-sheraton-navy-foreground">
           <CardContent className="p-8 text-center">
             <div className="flex items-center justify-center space-x-2 mb-4">
               <Bell className="h-6 w-6 text-sheraton-gold" />
               <h3 className="text-2xl font-bold">Never Miss a Special Offer</h3>
             </div>
-            <p className="text-white/80 mb-6 max-w-2xl mx-auto">
+            <p className="text-sheraton-navy-foreground/80 mb-6 max-w-2xl mx-auto">
               Subscribe to our exclusive offers newsletter and be the first to
               know about flash sales, seasonal packages, and member-only deals.
             </p>
@@ -494,7 +494,7 @@ const OffersPage: React.FC = () => {
                 Subscribe
               </Button>
             </div>
-            <p className="text-xs text-white/60 mt-3">
+            <p className="text-xs text-sheraton-navy-foreground/60 mt-3">
               Unsubscribe anytime. We respect your privacy.
             </p>
           </CardContent>

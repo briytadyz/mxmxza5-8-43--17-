@@ -67,7 +67,7 @@ const tenantThemeVariables = (tenant: HotelTenant) => {
   const primary = tenant.primaryColor ? hexToHsl(tenant.primaryColor) : null;
   const accent = tenant.accentColor ? hexToHsl(tenant.accentColor) : null;
   const variables: Record<string, string> = {};
-  if (primary && tenant.primaryColor) Object.assign(variables, { "--primary": primary, "--primary-foreground": readableForeground(tenant.primaryColor), "--ring": primary, "--sheraton-navy": primary, "--sheraton-navy-light": primary });
+  if (primary && tenant.primaryColor) Object.assign(variables, { "--primary": primary, "--primary-foreground": readableForeground(tenant.primaryColor), "--ring": primary, "--sheraton-navy": primary, "--sheraton-navy-foreground": readableForeground(tenant.primaryColor), "--sheraton-navy-light": primary });
   if (accent && tenant.accentColor) Object.assign(variables, { "--sheraton-gold": accent, "--sheraton-gold-light": accent, "--sheraton-gold-dark": accent, "--sheraton-gold-foreground": readableForeground(tenant.accentColor) });
   return variables;
 };

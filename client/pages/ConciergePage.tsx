@@ -468,7 +468,7 @@ const ConciergePage: React.FC = () => {
     <div className="max-w-4xl mx-auto">
       <div className="bg-white rounded-lg shadow-md overflow-hidden">
         {/* Chat Header */}
-        <div className="bg-sheraton-navy text-white p-4">
+        <div className="bg-sheraton-navy text-sheraton-navy-foreground p-4">
           <div className="flex items-center space-x-3">
             <Crown className="h-6 w-6 text-sheraton-gold" />
             <div>

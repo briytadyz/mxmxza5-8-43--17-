@@ -51,12 +51,12 @@ const RefundPolicyPage = () => {
       <article className="mx-auto max-w-4xl">
         <LegalBackButton className="mb-8" />
 
-        <header className="rounded-2xl bg-sheraton-navy px-6 py-10 text-white sm:px-10">
+        <header className="rounded-2xl bg-sheraton-navy px-6 py-10 text-sheraton-navy-foreground sm:px-10">
           <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-full bg-white/10 text-sheraton-gold">
             <ReceiptText className="h-6 w-6" aria-hidden="true" />
           </div>
           <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">Refund and Cancellation Policy</h1>
-          <p className="mt-4 max-w-2xl leading-7 text-white/80">
+          <p className="mt-4 max-w-2xl leading-7 text-sheraton-navy-foreground/80">
             This page explains how cancellations and refunds work for {hotelName}. Each service has its own rules set by the hotel, shown below.
           </p>
         </header>

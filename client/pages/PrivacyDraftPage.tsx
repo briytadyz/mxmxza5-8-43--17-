@@ -28,16 +28,16 @@ const PrivacyPage = () => (
       </Link>
       <p className="mb-4 rounded-lg border border-amber-300 bg-amber-50 p-4 text-sm dark:border-amber-700 dark:bg-amber-950/40 text-amber-950 dark:text-amber-100"><strong>Archived draft for owner reference.</strong> This is the earlier platform-wide draft, not the current tenant-aware privacy policy.</p>
 
-      <header className="rounded-2xl bg-sheraton-navy px-6 py-10 text-white sm:px-10">
+      <header className="rounded-2xl bg-sheraton-navy px-6 py-10 text-sheraton-navy-foreground sm:px-10">
         <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-full bg-white/10 text-sheraton-gold">
           <ShieldCheck className="h-6 w-6" aria-hidden="true" />
         </div>
         <p className="mb-2 text-sm font-semibold uppercase tracking-[0.18em] text-sheraton-gold">Special Hospitality Solutions</p>
         <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">Archived Privacy Policy Draft</h1>
-        <p className="mt-4 max-w-2xl leading-7 text-white/80">
+        <p className="mt-4 max-w-2xl leading-7 text-sheraton-navy-foreground/80">
           This notice explains how information is handled when you use our hospitality and business services platform, including when you sign in with Google.
         </p>
-        <p className="mt-5 text-sm text-white/70">Effective date: [Insert publication date]</p>
+        <p className="mt-5 text-sm text-sheraton-navy-foreground/70">Effective date: [Insert publication date]</p>
       </header>
 
       <div className="mt-8 grid gap-8 lg:grid-cols-[220px_minmax(0,1fr)]">

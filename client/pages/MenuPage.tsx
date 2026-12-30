@@ -894,7 +894,7 @@ const MenuPage = () => {
                   </div>
                   <div>
                     <div className="font-semibold">{formatCartTotal()}</div>
-                    <div className="text-xs text-white/80">
+                    <div className="text-xs text-sheraton-gold-foreground/80">
                       {getTotalItems()} items
                     </div>
                   </div>
@@ -913,13 +913,13 @@ const MenuPage = () => {
         )}
 
         {/* QR Code Info */}
-        <Card className="mt-12 bg-sheraton-navy text-white">
+        <Card className="mt-12 bg-sheraton-navy text-sheraton-navy-foreground">
           <CardContent className="p-8 text-center">
             <QrCode className="h-16 w-16 mx-auto mb-4 text-sheraton-gold" />
             <h3 className="text-2xl font-bold mb-4">
               Skip the Wait, Order Like a Boss!
             </h3>
-            <p className="text-white/80 mb-6 max-w-2xl mx-auto">
+            <p className="text-sheraton-navy-foreground/80 mb-6 max-w-2xl mx-auto">
               Scan our table QR codes to instantly access this menu. Order ahead
               and arrive to find your food ready. No more waiting, no more
               explaining dishes to staff - everything is detailed here for you.
@@ -928,19 +928,19 @@ const MenuPage = () => {
               <div className="text-center">
                 <div className="text-2xl mb-2">⚡</div>
                 <div className="font-semibold">Priority Service</div>
-                <div className="text-sm text-white/70">
+                <div className="text-sm text-sheraton-navy-foreground/70">
                   App orders come first
                 </div>
               </div>
               <div className="text-center">
                 <div className="text-2xl mb-2">🌱</div>
                 <div className="font-semibold">Eco-Friendly</div>
-                <div className="text-sm text-white/70">Zero paper waste</div>
+                <div className="text-sm text-sheraton-navy-foreground/70">Zero paper waste</div>
               </div>
               <div className="text-center">
                 <div className="text-2xl mb-2">👨‍🍳</div>
                 <div className="font-semibold">Real-Time Updates</div>
-                <div className="text-sm text-white/70">Live availability</div>
+                <div className="text-sm text-sheraton-navy-foreground/70">Live availability</div>
               </div>
             </div>
           </CardContent>

@@ -106,10 +106,10 @@ const StayDateSelector = memo(function StayDateSelector({
           <DialogDescription>{step === "check-in" ? "Start by choosing the day you’ll arrive." : "Now choose the day you’ll check out."}</DialogDescription>
         </DialogHeader>
         <div className="grid grid-cols-2 gap-2 rounded-xl bg-muted/60 p-1">
-          <Button type="button" variant={step === "check-in" ? "default" : "ghost"} onClick={() => setStep("check-in")} className={cn("h-auto min-h-14 flex-col items-start rounded-lg px-3 py-2 text-left", step === "check-in" && "bg-sheraton-navy text-white hover:bg-sheraton-navy")}>
+          <Button type="button" variant={step === "check-in" ? "default" : "ghost"} onClick={() => setStep("check-in")} className={cn("h-auto min-h-14 flex-col items-start rounded-lg px-3 py-2 text-left", step === "check-in" && "bg-sheraton-navy text-sheraton-navy-foreground hover:bg-sheraton-navy")}>
             <span className="text-xs opacity-75">Check-in</span><span className="text-sm font-semibold">{checkIn ? format(checkIn, "EEE, MMM d") : "Select date"}</span>
           </Button>
-          <Button type="button" variant={step === "check-out" ? "default" : "ghost"} onClick={() => setStep("check-out")} className={cn("h-auto min-h-14 flex-col items-start rounded-lg px-3 py-2 text-left", step === "check-out" && "bg-sheraton-navy text-white hover:bg-sheraton-navy")}>
+          <Button type="button" variant={step === "check-out" ? "default" : "ghost"} onClick={() => setStep("check-out")} className={cn("h-auto min-h-14 flex-col items-start rounded-lg px-3 py-2 text-left", step === "check-out" && "bg-sheraton-navy text-sheraton-navy-foreground hover:bg-sheraton-navy")}>
             <span className="text-xs opacity-75">Check-out</span><span className="text-sm font-semibold">{checkOut ? format(checkOut, "EEE, MMM d") : "Select date"}</span>
           </Button>
         </div>

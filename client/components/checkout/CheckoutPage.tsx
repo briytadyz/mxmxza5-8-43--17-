@@ -448,7 +448,7 @@ const CheckoutPage: React.FC<CheckoutPageProps> = ({
 
   const renderRedirectingStep = () => (
     <div
-      className="fixed inset-0 z-[100] flex min-h-screen items-center justify-center bg-sheraton-navy px-6 text-center text-white"
+      className="fixed inset-0 z-[100] flex min-h-screen items-center justify-center bg-sheraton-navy px-6 text-center text-sheraton-navy-foreground"
       role="status"
       aria-live="polite"
     >
@@ -457,13 +457,13 @@ const CheckoutPage: React.FC<CheckoutPageProps> = ({
           <Shield className="h-8 w-8 text-sheraton-gold" aria-hidden="true" />
         </div>
         <h2 className="mt-7 text-2xl font-semibold">Opening secure payment</h2>
-        <p className="mt-3 text-sm leading-6 text-white/75">
+        <p className="mt-3 text-sm leading-6 text-sheraton-navy-foreground/75">
           We’re securely connecting you to Flutterwave. Please keep this window open while the payment page loads.
         </p>
         <div className="mx-auto mt-8 h-1.5 w-full overflow-hidden rounded-full bg-white/15" aria-hidden="true">
           <div className="h-full w-1/3 animate-pulse rounded-full bg-sheraton-gold" />
         </div>
-        <p className="mt-4 text-xs text-white/55">Your order is safely saved.</p>
+        <p className="mt-4 text-xs text-sheraton-navy-foreground/55">Your order is safely saved.</p>
       </div>
     </div>
   );

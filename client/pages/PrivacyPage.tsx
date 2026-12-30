@@ -46,13 +46,13 @@ const PrivacyPage = ({ audience }: { audience: PrivacyAudience }) => {
       <article className="mx-auto max-w-4xl">
         <LegalBackButton className="mb-8" />
 
-        <header className="rounded-2xl bg-sheraton-navy px-6 py-10 text-white sm:px-10">
+        <header className="rounded-2xl bg-sheraton-navy px-6 py-10 text-sheraton-navy-foreground sm:px-10">
           <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-full bg-white/10 text-sheraton-gold">
             <ShieldCheck className="h-6 w-6" aria-hidden="true" />
           </div>
           <p className="mb-2 text-sm font-semibold uppercase tracking-[0.18em] text-sheraton-gold">{hotelBrand}</p>
           <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">{isManager ? "Privacy Policy for Managers" : isStaff ? "Privacy Policy for Workers" : "Privacy Policy"}</h1>
-          <p className="mt-4 max-w-2xl leading-7 text-white/80">
+          <p className="mt-4 max-w-2xl leading-7 text-sheraton-navy-foreground/80">
             {isManager
               ? `This Privacy Policy explains how ${hotelBrand} handles information when you manage the hotel organization, its teams, and its services on the platform.`
               : isStaff
