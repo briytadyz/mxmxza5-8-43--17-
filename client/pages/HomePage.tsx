@@ -430,10 +430,10 @@ const HomePage = ({ displayName = "Special Guest" }: HomePageProps) => {
         <div className="container text-center">
           <div className="max-w-3xl mx-auto text-sheraton-gold-foreground">
             <Crown className="h-16 w-16 mx-auto mb-6 text-sheraton-gold-foreground" />
-            <h2 className="text-3xl md:text-4xl font-bold mb-6">
+            <h2 className="text-3xl md:text-4xl font-bold mb-6 text-white">
               Ready to Feel Special?
             </h2>
-            <p className="text-xl mb-8 text-sheraton-gold-foreground/90">
+            <p className="text-xl mb-8 text-white">
               Join our community of special guests and discover what makes every
               stay an extraordinary experience. Your journey to feeling truly
               special starts now.

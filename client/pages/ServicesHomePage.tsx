@@ -396,10 +396,10 @@ const ServicesHomePage = ({
         <div className="container text-center">
           <div className="max-w-3xl mx-auto text-sheraton-gold-foreground">
             <Briefcase className="h-16 w-16 mx-auto mb-6 text-sheraton-gold-foreground" />
-            <h2 className="text-3xl md:text-4xl font-bold mb-6">
+            <h2 className="text-3xl md:text-4xl font-bold mb-6 text-white">
               Ready to Optimize Your Operations?
             </h2>
-            <p className="text-xl mb-8 text-sheraton-gold-foreground/90">
+            <p className="text-xl mb-8 text-white">
               Take control of your property management with intelligent task coordination, 
               real-time analytics, and comprehensive service delivery tools. Start managing 
               your operations more efficiently today.
