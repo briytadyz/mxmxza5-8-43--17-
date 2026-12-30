@@ -996,7 +996,8 @@ const EventsPage: React.FC = () => {
       <div key={event.id} className={featured ? "relative flex flex-col bg-card rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow" : "flex flex-col bg-card rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow"}>
         {featured && <div className="absolute top-4 right-4 z-10"><Badge className="bg-sheraton-gold text-sheraton-gold-foreground">Featured</Badge></div>}
         {event.image_url ? (
-          <div className={`relative bg-muted ${featured ? "aspect-[4/3]" : "aspect-[4/5]"}`}>
+          <div className={`relative overflow-hidden bg-muted ${featured ? "aspect-[4/3]" : "aspect-[4/5]"}`}>
+            <img src={event.image_url} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full scale-110 object-cover opacity-60 blur-xl" />
             <img src={event.image_url} alt={event.title} loading="lazy" className="absolute inset-0 h-full w-full object-contain" />
           </div>
         ) : <div className={`bg-gradient-to-br from-sheraton-cream to-sheraton-pearl flex items-center justify-center ${featured ? "aspect-[4/3]" : "aspect-[4/5]"}`}><Award className={featured ? "h-16 w-16 text-sheraton-gold-text" : "h-12 w-12 text-sheraton-gold-text"} /></div>}
