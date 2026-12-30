@@ -15,6 +15,7 @@ import {
   Share2,
   Heart,
   Copy,
+  Check,
   Mail,
 } from "lucide-react";
 import { Button } from "../components/ui/button";
@@ -204,6 +205,7 @@ const EventsPage: React.FC = () => {
   const [sharedEventLookup, setSharedEventLookup] = useState<{ token: string; event: SpecialEvent | null } | null>(null);
   const [invitationDetailLookup, setInvitationDetailLookup] = useState<{ id: string; summary: SpecialEventInvitationSummary | null } | null>(null);
   const [shareEventTarget, setShareEventTarget] = useState<{ title: string; share_token?: string | null; is_private?: boolean } | null>(null);
+  const [eventLinkCopied, setEventLinkCopied] = useState(false);
   const [linkedEvents, setLinkedEvents] = useState<SpecialEvent[]>([]);
   const [incomingInvitations, setIncomingInvitations] = useState<SpecialEventInvitationSummary[]>([]);
   const [favoriteIds, setFavoriteIds] = useState<Set<string>>(new Set());
@@ -618,7 +620,12 @@ const EventsPage: React.FC = () => {
   const copyEventLink = async () => {
     if (!eventShareUrl) return;
     const copied = await copyText(eventShareUrl);
-    setNotice(copied ? "Event link copied." : "We could not copy this event link.");
+    if (!copied) {
+      setNotice("We could not copy this event link.");
+      return;
+    }
+    setEventLinkCopied(true);
+    setTimeout(() => setEventLinkCopied(false), 2000);
   };
 
   const copyInviteLink = async (planId: string) => {
@@ -1070,7 +1077,7 @@ const EventsPage: React.FC = () => {
     { id: "planning", label: "Event Planning", content: renderPlanning },
   ];
 
-  return <div className="min-h-screen bg-gradient-to-br from-sheraton-cream via-white to-sheraton-pearl">{isEventDetailRoute && renderEventDetail()}<div className="container mx-auto px-4 py-8" hidden={isEventDetailRoute}><div className="text-center mb-8"><h1 className="text-4xl font-bold text-sheraton-navy mb-4">Hotel Events & Experiences</h1><p className="text-lg text-gray-600 max-w-2xl mx-auto">Discover upcoming hotel events, create memorable experiences, and connect with fellow guests.</p></div><div className="flex justify-center mb-8"><div className="grid grid-cols-2 gap-1 rounded-lg bg-white p-1 shadow-md md:flex">{tabs.map((tab) => <button key={tab.id} onClick={() => setActiveTab(tab.id)} className={`px-3 py-2 text-sm rounded-md font-medium transition-colors md:px-6 md:py-3 md:text-base ${activeTab === tab.id ? "bg-sheraton-gold text-sheraton-navy shadow-sm" : "text-gray-600 hover:text-sheraton-navy"}`}>{tab.label}</button>)}</div></div><div>{tabs.find((tab) => tab.id === activeTab)?.content()}</div>{getTotalEventItems() > 0 && <div className="fixed bottom-6 right-6 z-50"><div className="bg-sheraton-gold text-sheraton-navy rounded-lg shadow-lg p-4"><div className="flex items-center gap-4"><div className="relative"><Calendar className="h-6 w-6" /><Badge className="absolute -top-2 -right-2 bg-sheraton-navy text-sheraton-gold min-w-[20px] h-5 p-0 flex items-center justify-center text-xs">{getTotalEventItems()}</Badge></div><div><div className="font-semibold">{getTotalEventItems()} {getTotalEventItems() === 1 ? "Event" : "Events"}</div><div className="text-xs opacity-80">Ready to book</div></div><Button size="sm" variant="secondary" className="bg-sheraton-navy text-sheraton-gold hover:bg-sheraton-navy/90" onClick={() => { if (requireAuth()) setShowCheckout(true); }}>Checkout</Button></div></div></div>}<Dialog open={Boolean(shareEventTarget)} onOpenChange={(open) => { if (!open) setShareEventTarget(null); }}><DialogContent className="max-w-md"><DialogHeader><DialogTitle>Share {shareEventTarget?.title}</DialogTitle></DialogHeader>{eventShareUrl && <div className="space-y-4"><Input readOnly value={eventShareUrl} aria-label="Event sharing link" /><Button className="w-full" onClick={() => void copyEventLink()}><Copy className="mr-2 h-4 w-4" />Copy link</Button></div>}</DialogContent></Dialog><EventCheckoutModal isOpen={showCheckout} onClose={() => setShowCheckout(false)} cart={eventCart} events={[...events, ...linkedEvents, ...bookedEvents, ...(sharedEvent ? [sharedEvent] : [])]} onUpdateCart={updateEventCart} onRemoveFromCart={removeFromEventCart} onClearCart={clearEventCart} invitationId={activeInvitationBookingId} onBooked={() => void handleBooked()} /></div></div>;
+  return <div className="min-h-screen bg-gradient-to-br from-sheraton-cream via-white to-sheraton-pearl">{isEventDetailRoute && renderEventDetail()}<div className="container mx-auto px-4 py-8" hidden={isEventDetailRoute}><div className="text-center mb-8"><h1 className="text-4xl font-bold text-sheraton-navy mb-4">Hotel Events & Experiences</h1><p className="text-lg text-gray-600 max-w-2xl mx-auto">Discover upcoming hotel events, create memorable experiences, and connect with fellow guests.</p></div><div className="flex justify-center mb-8"><div className="grid grid-cols-2 gap-1 rounded-lg bg-white p-1 shadow-md md:flex">{tabs.map((tab) => <button key={tab.id} onClick={() => setActiveTab(tab.id)} className={`px-3 py-2 text-sm rounded-md font-medium transition-colors md:px-6 md:py-3 md:text-base ${activeTab === tab.id ? "bg-sheraton-gold text-sheraton-navy shadow-sm" : "text-gray-600 hover:text-sheraton-navy"}`}>{tab.label}</button>)}</div></div><div>{tabs.find((tab) => tab.id === activeTab)?.content()}</div>{getTotalEventItems() > 0 && <div className="fixed bottom-6 right-6 z-50"><div className="bg-sheraton-gold text-sheraton-navy rounded-lg shadow-lg p-4"><div className="flex items-center gap-4"><div className="relative"><Calendar className="h-6 w-6" /><Badge className="absolute -top-2 -right-2 bg-sheraton-navy text-sheraton-gold min-w-[20px] h-5 p-0 flex items-center justify-center text-xs">{getTotalEventItems()}</Badge></div><div><div className="font-semibold">{getTotalEventItems()} {getTotalEventItems() === 1 ? "Event" : "Events"}</div><div className="text-xs opacity-80">Ready to book</div></div><Button size="sm" variant="secondary" className="bg-sheraton-navy text-sheraton-gold hover:bg-sheraton-navy/90" onClick={() => { if (requireAuth()) setShowCheckout(true); }}>Checkout</Button></div></div></div>}<Dialog open={Boolean(shareEventTarget)} onOpenChange={(open) => { if (!open) setShareEventTarget(null); }}><DialogContent className="max-w-md"><DialogHeader><DialogTitle>Share {shareEventTarget?.title}</DialogTitle></DialogHeader>{eventShareUrl && <div className="space-y-4"><Input readOnly value={eventShareUrl} aria-label="Event sharing link" /><Button className="w-full" onClick={() => void copyEventLink()}>{eventLinkCopied ? <Check className="mr-2 h-4 w-4" /> : <Copy className="mr-2 h-4 w-4" />}{eventLinkCopied ? "Copied" : "Copy link"}</Button></div>}</DialogContent></Dialog><EventCheckoutModal isOpen={showCheckout} onClose={() => setShowCheckout(false)} cart={eventCart} events={[...events, ...linkedEvents, ...bookedEvents, ...(sharedEvent ? [sharedEvent] : [])]} onUpdateCart={updateEventCart} onRemoveFromCart={removeFromEventCart} onClearCart={clearEventCart} invitationId={activeInvitationBookingId} onBooked={() => void handleBooked()} /></div></div>;
 };
 
 export default EventsPage;
