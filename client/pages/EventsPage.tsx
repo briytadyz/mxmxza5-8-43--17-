@@ -1004,7 +1004,7 @@ const EventsPage: React.FC = () => {
         <div className={`flex flex-1 flex-col ${featured ? "p-6" : "p-4"}`}>
           {featured ? (
             <div className="flex items-center gap-2 mb-2"><Star className="h-4 w-4 text-yellow-500 fill-current" /><span className="text-sm text-muted-foreground">{event.rating.toFixed(1)}</span><span className="text-sm text-muted-foreground">• {event.host_name || tenant?.name || "Hotel"}</span></div>
-          ) : <Badge variant="outline" className="mb-2">{event.category || "Experience"}</Badge>}
+          ) : null}
           <h4 className="font-semibold text-sheraton-navy-text mb-2 line-clamp-2 min-h-[3rem]">{event.title}</h4>
           {featured && <p className="text-muted-foreground text-sm mb-3 line-clamp-2 min-h-[2.5rem]">{event.description}</p>}
           <div className="space-y-2 mb-4">
@@ -1012,13 +1012,16 @@ const EventsPage: React.FC = () => {
             <div className="flex items-center text-sm text-muted-foreground"><MapPin className="h-4 w-4 mr-2" />{event.location}</div>
             {featured && <div className="flex items-center text-sm text-muted-foreground"><Users className="h-4 w-4 mr-2" />{event.attendees_count}/{event.capacity} attending</div>}
           </div>
-          <div className="mt-auto flex items-center justify-between">
+          <div className="mt-auto flex items-end justify-between">
             <span className={featured ? "text-lg font-semibold text-sheraton-navy-text" : "font-semibold text-sheraton-navy-text"}>{formatEntry(event.price, event.currency)}</span>
-            <div className="flex gap-2">
+            <div className="flex flex-col items-end gap-2">
+              {!featured && <Badge variant="outline">{event.category || "Experience"}</Badge>}
+              <div className="flex gap-2">
               {(canManageEvents || operationalEventIds.has(event.id)) && <Button variant="outline" size="sm" onClick={() => navigate(`/events/operations/${event.id}`)}>Operations</Button>}
               {!event.is_private && <Button variant="outline" size="sm" onClick={() => void shareEvent(event)} aria-label="Share event"><Share2 className="h-4 w-4" /></Button>}
               <Button variant="outline" size="sm" onClick={() => void toggleFavorite(event.id)} aria-label={isFavorite ? "Remove saved event" : "Save event"}><Heart className={`h-4 w-4 ${isFavorite ? "fill-sheraton-gold text-sheraton-gold-text" : ""}`} /></Button>
               <Button variant={featured ? "default" : "outline"} size="sm" className={featured ? "bg-sheraton-gold hover:bg-sheraton-gold/90 text-sheraton-gold-foreground" : ""} onClick={() => openEventDetail(event)}>Details</Button>
+              </div>
             </div>
           </div>
           {featured && remaining > 0 && remaining <= 5 && <p className="mt-3 text-xs text-amber-700 dark:text-amber-300">Only {remaining} places remaining</p>}
