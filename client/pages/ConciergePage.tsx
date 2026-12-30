@@ -286,14 +286,14 @@ const ConciergePage: React.FC = () => {
             <div className="flex items-center justify-between mb-4">
               <div className="flex items-center space-x-3">
                 <div className="p-3 bg-sheraton-cream rounded-lg">
-                  <category.icon className="h-6 w-6 text-sheraton-navy" />
+                  <category.icon className="h-6 w-6 text-sheraton-navy-text" />
                 </div>
                 <div>
-                  <h3 className="font-semibold text-sheraton-navy">
+                  <h3 className="font-semibold text-sheraton-navy-text">
                     {category.title}
                   </h3>
                   {category.popular && (
-                    <Badge className="bg-sheraton-gold text-sheraton-navy text-xs">
+                    <Badge className="bg-sheraton-gold text-sheraton-gold-foreground text-xs">
                       Popular
                     </Badge>
                   )}
@@ -304,17 +304,17 @@ const ConciergePage: React.FC = () => {
             <ul className="space-y-2 mb-4">
               {category.services.slice(0, 3).map((service, index) => (
                 <li key={index} className="flex items-start space-x-2">
-                  <Check className="h-4 w-4 text-sheraton-gold mt-0.5 flex-shrink-0" />
+                  <Check className="h-4 w-4 text-sheraton-gold-text mt-0.5 flex-shrink-0" />
                   <span className="text-sm text-gray-700">{service}</span>
                 </li>
               ))}
               {category.services.length > 3 && (
-                <li className="text-sm text-sheraton-navy font-medium">
+                <li className="text-sm text-sheraton-navy-text font-medium">
                   +{category.services.length - 3} more services
                 </li>
               )}
             </ul>
-            <Button className="w-full bg-sheraton-gold hover:bg-sheraton-gold/90 text-sheraton-navy">
+            <Button className="w-full bg-sheraton-gold hover:bg-sheraton-gold/90 text-sheraton-gold-foreground">
               Request Service
             </Button>
           </div>
@@ -323,7 +323,7 @@ const ConciergePage: React.FC = () => {
 
       {/* Quick Actions */}
       <div className="bg-white rounded-lg shadow-md p-6">
-        <h3 className="text-lg font-semibold text-sheraton-navy mb-4">
+        <h3 className="text-lg font-semibold text-sheraton-navy-text mb-4">
           Quick Requests
         </h3>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
@@ -337,8 +337,8 @@ const ConciergePage: React.FC = () => {
               key={index}
               className="p-4 border border-gray-200 rounded-lg hover:border-sheraton-gold hover:bg-sheraton-gold/5 transition-colors group"
             >
-              <action.icon className="h-8 w-8 text-sheraton-navy mx-auto mb-2 group-hover:text-sheraton-gold transition-colors" />
-              <div className="text-sm font-medium text-gray-700 group-hover:text-sheraton-navy">
+              <action.icon className="h-8 w-8 text-sheraton-navy-text mx-auto mb-2 group-hover:text-sheraton-gold-text transition-colors" />
+              <div className="text-sm font-medium text-gray-700 group-hover:text-sheraton-navy-text">
                 {action.label}
               </div>
               {action.urgent && (
@@ -356,7 +356,7 @@ const ConciergePage: React.FC = () => {
   const renderTeam = () => (
     <div className="space-y-6">
       <div className="text-center mb-8">
-        <h2 className="text-2xl font-bold text-sheraton-navy mb-2">
+        <h2 className="text-2xl font-bold text-sheraton-navy-text mb-2">
           Meet Your Concierge Team
         </h2>
         <p className="text-gray-600 max-w-2xl mx-auto">
@@ -382,7 +382,7 @@ const ConciergePage: React.FC = () => {
                     .join("")}
                 </AvatarFallback>
               </Avatar>
-              <h3 className="font-semibold text-sheraton-navy">
+              <h3 className="font-semibold text-sheraton-navy-text">
                 {member.name}
               </h3>
               <p className="text-sm text-gray-600">{member.title}</p>
@@ -405,7 +405,7 @@ const ConciergePage: React.FC = () => {
 
             <div className="space-y-3">
               <div>
-                <h4 className="text-sm font-medium text-sheraton-navy mb-1">
+                <h4 className="text-sm font-medium text-sheraton-navy-text mb-1">
                   Specialties
                 </h4>
                 <div className="flex flex-wrap gap-1">
@@ -422,7 +422,7 @@ const ConciergePage: React.FC = () => {
               </div>
 
               <div>
-                <h4 className="text-sm font-medium text-sheraton-navy mb-1">
+                <h4 className="text-sm font-medium text-sheraton-navy-text mb-1">
                   Languages
                 </h4>
                 <p className="text-sm text-gray-600">
@@ -431,7 +431,7 @@ const ConciergePage: React.FC = () => {
               </div>
 
               <div>
-                <h4 className="text-sm font-medium text-sheraton-navy mb-1">
+                <h4 className="text-sm font-medium text-sheraton-navy-text mb-1">
                   Experience
                 </h4>
                 <p className="text-sm text-gray-600">{member.experience}</p>
@@ -443,7 +443,7 @@ const ConciergePage: React.FC = () => {
                 <Button
                   variant="outline"
                   size="sm"
-                  className="flex-1 border-sheraton-gold text-sheraton-navy hover:bg-sheraton-gold/10"
+                  className="flex-1 border-sheraton-gold text-sheraton-navy-text hover:bg-sheraton-gold/10"
                 >
                   <MessageSquare className="h-4 w-4 mr-2" />
                   Chat
@@ -451,7 +451,7 @@ const ConciergePage: React.FC = () => {
                 <Button
                   variant="outline"
                   size="sm"
-                  className="flex-1 border-sheraton-gold text-sheraton-navy hover:bg-sheraton-gold/10"
+                  className="flex-1 border-sheraton-gold text-sheraton-navy-text hover:bg-sheraton-gold/10"
                 >
                   <Phone className="h-4 w-4 mr-2" />
                   Call
@@ -468,7 +468,7 @@ const ConciergePage: React.FC = () => {
     <div className="max-w-4xl mx-auto">
       <div className="bg-white rounded-lg shadow-md overflow-hidden">
         {/* Chat Header */}
-        <div className="bg-sheraton-navy text-white p-4">
+        <div className="bg-sheraton-navy text-sheraton-navy-foreground p-4">
           <div className="flex items-center space-x-3">
             <Crown className="h-6 w-6 text-sheraton-gold" />
             <div>
@@ -492,7 +492,7 @@ const ConciergePage: React.FC = () => {
               <div
                 className={`max-w-xs lg:max-w-md px-4 py-2 rounded-lg ${
                   message.sender === "guest"
-                    ? "bg-sheraton-gold text-sheraton-navy"
+                    ? "bg-sheraton-gold text-sheraton-gold-foreground"
                     : "bg-gray-100 text-gray-800"
                 }`}
               >
@@ -527,7 +527,7 @@ const ConciergePage: React.FC = () => {
                 }
               }}
             />
-            <Button className="bg-sheraton-gold hover:bg-sheraton-gold/90 text-sheraton-navy">
+            <Button className="bg-sheraton-gold hover:bg-sheraton-gold/90 text-sheraton-gold-foreground">
               <Send className="h-4 w-4" />
             </Button>
           </div>
@@ -543,7 +543,7 @@ const ConciergePage: React.FC = () => {
     <div className="space-y-6">
       {/* New Request Form */}
       <div className="bg-white rounded-lg shadow-md p-6">
-        <h3 className="text-lg font-semibold text-sheraton-navy mb-4">
+        <h3 className="text-lg font-semibold text-sheraton-navy-text mb-4">
           Submit New Request
         </h3>
         <div className="grid md:grid-cols-2 gap-4">
@@ -671,7 +671,7 @@ const ConciergePage: React.FC = () => {
           />
         </div>
         <div className="mt-6 flex space-x-4">
-          <Button className="flex-1 bg-sheraton-gold hover:bg-sheraton-gold/90 text-sheraton-navy">
+          <Button className="flex-1 bg-sheraton-gold hover:bg-sheraton-gold/90 text-sheraton-gold-foreground">
             Submit Request
           </Button>
           <Button variant="outline" className="flex-1">
@@ -682,7 +682,7 @@ const ConciergePage: React.FC = () => {
 
       {/* Recent Requests */}
       <div className="bg-white rounded-lg shadow-md p-6">
-        <h3 className="text-lg font-semibold text-sheraton-navy mb-4">
+        <h3 className="text-lg font-semibold text-sheraton-navy-text mb-4">
           Recent Requests
         </h3>
         <div className="space-y-4">
@@ -693,7 +693,7 @@ const ConciergePage: React.FC = () => {
             >
               <div className="flex items-center justify-between mb-2">
                 <div>
-                  <h4 className="font-medium text-sheraton-navy">
+                  <h4 className="font-medium text-sheraton-navy-text">
                     {request.request}
                   </h4>
                   <p className="text-sm text-gray-600">
@@ -730,7 +730,7 @@ const ConciergePage: React.FC = () => {
                   <Button
                     variant="outline"
                     size="sm"
-                    className="border-sheraton-gold text-sheraton-navy"
+                    className="border-sheraton-gold text-sheraton-navy-text"
                   >
                     Rate Service
                   </Button>
@@ -756,8 +756,8 @@ const ConciergePage: React.FC = () => {
         {/* Header */}
         <div className="text-center mb-8">
           <div className="flex items-center justify-center space-x-3 mb-4">
-            <Crown className="h-10 w-10 text-sheraton-gold" />
-            <h1 className="text-4xl font-bold text-sheraton-navy">
+            <Crown className="h-10 w-10 text-sheraton-gold-text" />
+            <h1 className="text-4xl font-bold text-sheraton-navy-text">
               Personal Concierge Services
             </h1>
           </div>
@@ -772,42 +772,42 @@ const ConciergePage: React.FC = () => {
         <div className="bg-sheraton-gold/10 border border-sheraton-gold rounded-lg p-6 mb-8">
           <div className="grid md:grid-cols-3 gap-6 text-center">
             <div className="flex items-center justify-center space-x-2">
-              <Phone className="h-5 w-5 text-sheraton-navy" />
+              <Phone className="h-5 w-5 text-sheraton-navy-text" />
               <div>
-                <p className="font-medium text-sheraton-navy">Call Direct</p>
+                <p className="font-medium text-sheraton-navy-text">Call Direct</p>
                 <p className="text-sm text-gray-600">{tenant?.contactPhone || "Coming soon"}</p>
               </div>
             </div>
             <div className="flex items-center justify-center space-x-2">
-              <MessageSquare className="h-5 w-5 text-sheraton-navy" />
+              <MessageSquare className="h-5 w-5 text-sheraton-navy-text" />
               <div>
-                <p className="font-medium text-sheraton-navy">Live Chat</p>
+                <p className="font-medium text-sheraton-navy-text">Live Chat</p>
                 <p className="text-sm text-gray-600">Available 24/7</p>
               </div>
             </div>
             <div className="flex items-center justify-center space-x-2">
-              <Clock className="h-5 w-5 text-sheraton-navy" />
+              <Clock className="h-5 w-5 text-sheraton-navy-text" />
               <div>
-                <p className="font-medium text-sheraton-navy">Response Time</p>
+                <p className="font-medium text-sheraton-navy-text">Response Time</p>
                 <p className="text-sm text-gray-600">Under 15 minutes</p>
               </div>
             </div>
           </div>
           <div className="mt-6 grid gap-4 md:grid-cols-2">
             <div className="rounded-md bg-white/70 p-4 text-left">
-              <h2 className="mb-3 font-semibold text-sheraton-navy">Guest Contact</h2>
+              <h2 className="mb-3 font-semibold text-sheraton-navy-text">Guest Contact</h2>
               <div className="space-y-2 text-sm text-gray-700">
-                <p className="flex items-center gap-2"><Phone className="h-4 w-4 text-sheraton-gold" /> {tenant?.contactPhone || "Coming soon"}</p>
-                <p className="flex items-center gap-2"><Mail className="h-4 w-4 text-sheraton-gold" /> {tenant?.contactEmail || "Coming soon"}</p>
-                <p className="flex items-center gap-2"><MapPin className="h-4 w-4 text-sheraton-gold" /> {tenant?.contactAddress || "Coming soon"}</p>
+                <p className="flex items-center gap-2"><Phone className="h-4 w-4 text-sheraton-gold-text" /> {tenant?.contactPhone || "Coming soon"}</p>
+                <p className="flex items-center gap-2"><Mail className="h-4 w-4 text-sheraton-gold-text" /> {tenant?.contactEmail || "Coming soon"}</p>
+                <p className="flex items-center gap-2"><MapPin className="h-4 w-4 text-sheraton-gold-text" /> {tenant?.contactAddress || "Coming soon"}</p>
               </div>
             </div>
             <div className="rounded-md bg-white/70 p-4 text-left">
-              <h2 className="mb-3 font-semibold text-sheraton-navy">Operations Support</h2>
+              <h2 className="mb-3 font-semibold text-sheraton-navy-text">Operations Support</h2>
               <div className="space-y-2 text-sm text-gray-700">
-                <p className="flex items-center gap-2"><Phone className="h-4 w-4 text-sheraton-gold" /> {staffPhone || "Coming soon"}</p>
-                <p className="flex items-center gap-2"><Mail className="h-4 w-4 text-sheraton-gold" /> {staffEmail || "Coming soon"}</p>
-                <p className="flex items-center gap-2"><MapPin className="h-4 w-4 text-sheraton-gold" /> {staffAddress || "Coming soon"}</p>
+                <p className="flex items-center gap-2"><Phone className="h-4 w-4 text-sheraton-gold-text" /> {staffPhone || "Coming soon"}</p>
+                <p className="flex items-center gap-2"><Mail className="h-4 w-4 text-sheraton-gold-text" /> {staffEmail || "Coming soon"}</p>
+                <p className="flex items-center gap-2"><MapPin className="h-4 w-4 text-sheraton-gold-text" /> {staffAddress || "Coming soon"}</p>
               </div>
             </div>
           </div>
@@ -822,8 +822,8 @@ const ConciergePage: React.FC = () => {
                 onClick={() => setActiveTab(tab.id)}
                 className={`px-4 py-3 rounded-md font-medium transition-colors whitespace-nowrap ${
                   activeTab === tab.id
-                    ? "bg-sheraton-gold text-sheraton-navy shadow-sm"
-                    : "text-gray-600 hover:text-sheraton-navy"
+                    ? "bg-sheraton-gold text-sheraton-gold-foreground shadow-sm"
+                    : "text-gray-600 hover:text-sheraton-navy-text"
                 }`}
               >
                 {tab.label}

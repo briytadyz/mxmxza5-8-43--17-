@@ -78,10 +78,10 @@ const WorkersPage = () => {
       <div className="container mx-auto max-w-6xl px-4 py-8">
         <div className="mb-8 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="mb-2 flex items-center gap-2 text-sm font-medium text-sheraton-navy">
+            <p className="mb-2 flex items-center gap-2 text-sm font-medium text-sheraton-navy-text">
               <Briefcase className="h-4 w-4" /> {tenant?.name || "Hotel workspace"}
             </p>
-            <h1 className="text-3xl font-bold text-sheraton-navy">Worker Directory</h1>
+            <h1 className="text-3xl font-bold text-sheraton-navy-text">Worker Directory</h1>
             <p className="mt-2 max-w-2xl text-muted-foreground">Find opted-in external vendors for hotel work. Ratings and completed tasks shown here are from this hotel.</p>
           </div>
           <div className="relative w-full sm:max-w-sm">
@@ -110,7 +110,7 @@ const WorkersPage = () => {
           <Card>
             <CardContent className="flex flex-col items-center p-10 text-center">
               <UserRound className="mb-3 h-10 w-10 text-muted-foreground" />
-              <h2 className="font-semibold text-sheraton-navy">{workers.length ? "No matching workers" : "No listed workers yet"}</h2>
+              <h2 className="font-semibold text-sheraton-navy-text">{workers.length ? "No matching workers" : "No listed workers yet"}</h2>
               <p className="mt-2 max-w-md text-sm text-muted-foreground">{workers.length ? "Try a different service or specialty." : "External vendors can opt in from their profile. You can still create a task and assign internal staff."}</p>
             </CardContent>
           </Card>
@@ -132,7 +132,7 @@ const WorkersPage = () => {
                         {worker.location && <p className="mt-1 flex items-center gap-1 text-xs text-muted-foreground"><MapPin className="h-3 w-3" />{worker.location}</p>}
                       </div>
                       <div className="text-right">
-                        <div className="flex items-center justify-end gap-1 font-semibold text-sheraton-navy"><Star className="h-4 w-4 fill-sheraton-gold text-sheraton-gold" />{Number(worker.average_rating).toFixed(1)}</div>
+                        <div className="flex items-center justify-end gap-1 font-semibold text-sheraton-navy-text"><Star className="h-4 w-4 fill-sheraton-gold text-sheraton-gold-text" />{Number(worker.average_rating).toFixed(1)}</div>
                         <p className="text-xs text-muted-foreground">{worker.review_count} reviews</p>
                       </div>
                     </div>
@@ -149,7 +149,7 @@ const WorkersPage = () => {
                         <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Recent manager feedback</p>
                         {worker.testimonials.slice(0, 2).map((review, index) => (
                           <blockquote key={`${review.created_at}-${index}`} className="border-l-2 border-sheraton-gold pl-3 text-sm text-muted-foreground">
-                            <span className="mr-2 font-medium text-sheraton-navy">{review.rating}/5</span>{review.testimonial}
+                            <span className="mr-2 font-medium text-sheraton-navy-text">{review.rating}/5</span>{review.testimonial}
                             <footer className="mt-1 text-xs">— {review.reviewer_name}, {new Date(review.created_at).toLocaleDateString()}</footer>
                           </blockquote>
                         ))}

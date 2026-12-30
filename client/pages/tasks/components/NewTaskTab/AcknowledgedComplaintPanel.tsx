@@ -44,7 +44,7 @@ const AcknowledgedComplaintPanel: React.FC<AcknowledgedComplaintPanelProps> = ({
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
             <p className="text-xs text-muted-foreground mb-1">Issue Type</p>
-            <p className="font-semibold text-sheraton-navy">
+            <p className="font-semibold text-sheraton-navy-text">
               {complaint.complaint_type}
             </p>
           </div>
@@ -68,19 +68,19 @@ const AcknowledgedComplaintPanel: React.FC<AcknowledgedComplaintPanelProps> = ({
 
         <div>
           <p className="text-xs text-muted-foreground mb-1">Guest Name</p>
-          <p className="font-semibold text-sheraton-navy">{complaint.guest_name}</p>
+          <p className="font-semibold text-sheraton-navy-text">{complaint.guest_name}</p>
         </div>
 
         <div className="grid grid-cols-2 gap-4">
           <div>
             <p className="text-xs text-muted-foreground mb-1">Room Number</p>
-            <p className="font-semibold text-sheraton-navy">
+            <p className="font-semibold text-sheraton-navy-text">
               {complaint.room_number}
             </p>
           </div>
           <div>
             <p className="text-xs text-muted-foreground mb-1">Filed Date</p>
-            <p className="font-semibold text-sheraton-navy">
+            <p className="font-semibold text-sheraton-navy-text">
               {new Date(complaint.created_at).toLocaleDateString()}
             </p>
           </div>

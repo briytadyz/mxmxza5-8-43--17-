@@ -351,7 +351,7 @@ const WorkerReportForm: React.FC<WorkerReportFormProps> = ({
     <div className="space-y-6">
       {/* Progress Report Section */}
       <div className="bg-white rounded-lg shadow-md p-6">
-        <h3 className="text-lg font-semibold text-sheraton-navy mb-4">Progress Report</h3>
+        <h3 className="text-lg font-semibold text-sheraton-navy-text mb-4">Progress Report</h3>
 
         <div className="space-y-4">
           {/* Description */}
@@ -372,7 +372,7 @@ const WorkerReportForm: React.FC<WorkerReportFormProps> = ({
           <div>
             <div className="flex justify-between items-center mb-2">
               <label className="text-sm font-medium text-gray-700">Completion Percentage</label>
-              <span className="text-lg font-semibold text-sheraton-gold">{percentage}%</span>
+              <span className="text-lg font-semibold text-sheraton-gold-text">{percentage}%</span>
             </div>
             <input
               type="range"
@@ -388,7 +388,7 @@ const WorkerReportForm: React.FC<WorkerReportFormProps> = ({
           <button
             onClick={handleSubmitReport}
             disabled={isSubmitting}
-            className="w-full px-4 py-2 bg-sheraton-gold text-sheraton-navy rounded-lg font-medium hover:bg-opacity-90 disabled:opacity-50"
+            className="w-full px-4 py-2 bg-sheraton-gold text-sheraton-gold-foreground rounded-lg font-medium hover:bg-opacity-90 disabled:opacity-50"
           >
             {isSubmitting ? "Saving..." : "Save Progress Report"}
           </button>
@@ -398,7 +398,7 @@ const WorkerReportForm: React.FC<WorkerReportFormProps> = ({
       {/* Checklist Section */}
       {checklist && checklistItems.length > 0 && (
         <div className="bg-white rounded-lg shadow-md p-6">
-          <h3 className="text-lg font-semibold text-sheraton-navy mb-4">
+          <h3 className="text-lg font-semibold text-sheraton-navy-text mb-4">
             Task Checklist ({completedItems.size}/{checklistItems.length})
           </h3>
 
@@ -409,7 +409,7 @@ const WorkerReportForm: React.FC<WorkerReportFormProps> = ({
                   type="checkbox"
                   checked={completedItems.has(item.id)}
                   onChange={() => handleChecklistToggle(item.id)}
-                  className="mt-1 w-5 h-5 text-sheraton-gold rounded cursor-pointer"
+                  className="mt-1 w-5 h-5 text-sheraton-gold-text rounded cursor-pointer"
                 />
                 <div className="flex-1">
                   <p className="font-medium text-gray-800">{item.label}</p>
@@ -426,7 +426,7 @@ const WorkerReportForm: React.FC<WorkerReportFormProps> = ({
       {/* Evidence Section */}
       {evidenceRequirements && (
         <div className="bg-white rounded-lg shadow-md p-6">
-          <h3 className="text-lg font-semibold text-sheraton-navy mb-2">
+          <h3 className="text-lg font-semibold text-sheraton-navy-text mb-2">
             Evidence Required
           </h3>
           <p className="text-sm text-gray-600 mb-4">
@@ -462,7 +462,7 @@ const WorkerReportForm: React.FC<WorkerReportFormProps> = ({
                             href={evidence.attachments.b2_url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-xs text-sheraton-gold hover:underline inline-block"
+                            className="text-xs text-sheraton-gold-text hover:underline inline-block"
                           >
                             📎 {evidence.attachments.original_name}
                           </a>
@@ -505,7 +505,7 @@ const WorkerReportForm: React.FC<WorkerReportFormProps> = ({
                             href={evidence.attachments.b2_url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-xs text-sheraton-gold hover:underline inline-block"
+                            className="text-xs text-sheraton-gold-text hover:underline inline-block"
                           >
                             📎 {evidence.attachments.original_name}
                           </a>
@@ -526,7 +526,7 @@ const WorkerReportForm: React.FC<WorkerReportFormProps> = ({
           {!showEvidenceUpload ? (
             <button
               onClick={() => setShowEvidenceUpload(true)}
-              className="w-full px-4 py-2 border-2 border-sheraton-gold text-sheraton-gold rounded-lg font-medium hover:bg-sheraton-gold hover:bg-opacity-5"
+              className="w-full px-4 py-2 border-2 border-sheraton-gold text-sheraton-gold-text rounded-lg font-medium hover:bg-sheraton-gold hover:bg-opacity-5"
             >
               + Upload Evidence
             </button>
@@ -583,7 +583,7 @@ const WorkerReportForm: React.FC<WorkerReportFormProps> = ({
 
       {/* Issues Section */}
       <div className="bg-white rounded-lg shadow-md p-6">
-        <h3 className="text-lg font-semibold text-sheraton-navy mb-4">
+        <h3 className="text-lg font-semibold text-sheraton-navy-text mb-4">
           Issues & Blockers {openIssues.length > 0 && `(${openIssues.length} open)`}
         </h3>
 
@@ -681,7 +681,7 @@ const WorkerReportForm: React.FC<WorkerReportFormProps> = ({
       {/* Submit for Review */}
       {taskReport && taskReport.status === "in_progress" && (
         <div className="bg-white rounded-lg shadow-md p-6 border-2 border-sheraton-gold">
-          <h3 className="text-lg font-semibold text-sheraton-navy mb-4">Ready for Review?</h3>
+          <h3 className="text-lg font-semibold text-sheraton-navy-text mb-4">Ready for Review?</h3>
           <p className="text-gray-700 mb-4">
             When you've completed the work and submitted all required evidence, submit your report for manager review.
           </p>
@@ -695,7 +695,7 @@ const WorkerReportForm: React.FC<WorkerReportFormProps> = ({
             disabled={isSubmitting || !isReportComplete}
             className={`w-full px-6 py-3 rounded-lg font-semibold transition-all ${
               isReportComplete
-                ? "bg-sheraton-gold text-sheraton-navy hover:bg-opacity-90"
+                ? "bg-sheraton-gold text-sheraton-gold-foreground hover:bg-opacity-90"
                 : "bg-gray-300 text-gray-600 cursor-not-allowed"
             } disabled:opacity-50`}
           >

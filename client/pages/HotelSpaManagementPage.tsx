@@ -106,7 +106,7 @@ const HotelSpaManagementPage = () => {
   if (tenantLoading || loading) return <main className="container min-h-screen px-4 py-12" aria-busy="true"><div className="h-72 animate-pulse rounded-xl bg-muted" /></main>;
   return <main className="container mx-auto min-h-screen max-w-5xl px-4 py-8">
     <Link to="/offers" className="mb-5 inline-flex items-center gap-2 text-sm text-muted-foreground"><ArrowLeft className="h-4 w-4" />Back to offers</Link>
-    <header className="mb-7"><h1 className="text-3xl font-bold text-sheraton-navy">Spa services</h1><p className="mt-2 text-sm text-muted-foreground">Set services, weekly appointment hours, capacity, and deposit options for this hotel.</p></header>
+    <header className="mb-7"><h1 className="text-3xl font-bold text-sheraton-navy-text">Spa services</h1><p className="mt-2 text-sm text-muted-foreground">Set services, weekly appointment hours, capacity, and deposit options for this hotel.</p></header>
     {error && <p role="alert" className="mb-4 rounded-md border border-destructive/30 p-4 text-sm text-destructive">{error}</p>}
     {notice && <p role="status" className="mb-4 rounded-md border border-green-300 bg-green-50 p-4 text-sm text-green-900">{notice}</p>}
     <Card className="mb-8"><CardHeader><CardTitle>{form.id ? "Edit spa service" : "Add spa service"}</CardTitle></CardHeader><CardContent><form onSubmit={(event) => void save(event)} className="grid gap-4 sm:grid-cols-2">

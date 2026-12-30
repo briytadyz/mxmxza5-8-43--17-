@@ -88,13 +88,13 @@ const MenuSpecialOffer = () => {
           <div className="flex items-center gap-4">
             <div className="text-4xl">{offer.emoji || ""}</div>
             <div>
-              <h3 className="text-xl font-bold text-sheraton-navy">{offer.title}</h3>
+              <h3 className="text-xl font-bold text-sheraton-navy-text">{offer.title}</h3>
               <p className="text-muted-foreground">{offer.description}</p>
             </div>
           </div>
           <div className="text-right">
             <div className="text-sm text-muted-foreground">Ends in:</div>
-            <div className="text-2xl font-bold text-sheraton-gold">
+            <div className="text-2xl font-bold text-sheraton-gold-text">
               {Math.floor(remainingTime / (1000 * 60 * 60))}h {Math.floor((remainingTime % (1000 * 60 * 60)) / (1000 * 60))}m
             </div>
           </div>
@@ -420,12 +420,12 @@ const MenuPage = () => {
         {/* Header */}
         <div className="text-center mb-8">
           <div className="flex items-center justify-center mb-4">
-            <QrCode className="h-8 w-8 text-sheraton-gold mr-2" />
-            <Badge className="bg-sheraton-gold text-sheraton-navy px-4 py-2">
+            <QrCode className="h-8 w-8 text-sheraton-gold-text mr-2" />
+            <Badge className="bg-sheraton-gold text-sheraton-gold-foreground px-4 py-2">
               Digital Menu - Always Fresh
             </Badge>
           </div>
-          <h1 className="text-4xl md:text-5xl font-bold text-sheraton-navy mb-4">
+          <h1 className="text-4xl md:text-5xl font-bold text-sheraton-navy-text mb-4">
             {tenant?.name || "Hotel"} Menu
           </h1>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
@@ -444,11 +444,11 @@ const MenuPage = () => {
 
         <MenuSpecialOffer />
 
-        {resumableOrder && <Card className="mb-6 border-sheraton-gold/40 bg-sheraton-gold/5"><CardContent className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between"><div><p className="font-semibold text-sheraton-navy">Unfinished order {resumableOrder.orderNumber}</p><p className="text-sm text-muted-foreground">Your menu is ready to browse. Resume payment whenever you’re ready.</p></div><Button className="sheraton-gradient text-white" onClick={() => { setResumeCart(resumableOrder.cart); setShowCheckoutPage(true); }}>Resume Order</Button></CardContent></Card>}
+        {resumableOrder && <Card className="mb-6 border-sheraton-gold/40 bg-sheraton-gold/5"><CardContent className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between"><div><p className="font-semibold text-sheraton-navy-text">Unfinished order {resumableOrder.orderNumber}</p><p className="text-sm text-muted-foreground">Your menu is ready to browse. Resume payment whenever you’re ready.</p></div><Button className="sheraton-gradient text-sheraton-gold-foreground" onClick={() => { setResumeCart(resumableOrder.cart); setShowCheckoutPage(true); }}>Resume Order</Button></CardContent></Card>}
 
         <section aria-labelledby="menu-categories-heading" className="mb-8 lg:hidden">
-          <h2 id="menu-categories-heading" className="mb-4 flex items-center justify-center gap-2 text-lg font-semibold text-sheraton-navy">
-            <Filter className="h-5 w-5 text-sheraton-gold" />
+          <h2 id="menu-categories-heading" className="mb-4 flex items-center justify-center gap-2 text-lg font-semibold text-sheraton-navy-text">
+            <Filter className="h-5 w-5 text-sheraton-gold-text" />
             Categories
           </h2>
           <div role="group" aria-label="Menu categories" className="flex flex-wrap justify-center gap-2">
@@ -458,7 +458,7 @@ const MenuPage = () => {
                 variant={selectedCategory === category.id ? "default" : "outline"}
                 aria-pressed={selectedCategory === category.id}
                 className={`flex items-center gap-2 ${
-                  selectedCategory === category.id ? "bg-sheraton-gold text-sheraton-navy hover:bg-sheraton-gold" : ""
+                  selectedCategory === category.id ? "bg-sheraton-gold text-sheraton-gold-foreground hover:bg-sheraton-gold" : ""
                 }`}
                 onClick={() => setSelectedCategory(category.id)}
               >
@@ -476,7 +476,7 @@ const MenuPage = () => {
             <Card>
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
-                  <Search className="h-5 w-5 text-sheraton-gold" />
+                  <Search className="h-5 w-5 text-sheraton-gold-text" />
                   Find Your Dish
                 </CardTitle>
               </CardHeader>
@@ -493,7 +493,7 @@ const MenuPage = () => {
             <Card className="hidden lg:block">
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
-                  <Filter className="h-5 w-5 text-sheraton-gold" />
+                  <Filter className="h-5 w-5 text-sheraton-gold-text" />
                   Categories
                 </CardTitle>
               </CardHeader>
@@ -504,7 +504,7 @@ const MenuPage = () => {
                     variant={selectedCategory === category.id ? "default" : "ghost"}
                     aria-pressed={selectedCategory === category.id}
                     className={`w-auto shrink-0 justify-start gap-2 md:w-full ${
-                      selectedCategory === category.id ? "sheraton-gradient text-white" : ""
+                      selectedCategory === category.id ? "sheraton-gradient text-sheraton-gold-foreground" : ""
                     }`}
                     onClick={() => setSelectedCategory(category.id)}
                   >
@@ -523,7 +523,7 @@ const MenuPage = () => {
               menuItemsReady ? (
                 <Card className="border-dashed bg-card/80">
                   <CardContent className="flex min-h-56 flex-col items-center justify-center px-6 py-10 text-center">
-                    <Utensils className="mb-4 h-8 w-8 text-sheraton-gold" aria-hidden="true" />
+                    <Utensils className="mb-4 h-8 w-8 text-sheraton-gold-text" aria-hidden="true" />
                     <h2 className="text-lg font-semibold">
                       {menuItems.length === 0 ? "Menu coming soon" : "No dishes match your search"}
                     </h2>
@@ -630,7 +630,7 @@ const MenuPage = () => {
                                     ) : item.availability > 0 ? (
                                       <Button
                                         onClick={() => addToCart(item.id)}
-                                        className="pointer-events-auto h-10 shrink-0 rounded-full bg-sheraton-gold px-4 text-sheraton-navy shadow-lg hover:bg-sheraton-gold/90"
+                                        className="pointer-events-auto h-10 shrink-0 rounded-full bg-sheraton-gold px-4 text-sheraton-gold-foreground shadow-lg hover:bg-sheraton-gold/90"
                                       >
                                         <Plus className="mr-1.5 h-4 w-4" />
                                         <span className="hidden sm:inline">Add to order</span>
@@ -672,7 +672,7 @@ const MenuPage = () => {
                               <div className="min-w-0">
                                 <div className="mb-1 flex flex-wrap items-start gap-2">
                                   {(!isVideoItem || !isMobilePortraitVideo) && (
-                                    <h3 className="break-words text-lg font-bold text-sheraton-navy md:text-xl">
+                                    <h3 className="break-words text-lg font-bold text-sheraton-navy-text md:text-xl">
                                       {item.name}
                                     </h3>
                                   )}
@@ -696,7 +696,7 @@ const MenuPage = () => {
                                       </Badge>
                                     )}
                                     {item.special_offer && (
-                                      <Badge className="bg-sheraton-gold text-sheraton-navy">
+                                      <Badge className="bg-sheraton-gold text-sheraton-gold-foreground">
                                         <Gift className="h-3 w-3 mr-1" />
                                         Promotion
                                       </Badge>
@@ -731,7 +731,7 @@ const MenuPage = () => {
                                     {formatPrice(item.originalPrice, item.currency)}
                                   </span>
                                 )}
-                                <span className="text-2xl font-bold text-sheraton-navy" aria-label={`Current price ${formatPrice(item.price, item.currency)}`}>
+                                <span className="text-2xl font-bold text-sheraton-navy-text" aria-label={`Current price ${formatPrice(item.price, item.currency)}`}>
                                   {formatPrice(item.price, item.currency)}
                                 </span>
                                 {discountPercent > 0 && (
@@ -763,7 +763,7 @@ const MenuPage = () => {
                                 </p>
                               )}
                               {item.chef_note && (
-                                <div className="flex items-center gap-2 text-xs text-sheraton-gold">
+                                <div className="flex items-center gap-2 text-xs text-sheraton-gold-text">
                                   <ChefHat className="h-3 w-3" />
                                   <span className="break-words italic">{item.chef_note}</span>
                                 </div>
@@ -809,7 +809,7 @@ const MenuPage = () => {
                           {/* Special Offer */}
                           {item.special_offer && (
                             <div className="mb-4 rounded-lg border border-sheraton-gold/30 bg-sheraton-gold/10 p-2 md:p-3">
-                              <div className="flex flex-wrap items-center gap-2 font-medium text-sheraton-gold">
+                              <div className="flex flex-wrap items-center gap-2 font-medium text-sheraton-gold-text">
                                 <Gift className="h-4 w-4" />
                                 <span>{item.special_offer}</span>
                               </div>
@@ -844,7 +844,7 @@ const MenuPage = () => {
                                 <Button
                                   onClick={() => addToCart(item.id)}
                                   disabled={item.availability === 0}
-                                  className="sheraton-gradient text-white"
+                                  className="sheraton-gradient text-sheraton-gold-foreground"
                                 >
                                   <Plus className="h-4 w-4 mr-2" />
                                   Add to Order
@@ -856,7 +856,7 @@ const MenuPage = () => {
                               <Button
                                 variant="outline"
                                 size="sm"
-                                className="w-full border-sheraton-gold text-sheraton-gold md:w-auto"
+                                className="w-full border-sheraton-gold text-sheraton-gold-text md:w-auto"
                                 disabled={availabilitySubscriptions.has(item.databaseId || "") || subscribingItemId === item.databaseId}
                                 onClick={() => void requestMenuAvailability(item)}
                               >
@@ -883,25 +883,25 @@ const MenuPage = () => {
         {/* Floating Cart */}
         {getTotalItems() > 0 && (
           <div className="fixed bottom-4 left-4 right-4 z-50 md:bottom-6 md:left-auto md:right-6">
-            <Card className="sheraton-gradient border-0 text-white luxury-shadow">
+            <Card className="sheraton-gradient border-0 text-sheraton-gold-foreground luxury-shadow">
               <CardContent className="p-3 md:p-4">
                 <div className="flex items-center justify-between gap-2 md:gap-4">
                   <div className="relative">
                     <ShoppingCart className="h-6 w-6" />
-                    <Badge className="absolute -top-2 -right-2 bg-white text-sheraton-navy min-w-[20px] h-5 p-0 flex items-center justify-center text-xs">
+                    <Badge className="absolute -top-2 -right-2 bg-white text-sheraton-navy-text min-w-[20px] h-5 p-0 flex items-center justify-center text-xs">
                       {getTotalItems()}
                     </Badge>
                   </div>
                   <div>
                     <div className="font-semibold">{formatCartTotal()}</div>
-                    <div className="text-xs text-white/80">
+                    <div className="text-xs text-sheraton-gold-foreground/80">
                       {getTotalItems()} items
                     </div>
                   </div>
                   <Button
                     variant="secondary"
                     size="sm"
-                    className="bg-white text-sheraton-navy hover:bg-white/90"
+                    className="bg-white text-sheraton-navy-text hover:bg-white/90"
                     onClick={() => setShowCheckoutPage(true)}
                   >
                     Order Now
@@ -913,13 +913,13 @@ const MenuPage = () => {
         )}
 
         {/* QR Code Info */}
-        <Card className="mt-12 bg-sheraton-navy text-white">
+        <Card className="mt-12 bg-sheraton-navy text-sheraton-navy-foreground">
           <CardContent className="p-8 text-center">
             <QrCode className="h-16 w-16 mx-auto mb-4 text-sheraton-gold" />
             <h3 className="text-2xl font-bold mb-4">
               Skip the Wait, Order Like a Boss!
             </h3>
-            <p className="text-white/80 mb-6 max-w-2xl mx-auto">
+            <p className="text-sheraton-navy-foreground/80 mb-6 max-w-2xl mx-auto">
               Scan our table QR codes to instantly access this menu. Order ahead
               and arrive to find your food ready. No more waiting, no more
               explaining dishes to staff - everything is detailed here for you.
@@ -928,19 +928,19 @@ const MenuPage = () => {
               <div className="text-center">
                 <div className="text-2xl mb-2">⚡</div>
                 <div className="font-semibold">Priority Service</div>
-                <div className="text-sm text-white/70">
+                <div className="text-sm text-sheraton-navy-foreground/70">
                   App orders come first
                 </div>
               </div>
               <div className="text-center">
                 <div className="text-2xl mb-2">🌱</div>
                 <div className="font-semibold">Eco-Friendly</div>
-                <div className="text-sm text-white/70">Zero paper waste</div>
+                <div className="text-sm text-sheraton-navy-foreground/70">Zero paper waste</div>
               </div>
               <div className="text-center">
                 <div className="text-2xl mb-2">👨‍🍳</div>
                 <div className="font-semibold">Real-Time Updates</div>
-                <div className="text-sm text-white/70">Live availability</div>
+                <div className="text-sm text-sheraton-navy-foreground/70">Live availability</div>
               </div>
             </div>
           </CardContent>

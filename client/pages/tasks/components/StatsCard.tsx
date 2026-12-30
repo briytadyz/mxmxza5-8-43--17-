@@ -22,7 +22,7 @@ const StatsCard: React.FC<StatsCardProps> = ({
   isGradient = false,
 }) => {
   const CardClass = isGradient
-    ? "border-l-4 sheraton-gradient text-white"
+    ? "border-l-4 sheraton-gradient text-sheraton-gold-foreground"
     : cardBorder;
 
   return (

@@ -175,7 +175,7 @@ const ManagerReportView: React.FC<ManagerReportViewProps> = ({
     <div className="space-y-6">
       {/* Task Info */}
       <div className="bg-white rounded-lg shadow-md p-6">
-        <h3 className="text-lg font-semibold text-sheraton-navy mb-4">{task.title}</h3>
+        <h3 className="text-lg font-semibold text-sheraton-navy-text mb-4">{task.title}</h3>
         <p className="text-gray-700 mb-4">{task.description}</p>
         <div className="grid grid-cols-2 gap-4 text-sm">
           <div>
@@ -191,13 +191,13 @@ const ManagerReportView: React.FC<ManagerReportViewProps> = ({
 
       {/* Progress Report */}
       <div className="bg-white rounded-lg shadow-md p-6">
-        <h3 className="text-lg font-semibold text-sheraton-navy mb-4">Worker Progress Report</h3>
+        <h3 className="text-lg font-semibold text-sheraton-navy-text mb-4">Worker Progress Report</h3>
 
         {/* Completion Status */}
         <div className="mb-6">
           <div className="flex justify-between items-center mb-2">
             <span className="text-sm font-medium text-gray-700">Completion Status</span>
-            <span className="text-2xl font-bold text-sheraton-gold">{completionPercentage}%</span>
+            <span className="text-2xl font-bold text-sheraton-gold-text">{completionPercentage}%</span>
           </div>
           <div className="w-full bg-gray-200 rounded-full h-3">
             <div
@@ -231,7 +231,7 @@ const ManagerReportView: React.FC<ManagerReportViewProps> = ({
       {/* Checklist Progress */}
       {checklist && checklistItems.length > 0 && (
         <div className="bg-white rounded-lg shadow-md p-6">
-          <h3 className="text-lg font-semibold text-sheraton-navy mb-4">
+          <h3 className="text-lg font-semibold text-sheraton-navy-text mb-4">
             Checklist Progress
           </h3>
 
@@ -285,7 +285,7 @@ const ManagerReportView: React.FC<ManagerReportViewProps> = ({
       {/* Evidence Review Gallery */}
       {evidenceSubmissions.length > 0 && (
         <div className="bg-white rounded-lg shadow-md p-6">
-          <h3 className="text-lg font-semibold text-sheraton-navy mb-4">Evidence Review</h3>
+          <h3 className="text-lg font-semibold text-sheraton-navy-text mb-4">Evidence Review</h3>
 
           {evidenceRequirements && (
             <p className="text-sm text-gray-600 mb-6">
@@ -300,7 +300,7 @@ const ManagerReportView: React.FC<ManagerReportViewProps> = ({
       {/* Issues & Blockers */}
       {issues.length > 0 && (
         <div className="bg-white rounded-lg shadow-md p-6">
-          <h3 className="text-lg font-semibold text-sheraton-navy mb-4">
+          <h3 className="text-lg font-semibold text-sheraton-navy-text mb-4">
             Issues & Blockers
           </h3>
 
@@ -352,7 +352,7 @@ const ManagerReportView: React.FC<ManagerReportViewProps> = ({
       {/* Approval Actions */}
       {taskReport.status === "completed_pending_approval" && (
         <div className="bg-white rounded-lg shadow-md p-6 border-2 border-sheraton-gold">
-          <h3 className="text-lg font-semibold text-sheraton-navy mb-4">Ready for Approval</h3>
+          <h3 className="text-lg font-semibold text-sheraton-navy-text mb-4">Ready for Approval</h3>
           <p className="text-gray-700 mb-4">
             All work appears complete. Review the report, checklist, and evidence above, then approve to mark the task as complete.
           </p>
@@ -393,7 +393,7 @@ const ManagerReportView: React.FC<ManagerReportViewProps> = ({
           <button
             onClick={handleApproveTask}
             disabled={isSubmitting || (isConvertedSettlement && settlementAction === "edit" && approvalManualRate.trim() === "")}
-            className="w-full px-6 py-3 bg-sheraton-gold text-sheraton-navy rounded-lg font-semibold hover:bg-opacity-90 disabled:opacity-50"
+            className="w-full px-6 py-3 bg-sheraton-gold text-sheraton-gold-foreground rounded-lg font-semibold hover:bg-opacity-90 disabled:opacity-50"
           >
             {isSubmitting ? "Approving..." : "✓ Approve & Complete Task"}
           </button>
@@ -410,7 +410,7 @@ const ManagerReportView: React.FC<ManagerReportViewProps> = ({
 
       {hasApprovedReport && task.assigned_category === "external" && (
         <div className="rounded-lg border bg-white p-6 shadow-md">
-          <h3 className="text-lg font-semibold text-sheraton-navy">Rate this worker</h3>
+          <h3 className="text-lg font-semibold text-sheraton-navy-text">Rate this worker</h3>
           <p className="mb-4 mt-1 text-sm text-muted-foreground">Your rating and optional testimonial are visible to managers in this hotel's worker directory.</p>
           <div className="mb-4 flex gap-1" role="radiogroup" aria-label="Worker rating">
             {[1, 2, 3, 4, 5].map((rating) => (
@@ -423,7 +423,7 @@ const ManagerReportView: React.FC<ManagerReportViewProps> = ({
                 onClick={() => setReviewRating(rating)}
                 className="rounded p-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
-                <Star className={`h-6 w-6 ${reviewRating >= rating ? "fill-sheraton-gold text-sheraton-gold" : "text-muted-foreground"}`} />
+                <Star className={`h-6 w-6 ${reviewRating >= rating ? "fill-sheraton-gold text-sheraton-gold-text" : "text-muted-foreground"}`} />
               </button>
             ))}
           </div>
@@ -439,7 +439,7 @@ const ManagerReportView: React.FC<ManagerReportViewProps> = ({
             type="button"
             onClick={() => void handleSaveWorkerReview()}
             disabled={isReviewLoading || isReviewSaving}
-            className="mt-4 rounded-md bg-sheraton-gold px-4 py-2 font-medium text-sheraton-navy disabled:opacity-50"
+            className="mt-4 rounded-md bg-sheraton-gold px-4 py-2 font-medium text-sheraton-gold-foreground disabled:opacity-50"
           >
             {isReviewLoading ? "Loading review..." : isReviewSaving ? "Saving..." : "Save manager review"}
           </button>

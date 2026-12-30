@@ -144,7 +144,7 @@ const TodoListTab: React.FC<TodoListTabProps> = ({
           <div className="flex items-center gap-3 mb-4">
             <AlertCircle className="h-6 w-6 text-orange-500" />
             <div>
-              <h2 className="text-2xl font-bold text-sheraton-navy">Awaiting Your Response</h2>
+              <h2 className="text-2xl font-bold text-sheraton-navy-text">Awaiting Your Response</h2>
               <p className="text-sm text-gray-600 dark:text-slate-300">Tasks assigned to you - accept, decline, or propose</p>
             </div>
           </div>
@@ -162,7 +162,7 @@ const TodoListTab: React.FC<TodoListTabProps> = ({
                       <p className="mb-1 text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-400">
                         Task #{task.id.slice(0, 8)}
                       </p>
-                      <h3 className="line-clamp-2 font-bold leading-snug text-sheraton-navy dark:text-slate-100">
+                      <h3 className="line-clamp-2 font-bold leading-snug text-sheraton-navy-text dark:text-slate-100">
                         {task.title}
                       </h3>
                     </div>
@@ -210,7 +210,7 @@ const TodoListTab: React.FC<TodoListTabProps> = ({
 
                   <Button
                     onClick={() => onTaskResponseOpen(task)}
-                    className="mt-3 w-full sheraton-gradient text-white"
+                    className="mt-3 w-full sheraton-gradient text-sheraton-gold-foreground"
                   >
                     <AlertCircle className="mr-2 h-4 w-4" />
                     Respond to Task
@@ -239,7 +239,7 @@ const TodoListTab: React.FC<TodoListTabProps> = ({
             <div className="flex items-center gap-3">
               <MessageSquare className="h-6 w-6 text-blue-600" />
               <div>
-                <h2 className="text-2xl font-bold text-sheraton-navy">
+                <h2 className="text-2xl font-bold text-sheraton-navy-text">
                   Proposal Responses & Negotiations
                 </h2>
                 <p className="text-sm text-gray-600 dark:text-slate-300">
@@ -274,9 +274,9 @@ const TodoListTab: React.FC<TodoListTabProps> = ({
         {/* SECTION 2: YOUR ACCEPTED TASKS */}
         <div>
           <div className="flex items-center gap-3 mb-4">
-            <CheckSquare className="h-6 w-6 text-sheraton-gold" />
+            <CheckSquare className="h-6 w-6 text-sheraton-gold-text" />
             <div>
-              <h2 className="text-2xl font-bold text-sheraton-navy">Your Accepted Tasks</h2>
+              <h2 className="text-2xl font-bold text-sheraton-navy-text">Your Accepted Tasks</h2>
               <p className="text-sm text-gray-600 dark:text-slate-300">Tasks you've accepted - manage your workload</p>
             </div>
           </div>
@@ -313,9 +313,9 @@ const TodoListTab: React.FC<TodoListTabProps> = ({
             <Card className="border-2 border-dashed border-sheraton-gold bg-sheraton-cream dark:bg-card">
               <CardContent className="p-12 text-center">
                 <div className="flex justify-center mb-6">
-                  <CheckSquare className="h-16 w-16 text-sheraton-gold opacity-40" />
+                  <CheckSquare className="h-16 w-16 text-sheraton-gold-text opacity-40" />
                 </div>
-                <h3 className="text-xl font-semibold text-sheraton-navy mb-2">No accepted tasks yet</h3>
+                <h3 className="text-xl font-semibold text-sheraton-navy-text mb-2">No accepted tasks yet</h3>
                 <p className="text-muted-foreground mb-6 max-w-sm mx-auto">
                   When you accept a task from the section above, it will appear here for you to manage
                 </p>
@@ -363,7 +363,7 @@ const TodoListTab: React.FC<TodoListTabProps> = ({
             variant={viewMode === "grid" ? "default" : "outline"}
             size="sm"
             onClick={() => setViewMode("grid")}
-            className={viewMode === "grid" ? "sheraton-gradient text-white" : ""}
+            className={viewMode === "grid" ? "sheraton-gradient text-sheraton-gold-foreground" : ""}
             title="Grid view"
           >
             <Grid3x3 className="h-4 w-4" />
@@ -372,7 +372,7 @@ const TodoListTab: React.FC<TodoListTabProps> = ({
             variant={viewMode === "list" ? "default" : "outline"}
             size="sm"
             onClick={() => setViewMode("list")}
-            className={viewMode === "list" ? "sheraton-gradient text-white" : ""}
+            className={viewMode === "list" ? "sheraton-gradient text-sheraton-gold-foreground" : ""}
             title="List view"
           >
             <List className="h-4 w-4" />
@@ -386,7 +386,7 @@ const TodoListTab: React.FC<TodoListTabProps> = ({
           <div className="flex items-center gap-3">
             <MessageSquare className="h-6 w-6 text-blue-600" />
             <div>
-              <h2 className="text-2xl font-bold text-sheraton-navy">Pending Proposals</h2>
+              <h2 className="text-2xl font-bold text-sheraton-navy-text">Pending Proposals</h2>
               <p className="text-sm text-gray-600 dark:text-slate-300">
                 {taskProposals.filter((p) => p.status === "pending").length} proposal(s) awaiting your review
               </p>
@@ -445,7 +445,7 @@ const TodoListTab: React.FC<TodoListTabProps> = ({
                       </Badge>
                     )}
                   </div>
-                  <h3 className={`line-clamp-2 font-bold leading-snug text-sheraton-navy transition-colors duration-200 dark:text-slate-100 ${(metadataToneByStatus[task.status] || metadataToneByStatus.default).titleHover}`}>
+                  <h3 className={`line-clamp-2 font-bold leading-snug text-sheraton-navy-text transition-colors duration-200 dark:text-slate-100 ${(metadataToneByStatus[task.status] || metadataToneByStatus.default).titleHover}`}>
                     {task.title}
                   </h3>
                 </div>
@@ -507,7 +507,7 @@ const TodoListTab: React.FC<TodoListTabProps> = ({
                     onTaskSelect(task.id);
                     onTabChange("live-chat");
                   }}
-                  className="rounded-lg text-slate-600 dark:text-slate-300 hover:bg-amber-50 hover:text-sheraton-navy dark:hover:bg-amber-500 dark:hover:text-slate-950"
+                  className="rounded-lg text-slate-600 dark:text-slate-300 hover:bg-amber-50 hover:text-sheraton-navy-text dark:hover:bg-amber-500 dark:hover:text-slate-950"
                 >
                   <MessageSquare className="mr-1.5 h-4 w-4" />
                   Chat
@@ -534,15 +534,15 @@ const TodoListTab: React.FC<TodoListTabProps> = ({
         <Card className="col-span-full border-2 border-dashed border-sheraton-gold bg-sheraton-cream dark:bg-card">
           <CardContent className="p-12 text-center">
             <div className="flex justify-center mb-6">
-              <CheckSquare className="h-16 w-16 text-sheraton-gold opacity-40" />
+              <CheckSquare className="h-16 w-16 text-sheraton-gold-text opacity-40" />
             </div>
-            <h3 className="text-xl font-semibold text-sheraton-navy mb-2">No tasks found</h3>
+            <h3 className="text-xl font-semibold text-sheraton-navy-text mb-2">No tasks found</h3>
             <p className="text-muted-foreground mb-6 max-w-sm mx-auto">
               Try adjusting your search or filters, or create a new task to get started
             </p>
             <Button
               onClick={() => onTabChange("new-task")}
-              className="sheraton-gradient text-white"
+              className="sheraton-gradient text-sheraton-gold-foreground"
             >
               <PlusCircle className="h-4 w-4 mr-2" />
               Create New Task

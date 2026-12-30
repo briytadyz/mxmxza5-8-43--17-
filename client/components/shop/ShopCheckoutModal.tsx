@@ -290,7 +290,7 @@ const ShopCheckoutModal: React.FC<ShopCheckoutModalProps> = ({
             <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
               <CheckCircle className="h-8 w-8 text-green-600" />
             </div>
-            <h2 className="text-2xl font-bold text-sheraton-navy mb-2">Order Confirmed!</h2>
+            <h2 className="text-2xl font-bold text-sheraton-navy-text mb-2">Order Confirmed!</h2>
             <p className="text-gray-600 mb-6">
               Thank you for your purchase from Sheraton Special Collection.
             </p>
@@ -298,24 +298,24 @@ const ShopCheckoutModal: React.FC<ShopCheckoutModalProps> = ({
             <div className="bg-sheraton-cream rounded-lg p-4 mb-6">
               <div className="flex justify-between items-center mb-2">
                 <span className="text-sm text-gray-600">Order Number</span>
-                <span className="font-semibold text-sheraton-navy">{orderNumber}</span>
+                <span className="font-semibold text-sheraton-navy-text">{orderNumber}</span>
               </div>
               <div className="flex justify-between items-center mb-2">
                 <span className="text-sm text-gray-600">Total Amount</span>
-                <span className="font-semibold text-sheraton-navy">${total.toFixed(2)}</span>
+                <span className="font-semibold text-sheraton-navy-text">${total.toFixed(2)}</span>
               </div>
               <div className="flex justify-between items-center">
                 <span className="text-sm text-gray-600">
                   {shippingMethod === "pickup" ? "Pickup" : "Delivery"}
                 </span>
-                <span className="font-semibold text-sheraton-navy">{estimatedDelivery}</span>
+                <span className="font-semibold text-sheraton-navy-text">{estimatedDelivery}</span>
               </div>
             </div>
 
             <div className="space-y-3">
               <Button 
                 onClick={handleClose} 
-                className="w-full bg-sheraton-gold hover:bg-sheraton-gold/90 text-sheraton-navy"
+                className="w-full bg-sheraton-gold hover:bg-sheraton-gold/90 text-sheraton-gold-foreground"
               >
                 Continue Shopping
               </Button>
@@ -333,7 +333,7 @@ const ShopCheckoutModal: React.FC<ShopCheckoutModalProps> = ({
     <Dialog open={isOpen} onOpenChange={handleClose}>
       <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
         <DialogHeader>
-          <DialogTitle className="text-2xl font-bold text-sheraton-navy">
+          <DialogTitle className="text-2xl font-bold text-sheraton-navy-text">
             {step === "cart" && "Shopping Cart"}
             {step === "shipping" && "Shipping Information"}
             {step === "payment" && "Payment Details"}
@@ -342,10 +342,10 @@ const ShopCheckoutModal: React.FC<ShopCheckoutModalProps> = ({
           <div className="mt-4">
             <Progress value={getStepProgress()} className="h-2" />
             <div className="flex justify-between mt-2 text-sm text-gray-600">
-              <span className={step === "cart" ? "text-sheraton-navy font-medium" : ""}>Cart</span>
-              <span className={step === "shipping" ? "text-sheraton-navy font-medium" : ""}>Shipping</span>
-              <span className={step === "payment" ? "text-sheraton-navy font-medium" : ""}>Payment</span>
-              <span className={step === "confirmation" ? "text-sheraton-navy font-medium" : ""}>Review</span>
+              <span className={step === "cart" ? "text-sheraton-navy-text font-medium" : ""}>Cart</span>
+              <span className={step === "shipping" ? "text-sheraton-navy-text font-medium" : ""}>Shipping</span>
+              <span className={step === "payment" ? "text-sheraton-navy-text font-medium" : ""}>Payment</span>
+              <span className={step === "confirmation" ? "text-sheraton-navy-text font-medium" : ""}>Review</span>
             </div>
           </div>
         </DialogHeader>
@@ -356,7 +356,7 @@ const ShopCheckoutModal: React.FC<ShopCheckoutModalProps> = ({
             {step === "cart" && (
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
-                  <h3 className="text-lg font-semibold text-sheraton-navy">Your Items</h3>
+                  <h3 className="text-lg font-semibold text-sheraton-navy-text">Your Items</h3>
                   <Badge variant="secondary">{cartItems.length} items</Badge>
                 </div>
                 
@@ -370,13 +370,13 @@ const ShopCheckoutModal: React.FC<ShopCheckoutModalProps> = ({
                     {cartItems.map((item) => (
                       <div key={item?.id} className="flex items-center space-x-4 p-4 border rounded-lg">
                         <div className="w-16 h-16 bg-gradient-to-br from-sheraton-cream to-sheraton-pearl rounded-lg flex items-center justify-center">
-                          <Package className="h-6 w-6 text-sheraton-gold" />
+                          <Package className="h-6 w-6 text-sheraton-gold-text" />
                         </div>
                         <div className="flex-1">
-                          <h4 className="font-medium text-sheraton-navy">{item?.name}</h4>
+                          <h4 className="font-medium text-sheraton-navy-text">{item?.name}</h4>
                           <p className="text-sm text-gray-600 line-clamp-1">{item?.description}</p>
                           <div className="flex items-center space-x-2 mt-1">
-                            <span className="font-semibold text-sheraton-navy">${item?.price}</span>
+                            <span className="font-semibold text-sheraton-navy-text">${item?.price}</span>
                             {item?.originalPrice && (
                               <span className="text-sm text-gray-500 line-through">
                                 ${item?.originalPrice}
@@ -420,7 +420,7 @@ const ShopCheckoutModal: React.FC<ShopCheckoutModalProps> = ({
             {step === "shipping" && (
               <div className="space-y-6">
                 <div>
-                  <h3 className="text-lg font-semibold text-sheraton-navy mb-4">Shipping Address</h3>
+                  <h3 className="text-lg font-semibold text-sheraton-navy-text mb-4">Shipping Address</h3>
                   <div className="grid grid-cols-2 gap-4">
                     <div>
                       <label className="block text-sm font-medium text-gray-700 mb-1">
@@ -545,7 +545,7 @@ const ShopCheckoutModal: React.FC<ShopCheckoutModalProps> = ({
                 <Separator />
 
                 <div>
-                  <h3 className="text-lg font-semibold text-sheraton-navy mb-4">Shipping Method</h3>
+                  <h3 className="text-lg font-semibold text-sheraton-navy-text mb-4">Shipping Method</h3>
                   <div className="space-y-3">
                     {[
                       { id: "standard", name: "Standard Shipping", time: "5-7 business days", price: 0 },
@@ -570,11 +570,11 @@ const ShopCheckoutModal: React.FC<ShopCheckoutModalProps> = ({
                                   ? "border-sheraton-gold bg-sheraton-gold" 
                                   : "border-gray-300"
                               }`} />
-                              <span className="font-medium text-sheraton-navy">{method.name}</span>
+                              <span className="font-medium text-sheraton-navy-text">{method.name}</span>
                             </div>
                             <p className="text-sm text-gray-600 ml-6">{method.time}</p>
                           </div>
-                          <span className="font-semibold text-sheraton-navy">
+                          <span className="font-semibold text-sheraton-navy-text">
                             {subtotal >= 100 && method.id !== "pickup" ? "FREE" : 
                              method.price === 0 ? "FREE" : `$${method.price}`}
                           </span>
@@ -616,7 +616,7 @@ const ShopCheckoutModal: React.FC<ShopCheckoutModalProps> = ({
             {step === "payment" && (
               <div className="space-y-6">
                 <div>
-                  <h3 className="text-lg font-semibold text-sheraton-navy mb-4">Payment Method</h3>
+                  <h3 className="text-lg font-semibold text-sheraton-navy-text mb-4">Payment Method</h3>
                   <div className="grid grid-cols-2 gap-3 mb-6">
                     {[
                       { id: "card", name: "Credit/Debit Card", icon: CreditCard },
@@ -639,8 +639,8 @@ const ShopCheckoutModal: React.FC<ShopCheckoutModalProps> = ({
                               ? "border-sheraton-gold bg-sheraton-gold" 
                               : "border-gray-300"
                           }`} />
-                          <method.icon className="h-5 w-5 text-sheraton-navy" />
-                          <span className="font-medium text-sheraton-navy">{method.name}</span>
+                          <method.icon className="h-5 w-5 text-sheraton-navy-text" />
+                          <span className="font-medium text-sheraton-navy-text">{method.name}</span>
                         </div>
                       </div>
                     ))}
@@ -695,7 +695,7 @@ const ShopCheckoutModal: React.FC<ShopCheckoutModalProps> = ({
                 <Separator />
 
                 <div>
-                  <h3 className="text-lg font-semibold text-sheraton-navy mb-4">Loyalty Points</h3>
+                  <h3 className="text-lg font-semibold text-sheraton-navy-text mb-4">Loyalty Points</h3>
                   <div className="bg-sheraton-cream rounded-lg p-4">
                     <p className="text-sm text-gray-600">
                       Hotel rewards belong to individual properties and are not available in this shop checkout.
@@ -720,7 +720,7 @@ const ShopCheckoutModal: React.FC<ShopCheckoutModalProps> = ({
 
                   {!billingInfo.sameAsShipping && (
                     <div>
-                      <h3 className="text-lg font-semibold text-sheraton-navy mb-4">Billing Address</h3>
+                      <h3 className="text-lg font-semibold text-sheraton-navy-text mb-4">Billing Address</h3>
                       <div className="grid grid-cols-2 gap-4">
                         <div>
                           <label className="block text-sm font-medium text-gray-700 mb-1">
@@ -782,20 +782,20 @@ const ShopCheckoutModal: React.FC<ShopCheckoutModalProps> = ({
             {step === "confirmation" && (
               <div className="space-y-6">
                 <div>
-                  <h3 className="text-lg font-semibold text-sheraton-navy mb-4">Order Summary</h3>
+                  <h3 className="text-lg font-semibold text-sheraton-navy-text mb-4">Order Summary</h3>
                   <div className="space-y-3">
                     {cartItems.map((item) => (
                       <div key={item?.id} className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
                         <div className="flex items-center space-x-3">
                           <div className="w-12 h-12 bg-gradient-to-br from-sheraton-cream to-sheraton-pearl rounded-lg flex items-center justify-center">
-                            <Package className="h-4 w-4 text-sheraton-gold" />
+                            <Package className="h-4 w-4 text-sheraton-gold-text" />
                           </div>
                           <div>
-                            <p className="font-medium text-sheraton-navy">{item?.name}</p>
+                            <p className="font-medium text-sheraton-navy-text">{item?.name}</p>
                             <p className="text-sm text-gray-600">Qty: {item?.quantity}</p>
                           </div>
                         </div>
-                        <span className="font-semibold text-sheraton-navy">
+                        <span className="font-semibold text-sheraton-navy-text">
                           ${((item?.price || 0) * (item?.quantity || 0)).toFixed(2)}
                         </span>
                       </div>
@@ -806,10 +806,10 @@ const ShopCheckoutModal: React.FC<ShopCheckoutModalProps> = ({
                 <Separator />
 
                 <div>
-                  <h3 className="text-lg font-semibold text-sheraton-navy mb-4">Shipping Details</h3>
+                  <h3 className="text-lg font-semibold text-sheraton-navy-text mb-4">Shipping Details</h3>
                   <div className="bg-gray-50 rounded-lg p-4">
                     <div className="mb-2">
-                      <span className="font-medium text-sheraton-navy">
+                      <span className="font-medium text-sheraton-navy-text">
                         {shippingInfo.firstName} {shippingInfo.lastName}
                       </span>
                     </div>
@@ -820,7 +820,7 @@ const ShopCheckoutModal: React.FC<ShopCheckoutModalProps> = ({
                       <p>{shippingInfo.country}</p>
                     </div>
                     <div className="mt-3 pt-3 border-t border-gray-200">
-                      <p className="text-sm font-medium text-sheraton-navy">
+                      <p className="text-sm font-medium text-sheraton-navy-text">
                         Shipping Method: {shippingMethod === "standard" && "Standard Shipping"}
                         {shippingMethod === "express" && "Express Shipping"}
                         {shippingMethod === "overnight" && "Overnight Shipping"}
@@ -833,11 +833,11 @@ const ShopCheckoutModal: React.FC<ShopCheckoutModalProps> = ({
                 <Separator />
 
                 <div>
-                  <h3 className="text-lg font-semibold text-sheraton-navy mb-4">Payment Method</h3>
+                  <h3 className="text-lg font-semibold text-sheraton-navy-text mb-4">Payment Method</h3>
                   <div className="bg-gray-50 rounded-lg p-4">
                     <div className="flex items-center space-x-2">
-                      <CardIcon className="h-5 w-5 text-sheraton-navy" />
-                      <span className="font-medium text-sheraton-navy">
+                      <CardIcon className="h-5 w-5 text-sheraton-navy-text" />
+                      <span className="font-medium text-sheraton-navy-text">
                         {paymentMethod === "card" && `**** **** **** ${paymentDetails.cardNumber.slice(-4)}`}
                         {paymentMethod === "paypal" && "PayPal"}
                         {paymentMethod === "apple-pay" && "Apple Pay"}
@@ -851,7 +851,7 @@ const ShopCheckoutModal: React.FC<ShopCheckoutModalProps> = ({
                   <>
                     <Separator />
                     <div>
-                      <h3 className="text-lg font-semibold text-sheraton-navy mb-4">Gift Message</h3>
+                      <h3 className="text-lg font-semibold text-sheraton-navy-text mb-4">Gift Message</h3>
                       <div className="bg-gray-50 rounded-lg p-4">
                         <p className="text-sm text-gray-600">{giftMessage}</p>
                       </div>
@@ -865,7 +865,7 @@ const ShopCheckoutModal: React.FC<ShopCheckoutModalProps> = ({
           {/* Order Summary Sidebar */}
           <div className="lg:col-span-1">
             <div className="bg-gray-50 rounded-lg p-6 sticky top-6">
-              <h3 className="text-lg font-semibold text-sheraton-navy mb-4">Order Summary</h3>
+              <h3 className="text-lg font-semibold text-sheraton-navy-text mb-4">Order Summary</h3>
               
               <div className="space-y-3 mb-4">
                 <div className="flex justify-between">
@@ -879,7 +879,7 @@ const ShopCheckoutModal: React.FC<ShopCheckoutModalProps> = ({
                   </span>
                 </div>
                 <Separator />
-                <div className="flex justify-between text-lg font-semibold text-sheraton-navy">
+                <div className="flex justify-between text-lg font-semibold text-sheraton-navy-text">
                   <span>Total</span>
                   <span>${total.toFixed(2)}</span>
                 </div>
@@ -907,7 +907,7 @@ const ShopCheckoutModal: React.FC<ShopCheckoutModalProps> = ({
                   <Button 
                     onClick={handleNext} 
                     disabled={!validateStep()}
-                    className="flex-1 bg-sheraton-gold hover:bg-sheraton-gold/90 text-sheraton-navy"
+                    className="flex-1 bg-sheraton-gold hover:bg-sheraton-gold/90 text-sheraton-gold-foreground"
                   >
                     Continue
                     <ArrowRight className="h-4 w-4 ml-2" />
@@ -916,7 +916,7 @@ const ShopCheckoutModal: React.FC<ShopCheckoutModalProps> = ({
                   <Button 
                     onClick={handlePlaceOrder}
                     disabled={isProcessing}
-                    className="flex-1 bg-sheraton-gold hover:bg-sheraton-gold/90 text-sheraton-navy"
+                    className="flex-1 bg-sheraton-gold hover:bg-sheraton-gold/90 text-sheraton-gold-foreground"
                   >
                     {isProcessing ? "Processing..." : "Place Order"}
                   </Button>

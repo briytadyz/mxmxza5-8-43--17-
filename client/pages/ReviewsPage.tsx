@@ -216,7 +216,7 @@ const ReviewsPage: React.FC = () => {
       <div className="bg-white rounded-lg shadow-md p-8">
         <div className="grid md:grid-cols-3 gap-8">
           <div className="text-center">
-            <div className="text-5xl font-bold text-sheraton-navy mb-2">
+            <div className="text-5xl font-bold text-sheraton-navy-text mb-2">
               {stats.averageRating}
             </div>
             <div className="flex justify-center mb-2">
@@ -253,7 +253,7 @@ const ReviewsPage: React.FC = () => {
           </div>
 
           <div className="space-y-3">
-            <h4 className="font-semibold text-sheraton-navy">
+            <h4 className="font-semibold text-sheraton-navy-text">
               Review Categories
             </h4>
             {categories.map((category) => (
@@ -286,7 +286,7 @@ const ReviewsPage: React.FC = () => {
       <div className="bg-gradient-to-r from-sheraton-gold/10 to-sheraton-navy/10 rounded-lg p-6">
         <div className="flex items-center justify-between">
           <div>
-            <h3 className="text-lg font-semibold text-sheraton-navy mb-2">
+            <h3 className="text-lg font-semibold text-sheraton-navy-text mb-2">
               Share Your Experience
             </h3>
             <p className="text-gray-600">
@@ -295,7 +295,7 @@ const ReviewsPage: React.FC = () => {
           </div>
           <Button
             onClick={() => setShowFeedback(true)}
-            className="bg-sheraton-gold hover:bg-sheraton-gold/90 text-sheraton-navy"
+            className="bg-sheraton-gold hover:bg-sheraton-gold/90 text-sheraton-gold-foreground"
           >
             <Plus className="h-4 w-4 mr-2" />
             Write Review
@@ -362,7 +362,7 @@ const ReviewsPage: React.FC = () => {
                 </Avatar>
                 <div>
                   <div className="flex items-center space-x-2">
-                    <span className="font-semibold text-sheraton-navy">
+                    <span className="font-semibold text-sheraton-navy-text">
                       {review.author.name}
                     </span>
                     {review.verified && (
@@ -370,7 +370,7 @@ const ReviewsPage: React.FC = () => {
                         Verified Guest
                       </Badge>
                     )}
-                    <Badge className="bg-sheraton-gold text-sheraton-navy text-xs">
+                    <Badge className="bg-sheraton-gold text-sheraton-gold-foreground text-xs">
                       {review.author.loyaltyLevel}
                     </Badge>
                   </div>
@@ -397,7 +397,7 @@ const ReviewsPage: React.FC = () => {
                 <span className="text-sm text-gray-600">•</span>
                 <span className="text-sm text-gray-600">{review.roomType}</span>
               </div>
-              <h3 className="text-lg font-semibold text-sheraton-navy">
+              <h3 className="text-lg font-semibold text-sheraton-navy-text">
                 {review.title}
               </h3>
             </div>
@@ -424,20 +424,20 @@ const ReviewsPage: React.FC = () => {
             {/* Review Actions */}
             <div className="flex items-center justify-between">
               <div className="flex items-center space-x-4 text-sm text-gray-600">
-                <button className="flex items-center space-x-1 hover:text-sheraton-navy transition-colors">
+                <button className="flex items-center space-x-1 hover:text-sheraton-navy-text transition-colors">
                   <ThumbsUp className="h-4 w-4" />
                   <span>Helpful ({review.helpful})</span>
                 </button>
-                <button className="flex items-center space-x-1 hover:text-sheraton-navy transition-colors">
+                <button className="flex items-center space-x-1 hover:text-sheraton-navy-text transition-colors">
                   <Heart className="h-4 w-4" />
                   <span>Like ({review.likes})</span>
                 </button>
-                <button className="flex items-center space-x-1 hover:text-sheraton-navy transition-colors">
+                <button className="flex items-center space-x-1 hover:text-sheraton-navy-text transition-colors">
                   <Share2 className="h-4 w-4" />
                   <span>Share</span>
                 </button>
               </div>
-              <button className="text-sheraton-navy hover:underline text-sm">
+              <button className="text-sheraton-navy-text hover:underline text-sm">
                 Report
               </button>
             </div>
@@ -446,8 +446,8 @@ const ReviewsPage: React.FC = () => {
             {review.response && (
               <div className="mt-4 bg-sheraton-cream rounded-lg p-4">
                 <div className="flex items-center space-x-2 mb-2">
-                  <Crown className="h-4 w-4 text-sheraton-gold" />
-                  <span className="font-medium text-sheraton-navy">
+                  <Crown className="h-4 w-4 text-sheraton-gold-text" />
+                  <span className="font-medium text-sheraton-navy-text">
                     {review.response.author}
                   </span>
                   <span className="text-sm text-gray-600">
@@ -480,7 +480,7 @@ const ReviewsPage: React.FC = () => {
       <div className="container mx-auto px-4 py-8">
         {/* Header */}
         <div className="text-center mb-8">
-          <h1 className="text-4xl font-bold text-sheraton-navy mb-4">
+          <h1 className="text-4xl font-bold text-sheraton-navy-text mb-4">
             Guest Reviews & Feedback
           </h1>
           <p className="text-lg text-gray-600 max-w-2xl mx-auto">
@@ -499,8 +499,8 @@ const ReviewsPage: React.FC = () => {
                 onClick={() => setActiveTab(tab.id)}
                 className={`px-6 py-3 rounded-md font-medium transition-colors ${
                   activeTab === tab.id
-                    ? "bg-sheraton-gold text-sheraton-navy shadow-sm"
-                    : "text-gray-600 hover:text-sheraton-navy"
+                    ? "bg-sheraton-gold text-sheraton-gold-foreground shadow-sm"
+                    : "text-gray-600 hover:text-sheraton-navy-text"
                 }`}
               >
                 {tab.label}

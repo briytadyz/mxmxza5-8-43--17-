@@ -523,13 +523,13 @@ const RegisterPage: React.FC = () => {
   const renderRoleSelection = () => (
     <div className="space-y-6">
       <div className="text-center mb-8">
-        <h2 className="text-2xl font-bold text-sheraton-navy mb-2">
+        <h2 className="text-2xl font-bold text-sheraton-navy-text mb-2">
           Choose Your Account Type
         </h2>
         <p className="text-muted-foreground">
           Select the role that best describes you to personalize your experience
         </p>
-        <p className="mt-3 text-sm text-sheraton-navy">
+        <p className="mt-3 text-sm text-sheraton-navy-text">
           Start your 14-day free trial
         </p>
       </div>
@@ -554,12 +554,12 @@ const RegisterPage: React.FC = () => {
           }`}
         >
           <div className="text-4xl mb-3">👤</div>
-          <h3 className="font-bold text-sheraton-navy mb-2">Guest</h3>
+          <h3 className="font-bold text-sheraton-navy-text mb-2">Guest</h3>
           <p className="text-sm text-muted-foreground">
             I'm a guest booking a stay or dining experience
           </p>
           {formData.role === "guest" && (
-            <div className="mt-4 text-sheraton-gold font-semibold">✓ Selected</div>
+            <div className="mt-4 text-sheraton-gold-text font-semibold">✓ Selected</div>
           )}
         </button>
 
@@ -582,12 +582,12 @@ const RegisterPage: React.FC = () => {
           }`}
         >
           <div className="text-4xl mb-3">👔</div>
-          <h3 className="font-bold text-sheraton-navy mb-2">Manager</h3>
+          <h3 className="font-bold text-sheraton-navy-text mb-2">Manager</h3>
           <p className="text-sm text-muted-foreground">
             I manage hotel operations and teams
           </p>
           {formData.role === "manager" && (
-            <div className="mt-4 text-sheraton-gold font-semibold">✓ Selected</div>
+            <div className="mt-4 text-sheraton-gold-text font-semibold">✓ Selected</div>
           )}
         </button>
 
@@ -607,12 +607,12 @@ const RegisterPage: React.FC = () => {
           }`}
         >
           <div className="text-4xl mb-3">🔧</div>
-          <h3 className="font-bold text-sheraton-navy mb-2">Worker</h3>
+          <h3 className="font-bold text-sheraton-navy-text mb-2">Worker</h3>
           <p className="text-sm text-muted-foreground">
             I provide services (internal staff or external vendor)
           </p>
           {formData.role === "worker" && (
-            <div className="mt-4 text-sheraton-gold font-semibold">✓ Selected</div>
+            <div className="mt-4 text-sheraton-gold-text font-semibold">✓ Selected</div>
           )}
         </button>
       </div>
@@ -620,7 +620,7 @@ const RegisterPage: React.FC = () => {
       {/* Worker Details */}
       {formData.role === "worker" && (
         <div className="bg-sheraton-cream rounded-lg p-6 space-y-4">
-          <h3 className="font-semibold text-sheraton-navy">Worker Details</h3>
+          <h3 className="font-semibold text-sheraton-navy-text">Worker Details</h3>
 
           <div className="space-y-2">
             <label htmlFor="booksBaseCurrency" className="block text-sm font-medium">Books reporting currency</label>
@@ -709,7 +709,7 @@ const RegisterPage: React.FC = () => {
   const renderPersonalInfo = () => (
     <div className="space-y-6">
       <div className="text-center mb-8">
-        <h2 className="text-2xl font-bold text-sheraton-navy mb-2">
+        <h2 className="text-2xl font-bold text-sheraton-navy-text mb-2">
           Create Your Special Account
         </h2>
         <p className="text-muted-foreground">
@@ -973,7 +973,7 @@ const RegisterPage: React.FC = () => {
 
       {/* Address Section */}
       <div className="border-t pt-6">
-        <h3 className="text-lg font-semibold text-sheraton-navy mb-4">
+        <h3 className="text-lg font-semibold text-sheraton-navy-text mb-4">
           Address Information
         </h3>
         <div className="space-y-4">
@@ -1022,7 +1022,7 @@ const RegisterPage: React.FC = () => {
   const renderPreferences = () => (
     <div className="space-y-6">
       <div className="text-center mb-8">
-        <h2 className="text-2xl font-bold text-sheraton-navy mb-2">
+        <h2 className="text-2xl font-bold text-sheraton-navy-text mb-2">
           Personalize Your Experience
         </h2>
         <p className="text-muted-foreground">
@@ -1032,7 +1032,7 @@ const RegisterPage: React.FC = () => {
 
       {/* Room Preferences */}
       <div className="bg-sheraton-cream rounded-lg p-6">
-        <h3 className="text-lg font-semibold text-sheraton-navy mb-4">
+        <h3 className="text-lg font-semibold text-sheraton-navy-text mb-4">
           Room Preferences
         </h3>
         <div className="grid md:grid-cols-2 gap-4">
@@ -1158,7 +1158,7 @@ const RegisterPage: React.FC = () => {
               onClick={() => handleInterestToggle(interest)}
               className={`p-2 text-sm rounded-lg border transition-colors ${
                 formData.interests.includes(interest)
-                  ? "bg-sheraton-gold text-sheraton-navy border-sheraton-gold"
+                  ? "bg-sheraton-gold text-sheraton-gold-foreground border-sheraton-gold"
                   : "bg-card text-foreground border-border hover:border-sheraton-gold"
               }`}
             >
@@ -1187,7 +1187,7 @@ const RegisterPage: React.FC = () => {
 
       {/* Communication Preferences */}
       <div className="bg-muted/50 rounded-lg p-6">
-        <h3 className="text-lg font-semibold text-sheraton-navy mb-4">
+        <h3 className="text-lg font-semibold text-sheraton-navy-text mb-4">
           Communication Preferences
         </h3>
         <div className="space-y-3">
@@ -1259,7 +1259,7 @@ const RegisterPage: React.FC = () => {
   const renderVerification = () => (
     <div className="space-y-6 text-center">
       <div className="mb-8">
-        <h2 className="text-2xl font-bold text-sheraton-navy mb-2">
+        <h2 className="text-2xl font-bold text-sheraton-navy-text mb-2">
           {isGoogleSignup ? "Email Verified" : "Verify Your Account"}
         </h2>
         <p className="text-muted-foreground">
@@ -1271,7 +1271,7 @@ const RegisterPage: React.FC = () => {
 
       {!isGoogleSignup && (
         <div className="bg-sheraton-cream rounded-lg p-6">
-          <h3 className="text-lg font-semibold text-sheraton-navy mb-4">
+          <h3 className="text-lg font-semibold text-sheraton-navy-text mb-4">
             Enter Verification Code
           </h3>
           <div className="flex justify-center space-x-2 mb-4">
@@ -1303,7 +1303,7 @@ const RegisterPage: React.FC = () => {
       {!isGoogleSignup && (
         <div className="text-sm text-muted-foreground">
           <p>Didn't receive the code? Check your spam folder or</p>
-          <button className="text-sheraton-navy underline hover:no-underline">
+          <button className="text-sheraton-navy-text underline hover:no-underline">
             use a different email address
           </button>
         </div>
@@ -1326,11 +1326,11 @@ const RegisterPage: React.FC = () => {
           />
           <span>
             I agree to the{" "}
-            <LegalLink to={legalPaths.terms} className="text-sheraton-navy underline hover:no-underline">
+            <LegalLink to={legalPaths.terms} className="text-sheraton-navy-text underline hover:no-underline">
               Terms of Service
             </LegalLink>{" "}
             and the{" "}
-            <LegalLink to={legalPaths.privacy} className="text-sheraton-navy underline hover:no-underline">
+            <LegalLink to={legalPaths.privacy} className="text-sheraton-navy-text underline hover:no-underline">
               Privacy Policy
             </LegalLink>
             .
@@ -1350,7 +1350,7 @@ const RegisterPage: React.FC = () => {
       </div>
 
       <div className="mb-8">
-        <h2 className="text-2xl font-bold text-sheraton-navy mb-2">
+        <h2 className="text-2xl font-bold text-sheraton-navy-text mb-2">
           Welcome to Sheraton Special!
         </h2>
         <p className="text-muted-foreground">
@@ -1360,7 +1360,7 @@ const RegisterPage: React.FC = () => {
 
       <div className="space-y-3">
         <Link to="/profile">
-          <Button className="w-full bg-sheraton-gold hover:bg-sheraton-gold/90 text-sheraton-navy">
+          <Button className="w-full bg-sheraton-gold hover:bg-sheraton-gold/90 text-sheraton-gold-foreground">
             View My Profile
           </Button>
         </Link>
@@ -1406,7 +1406,7 @@ const RegisterPage: React.FC = () => {
                     isCompleted
                       ? "bg-green-500 text-white"
                       : isActive
-                        ? "bg-sheraton-gold text-sheraton-navy"
+                        ? "bg-sheraton-gold text-sheraton-gold-foreground"
                         : "bg-muted text-muted-foreground"
                   }`}
                 >
@@ -1481,7 +1481,7 @@ const RegisterPage: React.FC = () => {
                 )}
                 <Button
                   onClick={handleNext}
-                  className="flex-1 bg-sheraton-gold hover:bg-sheraton-gold/90 text-sheraton-navy"
+                  className="flex-1 bg-sheraton-gold hover:bg-sheraton-gold/90 text-sheraton-gold-foreground"
                   disabled={isLoading}
                 >
                   {isLoading
@@ -1500,7 +1500,7 @@ const RegisterPage: React.FC = () => {
                 Already have an account?{" "}
                 <Link
                   to={returnTo === "/profile" ? "/login" : `/login?returnTo=${encodeURIComponent(returnTo)}`}
-                  className="text-sheraton-navy underline hover:no-underline"
+                  className="text-sheraton-navy-text underline hover:no-underline"
                 >
                   Sign in here
                 </Link>

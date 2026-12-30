@@ -49,8 +49,13 @@
     --sheraton-gold: 0 0% 45%;
     --sheraton-gold-light: 0 0% 60%;
     --sheraton-gold-dark: 0 0% 35%;
+    --sheraton-gold-foreground: 0 0% 98%;
+    --sheraton-gold-text: 0 0% 45%;
+    --sheraton-hero-gold: 0 0% 35%;
     --sheraton-navy: 0 0% 9%;
+    --sheraton-navy-foreground: 0 0% 98%;
     --sheraton-navy-light: 0 0% 20%;
+    --sheraton-navy-text: var(--sheraton-navy);
     --sheraton-cream: 0 0% 96%;
     --sheraton-pearl: 0 0% 95%;
   }
@@ -97,6 +102,7 @@
     --sheraton-gold: 0 0% 70%;
     --sheraton-gold-light: 0 0% 80%;
     --sheraton-gold-dark: 0 0% 55%;
+    --sheraton-gold-foreground: 0 0% 9%;
     --sheraton-navy: 0 0% 15%;
     --sheraton-navy-light: 0 0% 25%;
     --sheraton-cream: 0 0% 10%;
@@ -129,9 +135,9 @@
   .sheraton-hero-gradient {
     background: linear-gradient(
       135deg,
-      hsl(var(--sheraton-navy)) 0%,
-      hsl(var(--sheraton-navy-light)) 50%,
-      hsl(var(--sheraton-gold-dark)) 100%
+      hsl(var(--sheraton-hero-navy, var(--sheraton-navy))) 0%,
+      hsl(var(--sheraton-hero-navy-light, var(--sheraton-navy-light))) 50%,
+      hsl(var(--sheraton-hero-gold, var(--sheraton-gold-dark))) 100%
     );
   }
 
@@ -145,12 +151,20 @@
     box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
   }
 
-  .dark .text-sheraton-navy {
+  .dark .text-sheraton-navy-text {
     color: hsl(var(--foreground));
   }
 
-  .dark .bg-white.text-sheraton-navy {
-    color: hsl(var(--sheraton-navy));
+  .dark .bg-white.text-sheraton-navy-text {
+    color: hsl(var(--sheraton-navy-text));
+  }
+
+  .dark .text-sheraton-gold-text {
+    color: hsl(var(--sheraton-gold));
+  }
+
+  .dark .bg-white.text-sheraton-gold-text {
+    color: hsl(var(--sheraton-gold-text));
   }
 
   .text-shimmer {

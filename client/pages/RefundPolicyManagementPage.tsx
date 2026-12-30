@@ -132,7 +132,7 @@ const RefundPolicyManagementPage = () => {
   return <main className="container mx-auto min-h-screen max-w-3xl px-4 py-8">
     <Link to="/offers" className="mb-5 inline-flex items-center gap-2 text-sm text-muted-foreground"><ArrowLeft className="h-4 w-4" />Back to offers</Link>
     <header className="mb-7">
-      <h1 className="text-3xl font-bold text-sheraton-navy">Refund policy</h1>
+      <h1 className="text-3xl font-bold text-sheraton-navy-text">Refund policy</h1>
       <p className="mt-2 text-sm text-muted-foreground">Write the cancellation and refund rules {tenant?.name || "your hotel"} applies to each service. The public refunds page shows these rules to guests. Services left blank tell guests to ask the hotel before paying.</p>
       <p className="mt-2 text-sm text-muted-foreground">Have these rules reviewed for your jurisdiction before publishing. Separate paragraphs with a blank line.</p>
     </header>

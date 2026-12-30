@@ -407,7 +407,7 @@ const NegotiationChat: React.FC<NegotiationChatProps> = ({
       <Card className="border-sheraton-gold/30 bg-gradient-to-r from-sheraton-cream to-white">
         <CardHeader>
           <div className="flex items-center justify-between">
-            <CardTitle className="text-base text-sheraton-navy flex items-center gap-2">
+            <CardTitle className="text-base text-sheraton-navy-text flex items-center gap-2">
               <FileText className="h-4 w-4" />
               Current Key Terms
             </CardTitle>
@@ -586,7 +586,7 @@ const NegotiationChat: React.FC<NegotiationChatProps> = ({
                       Timeline
                     </p>
                   </div>
-                  <p className="text-sm font-semibold text-sheraton-navy">
+                  <p className="text-sm font-semibold text-sheraton-navy-text">
                     {keyTerms.timeline}
                   </p>
                 </div>
@@ -600,7 +600,7 @@ const NegotiationChat: React.FC<NegotiationChatProps> = ({
                       Deadline
                     </p>
                   </div>
-                  <p className="text-sm font-semibold text-sheraton-navy">
+                  <p className="text-sm font-semibold text-sheraton-navy-text">
                     {formatTaskDeadline(keyTerms.dueDate)}
                   </p>
                 </div>
@@ -611,7 +611,7 @@ const NegotiationChat: React.FC<NegotiationChatProps> = ({
                   <p className="text-xs font-semibold text-gray-500 uppercase mb-1">
                     Category
                   </p>
-                  <p className="text-sm font-semibold text-sheraton-navy capitalize">
+                  <p className="text-sm font-semibold text-sheraton-navy-text capitalize">
                     {keyTerms.category}
                   </p>
                 </div>
@@ -622,7 +622,7 @@ const NegotiationChat: React.FC<NegotiationChatProps> = ({
                   <p className="text-xs font-semibold text-gray-500 uppercase mb-1">
                     Est. Time
                   </p>
-                  <p className="text-sm font-semibold text-sheraton-navy">
+                  <p className="text-sm font-semibold text-sheraton-navy-text">
                     {keyTerms.estimatedTime}
                   </p>
                 </div>
@@ -655,10 +655,10 @@ const NegotiationChat: React.FC<NegotiationChatProps> = ({
         <CardHeader className="border-b bg-gradient-to-r from-sheraton-cream to-white">
           <CardTitle className="flex items-center justify-between text-base">
             <div>
-              <p className="text-xs font-semibold text-sheraton-gold uppercase tracking-wide mb-1">
+              <p className="text-xs font-semibold text-sheraton-gold-text uppercase tracking-wide mb-1">
                 Negotiation Chat
               </p>
-              <p className="text-base text-sheraton-navy">
+              <p className="text-base text-sheraton-navy-text">
                 With {otherPartyName}
               </p>
             </div>
@@ -670,7 +670,7 @@ const NegotiationChat: React.FC<NegotiationChatProps> = ({
           <div className="flex-1 overflow-y-auto space-y-4 bg-gray-50 p-4 rounded-lg border border-gray-200">
             {isLoading ? (
               <div className="flex items-center justify-center h-full">
-                <Loader className="h-5 w-5 animate-spin text-sheraton-gold" />
+                <Loader className="h-5 w-5 animate-spin text-sheraton-gold-text" />
               </div>
             ) : messages.length === 0 ? (
               <div className="flex items-center justify-center h-full text-center">
@@ -696,7 +696,7 @@ const NegotiationChat: React.FC<NegotiationChatProps> = ({
                   <div
                     className={`max-w-xs lg:max-w-md ${
                       message.sender_id === currentUserId
-                        ? "bg-sheraton-gold text-white rounded-br-none"
+                        ? "bg-sheraton-gold text-sheraton-gold-foreground rounded-br-none"
                         : "bg-white border border-gray-300 text-gray-900 rounded-bl-none"
                     } px-4 py-3 rounded-lg`}
                   >
@@ -834,7 +834,7 @@ const NegotiationChat: React.FC<NegotiationChatProps> = ({
                 isSubmitting ||
                 (!messageText.trim() && attachments.length === 0)
               }
-              className="sheraton-gradient text-white gap-2"
+              className="sheraton-gradient text-sheraton-gold-foreground gap-2"
             >
               {isSubmitting ? (
                 <>

@@ -156,7 +156,7 @@ const HotelOffersManagementPage = () => {
   return (
     <main className="container mx-auto min-h-screen max-w-5xl px-4 py-8">
       <Link to="/offers" className="mb-5 inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground"><ArrowLeft className="h-4 w-4" />Back to offers</Link>
-      <header className="mb-8"><h1 className="text-3xl font-bold text-sheraton-navy">Hotel stay offers</h1><p className="mt-2 text-muted-foreground">Manage the automatic stay discounts shown to guests and applied by booking checkout.</p></header>
+      <header className="mb-8"><h1 className="text-3xl font-bold text-sheraton-navy-text">Hotel stay offers</h1><p className="mt-2 text-muted-foreground">Manage the automatic stay discounts shown to guests and applied by booking checkout.</p></header>
       {tenantError && <p className="mb-4 rounded-md border border-destructive/30 p-4 text-sm" role="alert">{tenantError}</p>}
       {error && <p className="mb-4 rounded-md border border-destructive/30 p-4 text-sm" role="alert">{error}</p>}
       {notice && <p className="mb-4 rounded-md border border-green-300 bg-green-50 p-4 text-sm text-green-900" role="status">{notice}</p>}

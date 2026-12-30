@@ -135,10 +135,10 @@ export const TaskChat: React.FC<TaskChatProps> = ({
       <CardHeader className="border-b bg-gradient-to-r from-sheraton-cream to-white">
         <CardTitle className="flex items-center justify-between">
           <div>
-            <p className="text-xs font-semibold text-sheraton-gold uppercase tracking-wide mb-1">
+            <p className="text-xs font-semibold text-sheraton-gold-text uppercase tracking-wide mb-1">
               Live Negotiation Chat
             </p>
-            <p className="text-base text-sheraton-navy">
+            <p className="text-base text-sheraton-navy-text">
               With {otherPartyName}
             </p>
           </div>
@@ -156,7 +156,7 @@ export const TaskChat: React.FC<TaskChatProps> = ({
         <div className="flex-1 overflow-y-auto space-y-4 bg-gray-50 p-4 rounded-lg border border-gray-200">
           {isLoading ? (
             <div className="flex items-center justify-center h-full">
-              <Loader className="h-5 w-5 animate-spin text-sheraton-gold" />
+              <Loader className="h-5 w-5 animate-spin text-sheraton-gold-text" />
             </div>
           ) : messages.length === 0 ? (
             <div className="flex items-center justify-center h-full text-center">
@@ -180,7 +180,7 @@ export const TaskChat: React.FC<TaskChatProps> = ({
                 <div
                   className={`max-w-xs lg:max-w-md px-4 py-3 rounded-lg ${
                     message.sender_id === currentUserId
-                      ? "bg-sheraton-gold text-white rounded-br-none"
+                      ? "bg-sheraton-gold text-sheraton-gold-foreground rounded-br-none"
                       : "bg-white border border-gray-300 text-gray-900 rounded-bl-none"
                   }`}
                 >
@@ -222,7 +222,7 @@ export const TaskChat: React.FC<TaskChatProps> = ({
             <Button
               onClick={handleSendMessage}
               disabled={isSubmitting || !messageText.trim()}
-              className="sheraton-gradient text-white gap-2"
+              className="sheraton-gradient text-sheraton-gold-foreground gap-2"
               size="icon"
             >
               {isSubmitting ? (

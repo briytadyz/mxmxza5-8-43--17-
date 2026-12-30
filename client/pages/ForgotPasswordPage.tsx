@@ -63,9 +63,9 @@ const ForgotPasswordPage: React.FC = () => {
         {/* Header */}
         <div className="text-center mb-[clamp(1rem,4dvh,2rem)]">
           <div className="flex items-center justify-center mb-[clamp(0.5rem,2dvh,1rem)]">
-            <Crown className="w-8 h-8 text-sheraton-gold" />
+            <Crown className="w-8 h-8 text-sheraton-gold-text" />
           </div>
-          <h1 className="text-[clamp(1.5rem,4dvh,1.875rem)] font-bold text-sheraton-navy mb-[clamp(0.25rem,1dvh,0.5rem)]">
+          <h1 className="text-[clamp(1.5rem,4dvh,1.875rem)] font-bold text-sheraton-navy-text mb-[clamp(0.25rem,1dvh,0.5rem)]">
             Reset Password
           </h1>
           <p className="text-muted-foreground">
@@ -111,7 +111,7 @@ const ForgotPasswordPage: React.FC = () => {
               <Button
                 type="submit"
                 disabled={isLoading}
-                className="w-full bg-sheraton-gold hover:bg-sheraton-gold/90 text-white font-semibold py-3 rounded-md transition"
+                className="w-full bg-sheraton-gold hover:bg-sheraton-gold/90 text-sheraton-gold-foreground font-semibold py-3 rounded-md transition"
               >
                 {isLoading ? "Sending..." : "Send Reset Email"}
               </Button>
@@ -121,7 +121,7 @@ const ForgotPasswordPage: React.FC = () => {
             <div className="mt-[clamp(0.75rem,3dvh,1.5rem)]">
               <Link
                 to="/login"
-                className="flex items-center justify-center text-foreground transition hover:text-sheraton-gold"
+                className="flex items-center justify-center text-foreground transition hover:text-sheraton-gold-text"
               >
                 <ArrowLeft className="w-4 h-4 mr-2" />
                 Back to login
@@ -153,7 +153,7 @@ const ForgotPasswordPage: React.FC = () => {
               <div className="space-y-[clamp(0.5rem,1.5dvh,0.75rem)]">
                 <Button
                   onClick={() => navigate("/login")}
-                  className="w-full bg-sheraton-gold hover:bg-sheraton-gold/90 text-white font-semibold py-3 rounded-md transition"
+                  className="w-full bg-sheraton-gold hover:bg-sheraton-gold/90 text-sheraton-gold-foreground font-semibold py-3 rounded-md transition"
                 >
                   Back to Login
                 </Button>
@@ -163,7 +163,7 @@ const ForgotPasswordPage: React.FC = () => {
                     setStep("email");
                     setEmail("");
                   }}
-                  className="w-full text-foreground font-medium transition hover:text-sheraton-gold"
+                  className="w-full text-foreground font-medium transition hover:text-sheraton-gold-text"
                 >
                   Try a different email
                 </button>

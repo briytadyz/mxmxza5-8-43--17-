@@ -112,12 +112,12 @@ const ReportsPage: React.FC = () => {
         {/* Header */}
         <div className="text-center mb-8">
           <div className="flex items-center justify-center mb-4">
-            <BarChart3 className="h-8 w-8 text-sheraton-gold mr-2" />
-            <Badge className="bg-sheraton-gold text-sheraton-navy px-4 py-2">
+            <BarChart3 className="h-8 w-8 text-sheraton-gold-text mr-2" />
+            <Badge className="bg-sheraton-gold text-sheraton-gold-foreground px-4 py-2">
               Reports & Analytics
             </Badge>
           </div>
-          <h1 className="text-4xl md:text-5xl font-bold text-sheraton-navy mb-4">
+          <h1 className="text-4xl md:text-5xl font-bold text-sheraton-navy-text mb-4">
             Reports & Analytics
           </h1>
           <p className="text-lg text-muted-foreground">
@@ -156,7 +156,7 @@ const ReportsPage: React.FC = () => {
                             {report.description}
                           </p>
                         </div>
-                        <Icon className="h-5 w-5 text-sheraton-gold" />
+                        <Icon className="h-5 w-5 text-sheraton-gold-text" />
                       </div>
                     </CardHeader>
                     <CardContent className="space-y-3">
@@ -178,7 +178,7 @@ const ReportsPage: React.FC = () => {
                           {report.status}
                         </Badge>
                       </div>
-                      <Button className="w-full sheraton-gradient text-white">
+                      <Button className="w-full sheraton-gradient text-sheraton-gold-foreground">
                         <Download className="h-4 w-4 mr-2" />
                         Download Report
                       </Button>
@@ -204,7 +204,7 @@ const ReportsPage: React.FC = () => {
                     >
                       <div className="flex items-start justify-between mb-3">
                         <div>
-                          <h3 className="font-semibold text-sheraton-navy">
+                          <h3 className="font-semibold text-sheraton-navy-text">
                             {staff.name}
                           </h3>
                           <p className="text-sm text-muted-foreground">
@@ -279,7 +279,7 @@ const ReportsPage: React.FC = () => {
                     >
                       <div className="flex items-start justify-between mb-3">
                         <div>
-                          <h3 className="font-semibold text-sheraton-navy">
+                          <h3 className="font-semibold text-sheraton-navy-text">
                             {vendor.name}
                           </h3>
                           <p className="text-sm text-muted-foreground">

@@ -448,7 +448,7 @@ const CheckoutPage: React.FC<CheckoutPageProps> = ({
 
   const renderRedirectingStep = () => (
     <div
-      className="fixed inset-0 z-[100] flex min-h-screen items-center justify-center bg-sheraton-navy px-6 text-center text-white"
+      className="fixed inset-0 z-[100] flex min-h-screen items-center justify-center bg-sheraton-navy px-6 text-center text-sheraton-navy-foreground"
       role="status"
       aria-live="polite"
     >
@@ -457,13 +457,13 @@ const CheckoutPage: React.FC<CheckoutPageProps> = ({
           <Shield className="h-8 w-8 text-sheraton-gold" aria-hidden="true" />
         </div>
         <h2 className="mt-7 text-2xl font-semibold">Opening secure payment</h2>
-        <p className="mt-3 text-sm leading-6 text-white/75">
+        <p className="mt-3 text-sm leading-6 text-sheraton-navy-foreground/75">
           We’re securely connecting you to Flutterwave. Please keep this window open while the payment page loads.
         </p>
         <div className="mx-auto mt-8 h-1.5 w-full overflow-hidden rounded-full bg-white/15" aria-hidden="true">
           <div className="h-full w-1/3 animate-pulse rounded-full bg-sheraton-gold" />
         </div>
-        <p className="mt-4 text-xs text-white/55">Your order is safely saved.</p>
+        <p className="mt-4 text-xs text-sheraton-navy-foreground/55">Your order is safely saved.</p>
       </div>
     </div>
   );
@@ -473,16 +473,16 @@ const CheckoutPage: React.FC<CheckoutPageProps> = ({
       <div className="flex items-center justify-between">
         <h3 className="text-lg font-semibold">Your Order</h3>
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-          <Button variant={orderType === "delivery" ? "default" : "outline"} size="sm" onClick={() => setOrderType("delivery")} className={orderType === "delivery" ? "bg-sheraton-gold text-sheraton-navy" : ""}>
+          <Button variant={orderType === "delivery" ? "default" : "outline"} size="sm" onClick={() => setOrderType("delivery")} className={orderType === "delivery" ? "bg-sheraton-gold text-sheraton-gold-foreground" : ""}>
             <Truck className="h-4 w-4" /> Delivery
           </Button>
-          <Button variant={orderType === "dine-in" ? "default" : "outline"} size="sm" onClick={() => setOrderType("dine-in")} className={orderType === "dine-in" ? "bg-sheraton-gold text-sheraton-navy" : ""}>
+          <Button variant={orderType === "dine-in" ? "default" : "outline"} size="sm" onClick={() => setOrderType("dine-in")} className={orderType === "dine-in" ? "bg-sheraton-gold text-sheraton-gold-foreground" : ""}>
             <Utensils className="h-4 w-4" /> Dine In
           </Button>
-          <Button variant={orderType === "take-away" ? "default" : "outline"} size="sm" onClick={() => setOrderType("take-away")} className={orderType === "take-away" ? "bg-sheraton-gold text-sheraton-navy" : ""}>
+          <Button variant={orderType === "take-away" ? "default" : "outline"} size="sm" onClick={() => setOrderType("take-away")} className={orderType === "take-away" ? "bg-sheraton-gold text-sheraton-gold-foreground" : ""}>
             <ShoppingBag className="h-4 w-4" /> Take Away
           </Button>
-          <Button variant={orderType === "room-service" ? "default" : "outline"} size="sm" onClick={() => setOrderType("room-service")} className={orderType === "room-service" ? "bg-sheraton-gold text-sheraton-navy" : ""}>
+          <Button variant={orderType === "room-service" ? "default" : "outline"} size="sm" onClick={() => setOrderType("room-service")} className={orderType === "room-service" ? "bg-sheraton-gold text-sheraton-gold-foreground" : ""}>
             <Building className="h-4 w-4" /> Room Service
           </Button>
         </div>
@@ -570,7 +570,7 @@ const CheckoutPage: React.FC<CheckoutPageProps> = ({
         </Button>
         <Button
           onClick={() => setStep("details")}
-          className="flex-1 bg-sheraton-gold hover:bg-sheraton-gold/90 text-sheraton-navy"
+          className="flex-1 bg-sheraton-gold hover:bg-sheraton-gold/90 text-sheraton-gold-foreground"
         >
           Proceed to Details
           <ArrowRight className="h-4 w-4 ml-2" />
@@ -583,7 +583,7 @@ const CheckoutPage: React.FC<CheckoutPageProps> = ({
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <h3 className="text-lg font-semibold">Order Details</h3>
-        <Badge className="bg-sheraton-gold text-sheraton-navy">
+        <Badge className="bg-sheraton-gold text-sheraton-gold-foreground">
           {{
             delivery: "Delivery",
             "take-away": "Take Away",
@@ -695,7 +695,7 @@ const CheckoutPage: React.FC<CheckoutPageProps> = ({
         </Button>
         <Button
           onClick={() => setStep("payment")}
-          className="flex-1 bg-sheraton-gold hover:bg-sheraton-gold/90 text-sheraton-navy"
+          className="flex-1 bg-sheraton-gold hover:bg-sheraton-gold/90 text-sheraton-gold-foreground"
           disabled={
             !customerInfo.firstName ||
             !customerInfo.lastName ||
@@ -733,7 +733,7 @@ const CheckoutPage: React.FC<CheckoutPageProps> = ({
               disabled={Boolean(resumableOrder)}
               className={
                 tipPercentage === percentage
-                  ? "bg-sheraton-gold text-sheraton-navy"
+                  ? "bg-sheraton-gold text-sheraton-gold-foreground"
                   : ""
               }
             >
@@ -770,7 +770,7 @@ const CheckoutPage: React.FC<CheckoutPageProps> = ({
             onClick={() => selectPaymentMethod("card")}
             className={
               paymentMethod === "card"
-                ? "bg-sheraton-gold text-sheraton-navy"
+                ? "bg-sheraton-gold text-sheraton-gold-foreground"
                 : ""
             }
           >
@@ -783,7 +783,7 @@ const CheckoutPage: React.FC<CheckoutPageProps> = ({
             onClick={() => selectPaymentMethod("room-charge")}
             className={
               paymentMethod === "room-charge"
-                ? "bg-sheraton-gold text-sheraton-navy"
+                ? "bg-sheraton-gold text-sheraton-gold-foreground"
                 : ""
             }
           >
@@ -794,7 +794,7 @@ const CheckoutPage: React.FC<CheckoutPageProps> = ({
             variant={paymentMethod === "mobile-money" ? "default" : "outline"}
             disabled={Boolean(resumableOrder)}
             onClick={() => selectPaymentMethod("mobile-money")}
-            className={paymentMethod === "mobile-money" ? "bg-sheraton-gold text-sheraton-navy" : ""}
+            className={paymentMethod === "mobile-money" ? "bg-sheraton-gold text-sheraton-gold-foreground" : ""}
           >
             <Smartphone className="h-4 w-4 mr-2" /> Mobile Money
           </Button>
@@ -804,7 +804,7 @@ const CheckoutPage: React.FC<CheckoutPageProps> = ({
             onClick={() => selectPaymentMethod("cash")}
             className={
               paymentMethod === "cash"
-                ? "bg-sheraton-gold text-sheraton-navy"
+                ? "bg-sheraton-gold text-sheraton-gold-foreground"
                 : ""
             }
           >
@@ -816,8 +816,8 @@ const CheckoutPage: React.FC<CheckoutPageProps> = ({
 
       {paymentMethod === "card" && (
         <div className="rounded-lg bg-gray-50 p-4">
-          <div className="flex items-center gap-2 text-sm font-medium text-sheraton-navy">
-            <Shield className="h-4 w-4 text-sheraton-gold" />
+          <div className="flex items-center gap-2 text-sm font-medium text-sheraton-navy-text">
+            <Shield className="h-4 w-4 text-sheraton-gold-text" />
             Secure card checkout
           </div>
           <p className="mt-2 text-sm text-gray-600">
@@ -915,7 +915,7 @@ const CheckoutPage: React.FC<CheckoutPageProps> = ({
         <Button
           onClick={handlePlaceOrder}
           disabled={isProcessing}
-          className="flex-1 bg-sheraton-gold hover:bg-sheraton-gold/90 text-sheraton-navy"
+          className="flex-1 bg-sheraton-gold hover:bg-sheraton-gold/90 text-sheraton-gold-foreground"
         >
           {isProcessing ? (
             "Processing..."
@@ -937,7 +937,7 @@ const CheckoutPage: React.FC<CheckoutPageProps> = ({
       </div>
 
       <div>
-        <h3 className="text-2xl font-semibold text-sheraton-navy mb-2">
+        <h3 className="text-2xl font-semibold text-sheraton-navy-text mb-2">
           Order Confirmed!
         </h3>
         <p className="text-gray-600">
@@ -948,7 +948,7 @@ const CheckoutPage: React.FC<CheckoutPageProps> = ({
       <div className="bg-sheraton-cream rounded-lg p-4">
         <div className="text-center mb-4">
           <div className="text-sm text-gray-600">Order Number</div>
-          <div className="text-2xl font-bold text-sheraton-navy">
+          <div className="text-2xl font-bold text-sheraton-navy-text">
             {orderNumber}
           </div>
         </div>
@@ -991,7 +991,7 @@ const CheckoutPage: React.FC<CheckoutPageProps> = ({
         </Button>
         <Button
           onClick={handleBack}
-          className="flex-1 bg-sheraton-gold hover:bg-sheraton-gold/90 text-sheraton-navy"
+          className="flex-1 bg-sheraton-gold hover:bg-sheraton-gold/90 text-sheraton-gold-foreground"
         >
           Done
         </Button>
@@ -1006,7 +1006,7 @@ const CheckoutPage: React.FC<CheckoutPageProps> = ({
           <header className="mb-6 flex items-start justify-between gap-4 border-b pb-6">
             <div>
               <h1 id="checkout-title" className="flex items-center space-x-2 text-lg font-semibold">
-                <Crown className="h-5 w-5 text-sheraton-gold" />
+                <Crown className="h-5 w-5 text-sheraton-gold-text" />
                 <span>Complete Your Order</span>
               </h1>
               <p className="mt-1 text-sm text-muted-foreground">
@@ -1048,7 +1048,7 @@ const CheckoutPage: React.FC<CheckoutPageProps> = ({
                     isCompleted
                       ? "bg-green-500 text-white"
                       : isActive
-                        ? "bg-sheraton-gold text-sheraton-navy"
+                        ? "bg-sheraton-gold text-sheraton-gold-foreground"
                         : "bg-gray-200 text-gray-500"
                   }`}
                 >
@@ -1056,7 +1056,7 @@ const CheckoutPage: React.FC<CheckoutPageProps> = ({
                 </div>
                 <span
                   className={`ml-2 text-sm ${
-                    isActive ? "font-medium text-sheraton-navy" : "text-gray-500"
+                    isActive ? "font-medium text-sheraton-navy-text" : "text-gray-500"
                   }`}
                 >
                   {stepItem.label}

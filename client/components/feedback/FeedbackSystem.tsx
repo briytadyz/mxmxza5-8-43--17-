@@ -106,7 +106,7 @@ const FeedbackSystem: React.FC<FeedbackProps> = ({
         {/* Header */}
         <div className="flex items-center justify-between p-6 border-b">
           <div>
-            <h3 className="text-lg font-semibold text-sheraton-navy">
+            <h3 className="text-lg font-semibold text-sheraton-navy-text">
               Share Your Feedback
             </h3>
             <p className="text-sm text-gray-600">{section}</p>
@@ -126,7 +126,7 @@ const FeedbackSystem: React.FC<FeedbackProps> = ({
           {step === "rating" && (
             <div className="text-center">
               <div className="mb-6">
-                <h4 className="text-lg font-medium text-sheraton-navy mb-2">
+                <h4 className="text-lg font-medium text-sheraton-navy-text mb-2">
                   How was your experience?
                 </h4>
                 <p className="text-sm text-gray-600">
@@ -157,7 +157,7 @@ const FeedbackSystem: React.FC<FeedbackProps> = ({
 
               {/* Rating Text */}
               {(rating > 0 || hoveredRating > 0) && (
-                <p className="text-lg font-medium text-sheraton-navy mb-6">
+                <p className="text-lg font-medium text-sheraton-navy-text mb-6">
                   {getRatingText(hoveredRating || rating)}
                 </p>
               )}
@@ -165,7 +165,7 @@ const FeedbackSystem: React.FC<FeedbackProps> = ({
               <Button
                 onClick={handleRatingSubmit}
                 disabled={rating === 0}
-                className="w-full bg-sheraton-gold hover:bg-sheraton-gold/90 text-sheraton-navy"
+                className="w-full bg-sheraton-gold hover:bg-sheraton-gold/90 text-sheraton-gold-foreground"
               >
                 Continue
               </Button>
@@ -192,7 +192,7 @@ const FeedbackSystem: React.FC<FeedbackProps> = ({
                     {getRatingText(rating)}
                   </span>
                 </div>
-                <h4 className="font-medium text-sheraton-navy mb-2">
+                <h4 className="font-medium text-sheraton-navy-text mb-2">
                   {getFeedbackPrompt()}
                 </h4>
               </div>
@@ -250,7 +250,7 @@ const FeedbackSystem: React.FC<FeedbackProps> = ({
                 </Button>
                 <Button
                   onClick={handleFeedbackSubmit}
-                  className="flex-1 bg-sheraton-gold hover:bg-sheraton-gold/90 text-sheraton-navy"
+                  className="flex-1 bg-sheraton-gold hover:bg-sheraton-gold/90 text-sheraton-gold-foreground"
                 >
                   <Send className="h-4 w-4 mr-2" />
                   Submit
@@ -264,7 +264,7 @@ const FeedbackSystem: React.FC<FeedbackProps> = ({
               <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
                 <CheckCircle className="h-8 w-8 text-green-600" />
               </div>
-              <h4 className="text-lg font-semibold text-sheraton-navy mb-2">
+              <h4 className="text-lg font-semibold text-sheraton-navy-text mb-2">
                 Thank You!
               </h4>
               <p className="text-gray-600 mb-6">
@@ -276,7 +276,7 @@ const FeedbackSystem: React.FC<FeedbackProps> = ({
                 <div className="bg-sheraton-cream rounded-lg p-4 mb-6">
                   <div className="flex items-center justify-center space-x-2 mb-2">
                     <Heart className="h-5 w-5 text-red-500 fill-current" />
-                    <span className="font-medium text-sheraton-navy">
+                    <span className="font-medium text-sheraton-navy-text">
                       Love Sheraton Special?
                     </span>
                   </div>
@@ -286,7 +286,7 @@ const FeedbackSystem: React.FC<FeedbackProps> = ({
                   <Button
                     variant="outline"
                     size="sm"
-                    className="border-sheraton-gold text-sheraton-navy hover:bg-sheraton-gold/10"
+                    className="border-sheraton-gold text-sheraton-navy-text hover:bg-sheraton-gold/10"
                   >
                     Write a Review
                   </Button>
@@ -304,7 +304,7 @@ const FeedbackSystem: React.FC<FeedbackProps> = ({
                 {onClose && (
                   <Button
                     onClick={onClose}
-                    className="flex-1 bg-sheraton-gold hover:bg-sheraton-gold/90 text-sheraton-navy"
+                    className="flex-1 bg-sheraton-gold hover:bg-sheraton-gold/90 text-sheraton-gold-foreground"
                   >
                     Close
                   </Button>

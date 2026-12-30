@@ -259,7 +259,7 @@ const TravelCheckoutModal: React.FC<TravelCheckoutModalProps> = ({
             <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
               <CheckCircle className="h-8 w-8 text-green-600" />
             </div>
-            <h2 className="text-2xl font-bold text-sheraton-navy mb-2">Experiences Booked!</h2>
+            <h2 className="text-2xl font-bold text-sheraton-navy-text mb-2">Experiences Booked!</h2>
             <p className="text-gray-600 mb-6">
               Your travel experiences have been confirmed successfully.
             </p>
@@ -267,22 +267,22 @@ const TravelCheckoutModal: React.FC<TravelCheckoutModalProps> = ({
             <div className="bg-sheraton-cream rounded-lg p-4 mb-6">
               <div className="flex justify-between items-center mb-2">
                 <span className="text-sm text-gray-600">Booking Reference</span>
-                <span className="font-semibold text-sheraton-navy">{bookingReference}</span>
+                <span className="font-semibold text-sheraton-navy-text">{bookingReference}</span>
               </div>
               <div className="flex justify-between items-center mb-2">
                 <span className="text-sm text-gray-600">Total Amount</span>
-                <span className="font-semibold text-sheraton-navy">${total.toFixed(2)}</span>
+                <span className="font-semibold text-sheraton-navy-text">${total.toFixed(2)}</span>
               </div>
               <div className="flex justify-between items-center">
                 <span className="text-sm text-gray-600">Experiences</span>
-                <span className="font-semibold text-sheraton-navy">{cartItems.length}</span>
+                <span className="font-semibold text-sheraton-navy-text">{cartItems.length}</span>
               </div>
             </div>
 
             <div className="space-y-3">
               <Button 
                 onClick={handleClose} 
-                className="w-full bg-sheraton-gold hover:bg-sheraton-gold/90 text-sheraton-navy"
+                className="w-full bg-sheraton-gold hover:bg-sheraton-gold/90 text-sheraton-gold-foreground"
               >
                 <Camera className="h-4 w-4 mr-2" />
                 View My Bookings
@@ -306,7 +306,7 @@ const TravelCheckoutModal: React.FC<TravelCheckoutModalProps> = ({
     <Dialog open={isOpen} onOpenChange={handleClose}>
       <DialogContent className="max-w-5xl max-h-[90vh] overflow-y-auto">
         <DialogHeader>
-          <DialogTitle className="text-2xl font-bold text-sheraton-navy">
+          <DialogTitle className="text-2xl font-bold text-sheraton-navy-text">
             {step === "experiences" && "Your Experiences"}
             {step === "travelers" && "Traveler Information"}
             {step === "payment" && "Payment & Preferences"}
@@ -315,10 +315,10 @@ const TravelCheckoutModal: React.FC<TravelCheckoutModalProps> = ({
           <div className="mt-4">
             <Progress value={getStepProgress()} className="h-2" />
             <div className="flex justify-between mt-2 text-sm text-gray-600">
-              <span className={step === "experiences" ? "text-sheraton-navy font-medium" : ""}>Experiences</span>
-              <span className={step === "travelers" ? "text-sheraton-navy font-medium" : ""}>Travelers</span>
-              <span className={step === "payment" ? "text-sheraton-navy font-medium" : ""}>Payment</span>
-              <span className={step === "confirmation" ? "text-sheraton-navy font-medium" : ""}>Confirm</span>
+              <span className={step === "experiences" ? "text-sheraton-navy-text font-medium" : ""}>Experiences</span>
+              <span className={step === "travelers" ? "text-sheraton-navy-text font-medium" : ""}>Travelers</span>
+              <span className={step === "payment" ? "text-sheraton-navy-text font-medium" : ""}>Payment</span>
+              <span className={step === "confirmation" ? "text-sheraton-navy-text font-medium" : ""}>Confirm</span>
             </div>
           </div>
         </DialogHeader>
@@ -329,7 +329,7 @@ const TravelCheckoutModal: React.FC<TravelCheckoutModalProps> = ({
             {step === "experiences" && (
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
-                  <h3 className="text-lg font-semibold text-sheraton-navy">Selected Experiences</h3>
+                  <h3 className="text-lg font-semibold text-sheraton-navy-text">Selected Experiences</h3>
                   <Badge variant="secondary">{cartItems.length} experiences</Badge>
                 </div>
                 
@@ -349,7 +349,7 @@ const TravelCheckoutModal: React.FC<TravelCheckoutModalProps> = ({
                           <div className="flex-1">
                             <div className="flex items-start justify-between">
                               <div>
-                                <h4 className="font-semibold text-sheraton-navy text-lg">{item?.title}</h4>
+                                <h4 className="font-semibold text-sheraton-navy-text text-lg">{item?.title}</h4>
                                 <p className="text-sm text-gray-600 mb-2">{item?.description}</p>
                                 <div className="grid grid-cols-2 gap-4 text-sm text-gray-600 mb-3">
                                   <div className="flex items-center">
@@ -432,7 +432,7 @@ const TravelCheckoutModal: React.FC<TravelCheckoutModalProps> = ({
                                   <span className="text-sm text-gray-500 line-through">
                                     ${((item?.originalPrice || 0) * (item?.quantity || 0)).toFixed(2)}
                                   </span>
-                                  <span className="text-lg font-semibold text-sheraton-navy">
+                                  <span className="text-lg font-semibold text-sheraton-navy-text">
                                     ${((item?.price || 0) * (item?.quantity || 0)).toFixed(2)}
                                   </span>
                                 </div>
@@ -450,7 +450,7 @@ const TravelCheckoutModal: React.FC<TravelCheckoutModalProps> = ({
             {step === "travelers" && (
               <div className="space-y-6">
                 <div>
-                  <h3 className="text-lg font-semibold text-sheraton-navy mb-4">Lead Traveler Information</h3>
+                  <h3 className="text-lg font-semibold text-sheraton-navy-text mb-4">Lead Traveler Information</h3>
                   <div className="grid grid-cols-2 gap-4">
                     <div>
                       <label className="block text-sm font-medium text-gray-700 mb-1">
@@ -537,7 +537,7 @@ const TravelCheckoutModal: React.FC<TravelCheckoutModalProps> = ({
                 <Separator />
 
                 <div>
-                  <h3 className="text-lg font-semibold text-sheraton-navy mb-4">Emergency Contact</h3>
+                  <h3 className="text-lg font-semibold text-sheraton-navy-text mb-4">Emergency Contact</h3>
                   <div className="grid grid-cols-2 gap-4">
                     <div>
                       <label className="block text-sm font-medium text-gray-700 mb-1">
@@ -571,7 +571,7 @@ const TravelCheckoutModal: React.FC<TravelCheckoutModalProps> = ({
                 <Separator />
 
                 <div>
-                  <h3 className="text-lg font-semibold text-sheraton-navy mb-4">Special Requirements</h3>
+                  <h3 className="text-lg font-semibold text-sheraton-navy-text mb-4">Special Requirements</h3>
                   <div className="space-y-4">
                     <div>
                       <label className="block text-sm font-medium text-gray-700 mb-1">
@@ -612,7 +612,7 @@ const TravelCheckoutModal: React.FC<TravelCheckoutModalProps> = ({
             {step === "payment" && (
               <div className="space-y-6">
                 <div>
-                  <h3 className="text-lg font-semibold text-sheraton-navy mb-4">Payment Method</h3>
+                  <h3 className="text-lg font-semibold text-sheraton-navy-text mb-4">Payment Method</h3>
                   <div className="grid grid-cols-2 gap-3 mb-6">
                     {[
                       { id: "card", name: "Credit/Debit Card", icon: CreditCard },
@@ -635,8 +635,8 @@ const TravelCheckoutModal: React.FC<TravelCheckoutModalProps> = ({
                               ? "border-sheraton-gold bg-sheraton-gold" 
                               : "border-gray-300"
                           }`} />
-                          <method.icon className="h-5 w-5 text-sheraton-navy" />
-                          <span className="font-medium text-sheraton-navy">{method.name}</span>
+                          <method.icon className="h-5 w-5 text-sheraton-navy-text" />
+                          <span className="font-medium text-sheraton-navy-text">{method.name}</span>
                         </div>
                       </div>
                     ))}
@@ -691,7 +691,7 @@ const TravelCheckoutModal: React.FC<TravelCheckoutModalProps> = ({
                 <Separator />
 
                 <div>
-                  <h3 className="text-lg font-semibold text-sheraton-navy mb-4">Add-On Services</h3>
+                  <h3 className="text-lg font-semibold text-sheraton-navy-text mb-4">Add-On Services</h3>
                   <div className="space-y-4">
                     <div className="flex items-center justify-between p-4 border rounded-lg">
                       <div className="flex items-center space-x-3">
@@ -700,7 +700,7 @@ const TravelCheckoutModal: React.FC<TravelCheckoutModalProps> = ({
                           onCheckedChange={(checked) => setPreferences({...preferences, pickup: checked})}
                         />
                         <div>
-                          <p className="font-medium text-sheraton-navy">Hotel Pickup Service</p>
+                          <p className="font-medium text-sheraton-navy-text">Hotel Pickup Service</p>
                           <p className="text-sm text-gray-600">Complimentary pickup from your hotel</p>
                         </div>
                       </div>
@@ -714,11 +714,11 @@ const TravelCheckoutModal: React.FC<TravelCheckoutModalProps> = ({
                           onCheckedChange={(checked) => setPreferences({...preferences, insurance: checked})}
                         />
                         <div>
-                          <p className="font-medium text-sheraton-navy">Travel Insurance</p>
+                          <p className="font-medium text-sheraton-navy-text">Travel Insurance</p>
                           <p className="text-sm text-gray-600">Comprehensive coverage for your experiences</p>
                         </div>
                       </div>
-                      <span className="font-medium text-sheraton-navy">
+                      <span className="font-medium text-sheraton-navy-text">
                         +${(subtotal * 0.08).toFixed(2)}
                       </span>
                     </div>
@@ -730,11 +730,11 @@ const TravelCheckoutModal: React.FC<TravelCheckoutModalProps> = ({
                           onCheckedChange={(checked) => setPreferences({...preferences, photoPackage: checked})}
                         />
                         <div>
-                          <p className="font-medium text-sheraton-navy">Professional Photo Package</p>
+                          <p className="font-medium text-sheraton-navy-text">Professional Photo Package</p>
                           <p className="text-sm text-gray-600">High-quality photos of your experiences</p>
                         </div>
                       </div>
-                      <span className="font-medium text-sheraton-navy">+$75</span>
+                      <span className="font-medium text-sheraton-navy-text">+$75</span>
                     </div>
                   </div>
                 </div>
@@ -742,7 +742,7 @@ const TravelCheckoutModal: React.FC<TravelCheckoutModalProps> = ({
                 <Separator />
 
                 <div>
-                  <h3 className="text-lg font-semibold text-sheraton-navy mb-4">Loyalty Points</h3>
+                  <h3 className="text-lg font-semibold text-sheraton-navy-text mb-4">Loyalty Points</h3>
                   <div className="bg-sheraton-cream rounded-lg p-4">
                     <p className="text-sm text-gray-600">
                       Hotel rewards belong to individual properties and are not available in this travel checkout.
@@ -755,7 +755,7 @@ const TravelCheckoutModal: React.FC<TravelCheckoutModalProps> = ({
             {step === "confirmation" && (
               <div className="space-y-6">
                 <div>
-                  <h3 className="text-lg font-semibold text-sheraton-navy mb-4">Booking Summary</h3>
+                  <h3 className="text-lg font-semibold text-sheraton-navy-text mb-4">Booking Summary</h3>
                   <div className="space-y-3">
                     {cartItems.map((item) => (
                       <div key={item?.id} className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
@@ -764,13 +764,13 @@ const TravelCheckoutModal: React.FC<TravelCheckoutModalProps> = ({
                             {item?.image}
                           </div>
                           <div>
-                            <p className="font-medium text-sheraton-navy">{item?.title}</p>
+                            <p className="font-medium text-sheraton-navy-text">{item?.title}</p>
                             <p className="text-sm text-gray-600">
                               {selectedDate[item?.id || ""]} • {item?.quantity} participants
                             </p>
                           </div>
                         </div>
-                        <span className="font-semibold text-sheraton-navy">
+                        <span className="font-semibold text-sheraton-navy-text">
                           ${((item?.price || 0) * (item?.quantity || 0)).toFixed(2)}
                         </span>
                       </div>
@@ -781,10 +781,10 @@ const TravelCheckoutModal: React.FC<TravelCheckoutModalProps> = ({
                 <Separator />
 
                 <div>
-                  <h3 className="text-lg font-semibold text-sheraton-navy mb-4">Lead Traveler</h3>
+                  <h3 className="text-lg font-semibold text-sheraton-navy-text mb-4">Lead Traveler</h3>
                   <div className="bg-gray-50 rounded-lg p-4">
                     <div className="mb-2">
-                      <span className="font-medium text-sheraton-navy">
+                      <span className="font-medium text-sheraton-navy-text">
                         {travelersInfo.leadTraveler.firstName} {travelersInfo.leadTraveler.lastName}
                       </span>
                     </div>
@@ -801,11 +801,11 @@ const TravelCheckoutModal: React.FC<TravelCheckoutModalProps> = ({
                 <Separator />
 
                 <div>
-                  <h3 className="text-lg font-semibold text-sheraton-navy mb-4">Payment Method</h3>
+                  <h3 className="text-lg font-semibold text-sheraton-navy-text mb-4">Payment Method</h3>
                   <div className="bg-gray-50 rounded-lg p-4">
                     <div className="flex items-center space-x-2">
-                      <CreditCard className="h-5 w-5 text-sheraton-navy" />
-                      <span className="font-medium text-sheraton-navy">
+                      <CreditCard className="h-5 w-5 text-sheraton-navy-text" />
+                      <span className="font-medium text-sheraton-navy-text">
                         {paymentMethod === "card" && `**** **** **** ${paymentDetails.cardNumber.slice(-4)}`}
                         {paymentMethod === "room-charge" && "Room Charge"}
                         {paymentMethod === "paypal" && "PayPal"}
@@ -821,7 +821,7 @@ const TravelCheckoutModal: React.FC<TravelCheckoutModalProps> = ({
           {/* Order Summary Sidebar */}
           <div className="lg:col-span-1">
             <div className="bg-gray-50 rounded-lg p-6 sticky top-6">
-              <h3 className="text-lg font-semibold text-sheraton-navy mb-4">Booking Summary</h3>
+              <h3 className="text-lg font-semibold text-sheraton-navy-text mb-4">Booking Summary</h3>
               
               <div className="space-y-3 mb-4">
                 <div className="flex justify-between">
@@ -841,7 +841,7 @@ const TravelCheckoutModal: React.FC<TravelCheckoutModalProps> = ({
                   </div>
                 )}
                 <Separator />
-                <div className="flex justify-between text-lg font-semibold text-sheraton-navy">
+                <div className="flex justify-between text-lg font-semibold text-sheraton-navy-text">
                   <span>Total</span>
                   <span>${total.toFixed(2)}</span>
                 </div>
@@ -858,7 +858,7 @@ const TravelCheckoutModal: React.FC<TravelCheckoutModalProps> = ({
                   <Button 
                     onClick={handleNext} 
                     disabled={!validateStep()}
-                    className="flex-1 bg-sheraton-gold hover:bg-sheraton-gold/90 text-sheraton-navy"
+                    className="flex-1 bg-sheraton-gold hover:bg-sheraton-gold/90 text-sheraton-gold-foreground"
                   >
                     Continue
                     <ArrowRight className="h-4 w-4 ml-2" />
@@ -867,7 +867,7 @@ const TravelCheckoutModal: React.FC<TravelCheckoutModalProps> = ({
                   <Button 
                     onClick={handleBookExperiences}
                     disabled={isProcessing}
-                    className="flex-1 bg-sheraton-gold hover:bg-sheraton-gold/90 text-sheraton-navy"
+                    className="flex-1 bg-sheraton-gold hover:bg-sheraton-gold/90 text-sheraton-gold-foreground"
                   >
                     {isProcessing ? "Processing..." : "Book Experiences"}
                   </Button>

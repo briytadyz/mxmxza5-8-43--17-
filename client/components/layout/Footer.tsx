@@ -68,7 +68,7 @@ export function CompactFooter({ audience }: { audience: LegalAudience }) {
   ];
 
   return (
-    <footer className="bg-sheraton-navy text-white">
+    <footer className="bg-sheraton-navy text-sheraton-navy-foreground">
       <div className="container space-y-4 py-6">
         <nav aria-label={isGuest ? "Guest links" : "Staff support links"} className="flex w-full flex-wrap items-center justify-end gap-x-8 gap-y-2 text-sm md:pr-4">
           {links.map(({ label, to, icon: Icon }) => (
@@ -81,9 +81,9 @@ export function CompactFooter({ audience }: { audience: LegalAudience }) {
         <div className="flex flex-col items-center gap-2 border-t border-white/15 pt-3 text-center text-xs text-gray-300 sm:flex-row sm:justify-between">
           <span>© {new Date().getFullYear()} {tenant?.name || "Hotel"}. All rights reserved.</span>
           <nav aria-label="Legal links" className="flex justify-center gap-4">
-            <LegalLink to={privacyPath} className="hover:text-white">Privacy</LegalLink>
-            <LegalLink to={termsPath} className="hover:text-white">Terms</LegalLink>
-            {isGuest && <LegalLink to="/refunds" className="hover:text-white">Refunds</LegalLink>}
+            <LegalLink to={privacyPath} className="hover:text-sheraton-navy-foreground">Privacy</LegalLink>
+            <LegalLink to={termsPath} className="hover:text-sheraton-navy-foreground">Terms</LegalLink>
+            {isGuest && <LegalLink to="/refunds" className="hover:text-sheraton-navy-foreground">Refunds</LegalLink>}
           </nav>
         </div>
       </div>
@@ -96,7 +96,7 @@ const Footer = () => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-sheraton-navy text-white">
+    <footer className="bg-sheraton-navy text-sheraton-navy-foreground">
       <div className="container py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           {/* Brand Section */}
@@ -119,28 +119,28 @@ const Footer = () => {
               <Button
                 variant="ghost"
                 size="sm"
-                className="text-white hover:text-sheraton-gold"
+                className="text-sheraton-navy-foreground hover:text-sheraton-gold"
               >
                 <Facebook className="h-4 w-4" />
               </Button>
               <Button
                 variant="ghost"
                 size="sm"
-                className="text-white hover:text-sheraton-gold"
+                className="text-sheraton-navy-foreground hover:text-sheraton-gold"
               >
                 <Instagram className="h-4 w-4" />
               </Button>
               <Button
                 variant="ghost"
                 size="sm"
-                className="text-white hover:text-sheraton-gold"
+                className="text-sheraton-navy-foreground hover:text-sheraton-gold"
               >
                 <Twitter className="h-4 w-4" />
               </Button>
               <Button
                 variant="ghost"
                 size="sm"
-                className="text-white hover:text-sheraton-gold"
+                className="text-sheraton-navy-foreground hover:text-sheraton-gold"
               >
                 <Youtube className="h-4 w-4" />
               </Button>
@@ -259,7 +259,7 @@ const Footer = () => {
                 <Input
                   type="email"
                   placeholder="Your email"
-                  className="bg-white/10 border-white/20 text-white placeholder:text-gray-400"
+                  className="bg-white/10 border-white/20 text-sheraton-navy-foreground placeholder:text-gray-400"
                 />
                 <Button className="sheraton-gradient">Subscribe</Button>
               </div>

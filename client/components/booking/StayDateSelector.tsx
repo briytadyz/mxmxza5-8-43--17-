@@ -62,7 +62,7 @@ const StayDateSelector = memo(function StayDateSelector({
     <Dialog open={open} onOpenChange={setOpen}>
       <Card className="border-border/70 shadow-sm">
         <CardHeader className="pb-3">
-          <CardTitle className="flex items-center gap-2"><CalendarDays className="h-5 w-5 text-sheraton-gold" />When would you like to stay?</CardTitle>
+          <CardTitle className="flex items-center gap-2"><CalendarDays className="h-5 w-5 text-sheraton-gold-text" />When would you like to stay?</CardTitle>
           <p className="text-sm text-muted-foreground">Choose your dates, guests, and rooms to see what’s available.</p>
         </CardHeader>
         <CardContent className="grid grid-cols-2 gap-3 pt-0 lg:grid-cols-4">
@@ -70,7 +70,7 @@ const StayDateSelector = memo(function StayDateSelector({
             <Label>Check-in</Label>
             <DialogTrigger asChild>
               <Button type="button" id="booking-check-in" variant="outline" aria-label={`Choose check-in date${checkIn ? `, ${format(checkIn, "PPP")}` : ""}`} onClick={() => setStep("check-in")} className="h-12 w-full justify-start gap-2 rounded-lg px-3 text-left font-normal hover:border-sheraton-gold/50 hover:bg-sheraton-gold/5">
-                <CalendarDays className="h-4 w-4 shrink-0 text-sheraton-gold" />
+                <CalendarDays className="h-4 w-4 shrink-0 text-sheraton-gold-text" />
                 <span className="truncate text-sm font-medium text-foreground">{checkIn ? format(checkIn, "MMM d") : "Select date"}</span>
               </Button>
             </DialogTrigger>
@@ -79,7 +79,7 @@ const StayDateSelector = memo(function StayDateSelector({
             <Label>Check-out</Label>
             <DialogTrigger asChild>
               <Button type="button" id="booking-check-out" variant="outline" aria-label={`Choose check-out date${checkOut ? `, ${format(checkOut, "PPP")}` : ""}`} onClick={() => setStep(checkIn ? "check-out" : "check-in")} className="h-12 w-full justify-start gap-2 rounded-lg px-3 text-left font-normal hover:border-sheraton-gold/50 hover:bg-sheraton-gold/5">
-                <CalendarDays className="h-4 w-4 shrink-0 text-sheraton-gold" />
+                <CalendarDays className="h-4 w-4 shrink-0 text-sheraton-gold-text" />
                 <span className="truncate text-sm font-medium text-foreground">{checkOut ? format(checkOut, "MMM d") : "Select date"}</span>
               </Button>
             </DialogTrigger>
@@ -87,14 +87,14 @@ const StayDateSelector = memo(function StayDateSelector({
           <div className="space-y-1.5">
             <Label htmlFor="booking-guests">Guests</Label>
             <Select value={guests} onValueChange={onGuestsChange}>
-              <SelectTrigger id="booking-guests" className="h-12 rounded-lg px-3"><span className="flex items-center gap-2"><Users className="h-4 w-4 text-sheraton-gold" /><SelectValue /></span></SelectTrigger>
+              <SelectTrigger id="booking-guests" className="h-12 rounded-lg px-3"><span className="flex items-center gap-2"><Users className="h-4 w-4 text-sheraton-gold-text" /><SelectValue /></span></SelectTrigger>
               <SelectContent className="duration-100">{Array.from({ length: 20 }, (_, index) => String(index + 1)).map((count) => <SelectItem key={count} value={count}>{count} {count === "1" ? "guest" : "guests"}</SelectItem>)}</SelectContent>
             </Select>
           </div>
           <div className="space-y-1.5">
             <Label htmlFor="booking-rooms">Rooms</Label>
             <Select value={roomCount} onValueChange={onRoomCountChange}>
-              <SelectTrigger id="booking-rooms" className="h-12 rounded-lg px-3"><span className="flex items-center gap-2"><Bed className="h-4 w-4 text-sheraton-gold" /><SelectValue /></span></SelectTrigger>
+              <SelectTrigger id="booking-rooms" className="h-12 rounded-lg px-3"><span className="flex items-center gap-2"><Bed className="h-4 w-4 text-sheraton-gold-text" /><SelectValue /></span></SelectTrigger>
               <SelectContent className="duration-100">{Array.from({ length: 10 }, (_, index) => String(index + 1)).map((count) => <SelectItem key={count} value={count}>{count} {count === "1" ? "room" : "rooms"}</SelectItem>)}</SelectContent>
             </Select>
           </div>
@@ -106,10 +106,10 @@ const StayDateSelector = memo(function StayDateSelector({
           <DialogDescription>{step === "check-in" ? "Start by choosing the day you’ll arrive." : "Now choose the day you’ll check out."}</DialogDescription>
         </DialogHeader>
         <div className="grid grid-cols-2 gap-2 rounded-xl bg-muted/60 p-1">
-          <Button type="button" variant={step === "check-in" ? "default" : "ghost"} onClick={() => setStep("check-in")} className={cn("h-auto min-h-14 flex-col items-start rounded-lg px-3 py-2 text-left", step === "check-in" && "bg-sheraton-navy text-white hover:bg-sheraton-navy")}>
+          <Button type="button" variant={step === "check-in" ? "default" : "ghost"} onClick={() => setStep("check-in")} className={cn("h-auto min-h-14 flex-col items-start rounded-lg px-3 py-2 text-left", step === "check-in" && "bg-sheraton-navy text-sheraton-navy-foreground hover:bg-sheraton-navy")}>
             <span className="text-xs opacity-75">Check-in</span><span className="text-sm font-semibold">{checkIn ? format(checkIn, "EEE, MMM d") : "Select date"}</span>
           </Button>
-          <Button type="button" variant={step === "check-out" ? "default" : "ghost"} onClick={() => setStep("check-out")} className={cn("h-auto min-h-14 flex-col items-start rounded-lg px-3 py-2 text-left", step === "check-out" && "bg-sheraton-navy text-white hover:bg-sheraton-navy")}>
+          <Button type="button" variant={step === "check-out" ? "default" : "ghost"} onClick={() => setStep("check-out")} className={cn("h-auto min-h-14 flex-col items-start rounded-lg px-3 py-2 text-left", step === "check-out" && "bg-sheraton-navy text-sheraton-navy-foreground hover:bg-sheraton-navy")}>
             <span className="text-xs opacity-75">Check-out</span><span className="text-sm font-semibold">{checkOut ? format(checkOut, "EEE, MMM d") : "Select date"}</span>
           </Button>
         </div>

@@ -38,7 +38,7 @@ export const BillingTab = ({ userRole, userData }: BillingTabProps) => {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <CreditCard className="h-5 w-5 text-sheraton-gold" />
+            <CreditCard className="h-5 w-5 text-sheraton-gold-text" />
             Subscription Management
           </CardTitle>
         </CardHeader>
@@ -52,7 +52,7 @@ export const BillingTab = ({ userRole, userData }: BillingTabProps) => {
               <CardContent className="space-y-4">
                 <div className="flex items-center justify-between">
                   <span className="text-sm font-medium">Plan Type</span>
-                  <Badge className="bg-sheraton-gold text-black">
+                  <Badge className="bg-sheraton-gold text-sheraton-gold-foreground">
                     {userRole === 'manager' ? 'Professional' : 'Worker'}
                   </Badge>
                 </div>
@@ -134,7 +134,7 @@ export const BillingTab = ({ userRole, userData }: BillingTabProps) => {
                         <span className="text-sm text-muted-foreground">
                           This Month
                         </span>
-                        <span className="text-lg font-bold text-sheraton-gold">
+                        <span className="text-lg font-bold text-sheraton-gold-text">
                           $2,450.00
                         </span>
                       </div>
@@ -164,7 +164,7 @@ export const BillingTab = ({ userRole, userData }: BillingTabProps) => {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <Wallet className="h-5 w-5 text-sheraton-gold" />
+            <Wallet className="h-5 w-5 text-sheraton-gold-text" />
             Payment Methods
           </CardTitle>
         </CardHeader>
@@ -195,7 +195,7 @@ export const BillingTab = ({ userRole, userData }: BillingTabProps) => {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <Wallet className="h-5 w-5 text-sheraton-gold" />
+            <Wallet className="h-5 w-5 text-sheraton-gold-text" />
             Payout Methods
           </CardTitle>
         </CardHeader>
@@ -226,7 +226,7 @@ export const BillingTab = ({ userRole, userData }: BillingTabProps) => {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <History className="h-5 w-5 text-sheraton-gold" />
+            <History className="h-5 w-5 text-sheraton-gold-text" />
             {userRole === 'manager' ? 'Billing History' : 'Transaction History'}
           </CardTitle>
         </CardHeader>
@@ -288,7 +288,7 @@ export const BillingTab = ({ userRole, userData }: BillingTabProps) => {
                   >
                     <div className="flex items-center gap-3">
                       <div className="p-2 bg-sheraton-gold/10 rounded">
-                        <DollarSign className="h-4 w-4 text-sheraton-gold" />
+                        <DollarSign className="h-4 w-4 text-sheraton-gold-text" />
                       </div>
                       <div>
                         <p className="text-sm font-medium">{transaction.date}</p>
@@ -298,7 +298,7 @@ export const BillingTab = ({ userRole, userData }: BillingTabProps) => {
                       </div>
                     </div>
                     <div className="flex items-center gap-4">
-                      <span className="font-semibold text-sheraton-gold">
+                      <span className="font-semibold text-sheraton-gold-text">
                         +{transaction.amount}
                       </span>
                       <Badge

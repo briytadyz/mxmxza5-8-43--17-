@@ -546,7 +546,7 @@ const MenuManagementPage = () => {
               <ArrowLeft className="h-4 w-4" /> Back to Staff Portal
             </button>
             <div className="flex items-center gap-3">
-              <ChefHat className="h-8 w-8 text-sheraton-gold" />
+              <ChefHat className="h-8 w-8 text-sheraton-gold-text" />
               <div>
                 <h1 className="text-3xl font-bold">Digital Menu Management</h1>
                 <p className="text-muted-foreground">Create, update, and publish dishes shown to guests.</p>

@@ -57,7 +57,7 @@ const OpenComplaintsSection: React.FC<OpenComplaintsSectionProps> = ({
               }`}
             >
               <div className="flex items-start justify-between mb-2">
-                <h4 className="font-semibold text-sheraton-navy">
+                <h4 className="font-semibold text-sheraton-navy-text">
                   {complaint.complaint_type}
                 </h4>
                 <Badge

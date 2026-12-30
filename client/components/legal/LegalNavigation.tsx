@@ -1,4 +1,4 @@
-import { forwardRef } from "react";
+import { createContext, forwardRef, useContext } from "react";
 import { Link, useLocation, useNavigate, type Location, type LinkProps } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
 import { Button } from "../ui/button";
@@ -14,6 +14,10 @@ export const getLegalOverlayBackground = (location: Location): Location | null =
   const background = (location.state as { background?: Location } | null)?.background;
   return background && isLegalPath(location.pathname) ? background : null;
 };
+
+export const LegalOverlayContext = createContext(false);
+
+export const useIsLegalOverlayOpen = () => useContext(LegalOverlayContext);
 
 export const LegalLink = forwardRef<HTMLAnchorElement, Omit<LinkProps, "state">>(function LegalLink({ to, ...props }, ref) {
   const location = useLocation();

@@ -30,14 +30,14 @@ const PlaceholderPage = ({ section }: PlaceholderPageProps) => {
           {/* Main Content */}
           <div className="mb-12">
             <div className="flex items-center justify-center mb-6">
-              <Crown className="h-16 w-16 text-sheraton-gold" />
+              <Crown className="h-16 w-16 text-sheraton-gold-text" />
             </div>
 
-            <h1 className="text-4xl md:text-5xl font-bold text-sheraton-navy mb-6">
+            <h1 className="text-4xl md:text-5xl font-bold text-sheraton-navy-text mb-6">
               {section}
             </h1>
 
-            <div className="sheraton-gradient rounded-2xl p-8 text-white mb-8">
+            <div className="sheraton-gradient rounded-2xl p-8 text-sheraton-gold-foreground mb-8">
               <Sparkles className="h-12 w-12 mx-auto mb-4" />
               <h2 className="text-2xl font-bold mb-4">
                 Coming Soon - Something Special!
@@ -54,8 +54,8 @@ const PlaceholderPage = ({ section }: PlaceholderPageProps) => {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
             <Card className="border-sheraton-gold border-2">
               <CardHeader className="text-center">
-                <Crown className="h-8 w-8 text-sheraton-gold mx-auto mb-2" />
-                <CardTitle className="text-sheraton-navy">
+                <Crown className="h-8 w-8 text-sheraton-gold-text mx-auto mb-2" />
+                <CardTitle className="text-sheraton-navy-text">
                   Premium Quality
                 </CardTitle>
               </CardHeader>
@@ -68,8 +68,8 @@ const PlaceholderPage = ({ section }: PlaceholderPageProps) => {
 
             <Card className="border-sheraton-gold border-2">
               <CardHeader className="text-center">
-                <Bell className="h-8 w-8 text-sheraton-gold mx-auto mb-2" />
-                <CardTitle className="text-sheraton-navy">
+                <Bell className="h-8 w-8 text-sheraton-gold-text mx-auto mb-2" />
+                <CardTitle className="text-sheraton-navy-text">
                   Smart Notifications
                 </CardTitle>
               </CardHeader>
@@ -82,8 +82,8 @@ const PlaceholderPage = ({ section }: PlaceholderPageProps) => {
 
             <Card className="border-sheraton-gold border-2">
               <CardHeader className="text-center">
-                <MessageCircle className="h-8 w-8 text-sheraton-gold mx-auto mb-2" />
-                <CardTitle className="text-sheraton-navy">
+                <MessageCircle className="h-8 w-8 text-sheraton-gold-text mx-auto mb-2" />
+                <CardTitle className="text-sheraton-navy-text">
                   Personal Touch
                 </CardTitle>
               </CardHeader>
@@ -97,7 +97,7 @@ const PlaceholderPage = ({ section }: PlaceholderPageProps) => {
 
           {/* Call to Action */}
           <div className="bg-white rounded-2xl p-8 luxury-shadow">
-            <h3 className="text-2xl font-bold text-sheraton-navy mb-4">
+            <h3 className="text-2xl font-bold text-sheraton-navy-text mb-4">
               Stay Updated on {section}
             </h3>
             <p className="text-muted-foreground mb-6">
@@ -108,7 +108,7 @@ const PlaceholderPage = ({ section }: PlaceholderPageProps) => {
 
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link to="/profile">
-                <Button className="sheraton-gradient text-white px-6 py-3">
+                <Button className="sheraton-gradient text-sheraton-gold-foreground px-6 py-3">
                   <Bell className="mr-2 h-4 w-4" />
                   Get Notified
                 </Button>
@@ -131,7 +131,7 @@ const PlaceholderPage = ({ section }: PlaceholderPageProps) => {
               <Link to="/menu">
                 <Button
                   variant="ghost"
-                  className="text-sheraton-gold hover:text-sheraton-gold-dark"
+                  className="text-sheraton-gold-text hover:text-sheraton-gold-dark"
                 >
                   Browse Digital Menu
                 </Button>
@@ -139,7 +139,7 @@ const PlaceholderPage = ({ section }: PlaceholderPageProps) => {
               <Link to="/book">
                 <Button
                   variant="ghost"
-                  className="text-sheraton-gold hover:text-sheraton-gold-dark"
+                  className="text-sheraton-gold-text hover:text-sheraton-gold-dark"
                 >
                   Book Your Stay
                 </Button>
@@ -147,7 +147,7 @@ const PlaceholderPage = ({ section }: PlaceholderPageProps) => {
               <Link to="/concierge">
                 <Button
                   variant="ghost"
-                  className="text-sheraton-gold hover:text-sheraton-gold-dark"
+                  className="text-sheraton-gold-text hover:text-sheraton-gold-dark"
                 >
                   Contact Concierge
                 </Button>

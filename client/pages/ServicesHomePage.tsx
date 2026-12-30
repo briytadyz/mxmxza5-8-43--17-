@@ -123,7 +123,7 @@ const ServicesHomePage = ({
           <div className="max-w-4xl mx-auto text-center text-white">
             <div className="flex items-center justify-center mb-6">
               <Briefcase className="h-12 w-12 text-sheraton-gold mr-4" />
-              <Badge className="bg-sheraton-gold text-sheraton-navy text-lg px-4 py-2">
+              <Badge className="bg-sheraton-gold text-sheraton-gold-foreground text-lg px-4 py-2">
                 Service Management Platform
               </Badge>
             </div>
@@ -144,7 +144,7 @@ const ServicesHomePage = ({
               <Link to="/tasks/list">
                 <Button
                   size="lg"
-                  className="sheraton-gradient text-white px-8 py-6 text-lg font-semibold luxury-shadow hover:scale-105 transition-transform"
+                  className="sheraton-gradient text-sheraton-gold-foreground px-8 py-6 text-lg font-semibold luxury-shadow hover:scale-105 transition-transform"
                 >
                   <CheckCircle className="mr-2 h-5 w-5" />
                   View Your Tasks
@@ -166,7 +166,7 @@ const ServicesHomePage = ({
             <div className="glass-effect rounded-2xl p-6 max-w-md mx-auto">
               <div className="flex items-center justify-between mb-2">
                 <div className="flex items-center gap-2">
-                  <Loader className="h-5 w-5 text-sheraton-gold animate-spin" />
+                  <Loader className="h-5 w-5 text-sheraton-gold-text animate-spin" />
                   <span className="font-semibold">Active Operations</span>
                 </div>
                 <Badge variant="secondary" className="bg-white/20 text-white">
@@ -185,7 +185,7 @@ const ServicesHomePage = ({
       <section className="py-20 bg-gradient-to-b from-background to-sheraton-cream">
         <div className="container">
           <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold text-sheraton-navy mb-4">
+            <h2 className="text-3xl md:text-4xl font-bold text-sheraton-navy-text mb-4">
               Management Tools & Features
             </h2>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
@@ -205,7 +205,7 @@ const ServicesHomePage = ({
                     >
                       <feature.icon className="h-8 w-8 text-white" />
                     </div>
-                    <CardTitle className="text-sheraton-navy">
+                    <CardTitle className="text-sheraton-navy-text">
                       {feature.title}
                     </CardTitle>
                   </CardHeader>
@@ -225,7 +225,7 @@ const ServicesHomePage = ({
       <section className="py-20">
         <div className="container">
           <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold text-sheraton-navy mb-4">
+            <h2 className="text-3xl md:text-4xl font-bold text-sheraton-navy-text mb-4">
               Operational Excellence
             </h2>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
@@ -242,8 +242,8 @@ const ServicesHomePage = ({
                     <div className="text-6xl mb-4 group-hover:scale-110 transition-transform">
                       {capability.image}
                     </div>
-                    <CardTitle className="text-sheraton-navy flex items-center justify-center gap-2">
-                      <capability.icon className="h-5 w-5 text-sheraton-gold" />
+                    <CardTitle className="text-sheraton-navy-text flex items-center justify-center gap-2">
+                      <capability.icon className="h-5 w-5 text-sheraton-gold-text" />
                       {capability.title}
                     </CardTitle>
                   </CardHeader>
@@ -264,7 +264,7 @@ const ServicesHomePage = ({
         <div className="container">
           <div className="max-w-4xl mx-auto">
             <div className="text-center mb-12">
-              <h2 className="text-3xl md:text-4xl font-bold text-sheraton-navy mb-4">
+              <h2 className="text-3xl md:text-4xl font-bold text-sheraton-navy-text mb-4">
                 Data-Driven Insights
               </h2>
               <p className="text-lg text-muted-foreground">
@@ -275,8 +275,8 @@ const ServicesHomePage = ({
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               <Card className="text-center p-6 border-sheraton-gold border-2">
-                <TrendingUp className="h-12 w-12 text-sheraton-gold mx-auto mb-4" />
-                <h3 className="font-semibold text-sheraton-navy mb-2">
+                <TrendingUp className="h-12 w-12 text-sheraton-gold-text mx-auto mb-4" />
+                <h3 className="font-semibold text-sheraton-navy-text mb-2">
                   Performance Metrics
                 </h3>
                 <p className="text-sm text-muted-foreground">
@@ -285,8 +285,8 @@ const ServicesHomePage = ({
               </Card>
 
               <Card className="text-center p-6 border-sheraton-gold border-2">
-                <Target className="h-12 w-12 text-sheraton-gold mx-auto mb-4" />
-                <h3 className="font-semibold text-sheraton-navy mb-2">
+                <Target className="h-12 w-12 text-sheraton-gold-text mx-auto mb-4" />
+                <h3 className="font-semibold text-sheraton-navy-text mb-2">
                   Goal Tracking
                 </h3>
                 <p className="text-sm text-muted-foreground">
@@ -295,8 +295,8 @@ const ServicesHomePage = ({
               </Card>
 
               <Card className="text-center p-6 border-sheraton-gold border-2">
-                <Zap className="h-12 w-12 text-sheraton-gold mx-auto mb-4" />
-                <h3 className="font-semibold text-sheraton-navy mb-2">
+                <Zap className="h-12 w-12 text-sheraton-gold-text mx-auto mb-4" />
+                <h3 className="font-semibold text-sheraton-navy-text mb-2">
                   Quick Actions
                 </h3>
                 <p className="text-sm text-muted-foreground">
@@ -313,7 +313,7 @@ const ServicesHomePage = ({
         <div className="container">
           <div className="max-w-6xl mx-auto">
             <div className="text-center mb-12">
-              <h2 className="text-3xl md:text-4xl font-bold text-sheraton-navy mb-4">
+              <h2 className="text-3xl md:text-4xl font-bold text-sheraton-navy-text mb-4">
                 Built for Excellence
               </h2>
               <p className="text-lg text-muted-foreground">
@@ -324,9 +324,9 @@ const ServicesHomePage = ({
             <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
               <div className="space-y-2">
                 <div className="w-16 h-16 mx-auto rounded-full sheraton-gradient flex items-center justify-center">
-                  <Award className="h-8 w-8 text-white" />
+                  <Award className="h-8 w-8 text-sheraton-gold-foreground" />
                 </div>
-                <h3 className="font-semibold text-sheraton-navy">
+                <h3 className="font-semibold text-sheraton-navy-text">
                   Premium Quality
                 </h3>
                 <p className="text-sm text-muted-foreground">
@@ -336,9 +336,9 @@ const ServicesHomePage = ({
 
               <div className="space-y-2">
                 <div className="w-16 h-16 mx-auto rounded-full sheraton-gradient flex items-center justify-center">
-                  <Shield className="h-8 w-8 text-white" />
+                  <Shield className="h-8 w-8 text-sheraton-gold-foreground" />
                 </div>
-                <h3 className="font-semibold text-sheraton-navy">
+                <h3 className="font-semibold text-sheraton-navy-text">
                   Secure & Reliable
                 </h3>
                 <p className="text-sm text-muted-foreground">
@@ -348,9 +348,9 @@ const ServicesHomePage = ({
 
               <div className="space-y-2">
                 <div className="w-16 h-16 mx-auto rounded-full sheraton-gradient flex items-center justify-center">
-                  <Clock className="h-8 w-8 text-white" />
+                  <Clock className="h-8 w-8 text-sheraton-gold-foreground" />
                 </div>
-                <h3 className="font-semibold text-sheraton-navy">
+                <h3 className="font-semibold text-sheraton-navy-text">
                   24/7 Support
                 </h3>
                 <p className="text-sm text-muted-foreground">
@@ -360,9 +360,9 @@ const ServicesHomePage = ({
 
               <div className="space-y-2">
                 <div className="w-16 h-16 mx-auto rounded-full sheraton-gradient flex items-center justify-center">
-                  <Zap className="h-8 w-8 text-white" />
+                  <Zap className="h-8 w-8 text-sheraton-gold-foreground" />
                 </div>
-                <h3 className="font-semibold text-sheraton-navy">
+                <h3 className="font-semibold text-sheraton-navy-text">
                   Rapid Deployment
                 </h3>
                 <p className="text-sm text-muted-foreground">
@@ -379,7 +379,7 @@ const ServicesHomePage = ({
         <div className="container">
           <div className="flex items-center justify-between">
             <div>
-              <h3 className="text-2xl font-bold text-sheraton-navy mb-2">
+              <h3 className="text-2xl font-bold text-sheraton-navy-text mb-2">
                 Experience an Issue?
               </h3>
               <p className="text-muted-foreground">
@@ -394,12 +394,12 @@ const ServicesHomePage = ({
       {/* Call to Action */}
       <section className="py-20 sheraton-gradient">
         <div className="container text-center">
-          <div className="max-w-3xl mx-auto text-white">
+          <div className="max-w-3xl mx-auto text-sheraton-gold-foreground">
             <Briefcase className="h-16 w-16 mx-auto mb-6 text-white" />
-            <h2 className="text-3xl md:text-4xl font-bold mb-6">
+            <h2 className="text-3xl md:text-4xl font-bold mb-6 text-white">
               Ready to Optimize Your Operations?
             </h2>
-            <p className="text-xl mb-8 text-white/90">
+            <p className="text-xl mb-8 text-white">
               Take control of your property management with intelligent task coordination, 
               real-time analytics, and comprehensive service delivery tools. Start managing 
               your operations more efficiently today.
@@ -408,7 +408,7 @@ const ServicesHomePage = ({
               <Link to="/tasks/list">
                 <Button
                   size="lg"
-                  className="bg-white text-sheraton-navy hover:bg-white/90 px-8 py-6 text-lg font-semibold"
+                  className="bg-white text-sheraton-navy-text hover:bg-white/90 px-8 py-6 text-lg font-semibold"
                 >
                   <CheckCircle className="mr-2 h-5 w-5" />
                   Access Your Dashboard
@@ -418,7 +418,7 @@ const ServicesHomePage = ({
                 <Button
                   size="lg"
                   variant="outline"
-                  className="border-white text-white hover:bg-white/10 px-8 py-6 text-lg"
+                  className="border-sheraton-gold-foreground text-sheraton-gold-foreground hover:bg-white/10 px-8 py-6 text-lg"
                 >
                   <BarChart3 className="mr-2 h-5 w-5" />
                   View Analytics

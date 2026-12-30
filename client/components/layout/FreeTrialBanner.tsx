@@ -27,7 +27,7 @@ const formatDate = (iso: string) =>
 const planLink = (
   <Link
     to="/billing/plans"
-    className="inline-flex items-center justify-center rounded-full bg-sheraton-navy px-4 py-2 text-sm font-semibold text-white hover:opacity-90"
+    className="inline-flex items-center justify-center rounded-full bg-sheraton-navy px-4 py-2 text-sm font-semibold text-sheraton-navy-foreground hover:opacity-90"
   >
     Choose a plan
   </Link>
@@ -77,7 +77,7 @@ export default function FreeTrialBanner() {
     const remaining = Date.parse(trial.ends_at) - now;
     if (remaining > countdownWindowMs) return null;
     return (
-      <div role="status" className="flex flex-col gap-3 border-b border-sheraton-gold bg-sheraton-cream px-4 py-3 text-sm text-sheraton-navy sm:flex-row sm:items-center sm:justify-between sm:px-8">
+      <div role="status" className="flex flex-col gap-3 border-b border-sheraton-gold bg-sheraton-cream px-4 py-3 text-sm text-sheraton-navy-text sm:flex-row sm:items-center sm:justify-between sm:px-8">
         {remaining > 0 ? (
           <p>
             Your free trial ends in <span className="font-semibold tabular-nums">{formatRemaining(remaining)}</span>. Choose a plan that works for you.
@@ -92,7 +92,7 @@ export default function FreeTrialBanner() {
 
   if (trial.status === "read_only") {
     return (
-      <div role="alert" className="flex flex-col gap-3 border-b border-sheraton-gold bg-sheraton-cream px-4 py-3 text-sm text-sheraton-navy sm:flex-row sm:items-center sm:justify-between sm:px-8">
+      <div role="alert" className="flex flex-col gap-3 border-b border-sheraton-gold bg-sheraton-cream px-4 py-3 text-sm text-sheraton-navy-text sm:flex-row sm:items-center sm:justify-between sm:px-8">
         <p>
           Your free trial has ended and your account is read-only. Choose a plan to continue your work.
           {trial.archive_at ? ` Data is deleted on ${formatDate(trial.archive_at)} if no plan is chosen.` : ""}
@@ -103,7 +103,7 @@ export default function FreeTrialBanner() {
   }
 
   return (
-    <div role="alert" className="flex flex-col gap-3 border-b border-sheraton-gold bg-sheraton-cream px-4 py-3 text-sm text-sheraton-navy sm:flex-row sm:items-center sm:justify-between sm:px-8">
+    <div role="alert" className="flex flex-col gap-3 border-b border-sheraton-gold bg-sheraton-cream px-4 py-3 text-sm text-sheraton-navy-text sm:flex-row sm:items-center sm:justify-between sm:px-8">
       <p>Your account is archived. Choose a plan to reactivate it.</p>
       {planLink}
     </div>

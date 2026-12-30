@@ -76,7 +76,7 @@ const TaskPaymentPanel: React.FC<TaskPaymentPanelProps> = ({ task }) => {
 
   return (
     <div className="bg-white rounded-lg shadow-md p-6 border-2 border-sheraton-gold">
-      <h3 className="text-lg font-semibold text-sheraton-navy mb-4">Worker Payment</h3>
+      <h3 className="text-lg font-semibold text-sheraton-navy-text mb-4">Worker Payment</h3>
       <div className="mb-4 text-sm">
         <p className="text-gray-600">Agreed amount</p>
         <p className="font-medium text-gray-900">
@@ -147,7 +147,7 @@ const TaskPaymentPanel: React.FC<TaskPaymentPanelProps> = ({ task }) => {
             type="button"
             onClick={() => void handleRecordPayment()}
             disabled={!hasAgreedAmount || isSaving || !reference.trim()}
-            className="px-4 py-2 bg-sheraton-gold text-sheraton-navy rounded-lg font-semibold disabled:opacity-50"
+            className="px-4 py-2 bg-sheraton-gold text-sheraton-gold-foreground rounded-lg font-semibold disabled:opacity-50"
           >
             {isSaving ? "Recording..." : "Record payment"}
           </button>

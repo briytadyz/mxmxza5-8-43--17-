@@ -26,7 +26,7 @@ const DashboardStats: React.FC<DashboardStatsProps> = ({ stats }) => {
         value={stats.open}
         icon={Clock}
         iconColor="text-blue-500"
-        cardBorder="border-l-4 border-l-blue-500 sheraton-gradient text-white"
+        cardBorder="border-l-4 border-l-blue-500 sheraton-gradient text-sheraton-gold-foreground"
         isGradient={true}
       />
 
@@ -52,9 +52,9 @@ const DashboardStats: React.FC<DashboardStatsProps> = ({ stats }) => {
         label="Active Chats"
         value={stats.awaitingChat}
         icon={MessageSquare}
-        iconColor="text-sheraton-gold"
+        iconColor="text-sheraton-gold-text"
         cardBorder="border-l-4 border-l-sheraton-gold"
-        textColor="text-sheraton-gold dark:text-amber-300"
+        textColor="text-sheraton-gold-text dark:text-amber-300"
       />
     </div>
   );

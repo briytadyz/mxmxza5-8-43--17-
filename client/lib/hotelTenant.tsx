@@ -53,12 +53,37 @@ const readCachedTenant = (): HotelTenant | null => {
   }
 };
 
+const hexChannels = (hex: string) => [0, 2, 4].map((index) => parseInt(hex.replace("#", "").slice(index, index + 2), 16));
+
+const relativeLuminance = (hex: string) => {
+  const [red, green, blue] = hexChannels(hex).map((value) => {
+    const channel = value / 255;
+    return channel <= 0.03928 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * red + 0.7152 * green + 0.0722 * blue;
+};
+
+const readableForeground = (hex: string) => (relativeLuminance(hex) > 0.179 ? "0 0% 9%" : "0 0% 98%");
+
+const textSafeColor = (hex: string) => {
+  for (let scale = 1; ; scale -= 0.01) {
+    const scaled = hexChannels(hex).map((value) => Math.max(0, Math.round(value * scale)).toString(16).padStart(2, "0")).join("");
+    if (relativeLuminance(scaled) <= 0.15) return scaled;
+  }
+};
+
 const tenantThemeVariables = (tenant: HotelTenant) => {
   const primary = tenant.primaryColor ? hexToHsl(tenant.primaryColor) : null;
   const accent = tenant.accentColor ? hexToHsl(tenant.accentColor) : null;
   const variables: Record<string, string> = {};
-  if (primary) Object.assign(variables, { "--primary": primary, "--ring": primary, "--sheraton-navy": primary, "--sheraton-navy-light": primary });
-  if (accent) Object.assign(variables, { "--sheraton-gold": accent, "--sheraton-gold-light": accent, "--sheraton-gold-dark": accent });
+  if (primary && tenant.primaryColor) {
+    const textSafePrimary = hexToHsl(textSafeColor(tenant.primaryColor));
+    Object.assign(variables, { "--primary": primary, "--primary-foreground": readableForeground(tenant.primaryColor), "--ring": primary, "--sheraton-navy": primary, "--sheraton-navy-foreground": readableForeground(tenant.primaryColor), "--sheraton-navy-light": primary, "--sheraton-navy-text": textSafePrimary, "--sheraton-hero-navy": textSafePrimary, "--sheraton-hero-navy-light": textSafePrimary });
+  }
+  if (accent && tenant.accentColor) {
+    const textSafeAccent = hexToHsl(textSafeColor(tenant.accentColor));
+    Object.assign(variables, { "--sheraton-gold": accent, "--sheraton-gold-light": accent, "--sheraton-gold-dark": accent, "--sheraton-gold-foreground": readableForeground(tenant.accentColor), "--sheraton-gold-text": accent, "--sheraton-hero-gold": textSafeAccent });
+  }
   return variables;
 };
 
