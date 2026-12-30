@@ -331,18 +331,23 @@ const EventsPage: React.FC = () => {
     setLinkedEvents(receivedInvitations.map((invitation) => invitation.event));
   };
 
+  const loadAccountData = async () => {
+    try {
+      const { data: authData } = await supabase.auth.getUser();
+      await loadUserData(authData.user?.id || null);
+    } catch (error) {
+      console.error("Unable to load event account data", error);
+    }
+  };
+
   const loadEvents = async () => {
-    setIsLoading(true);
     setErrorMessage("");
+    void loadAccountData();
     try {
       if (!tenant) throw new Error("This hotel domain is not configured.");
-      const [eventsResponse, { data: authData }] = await Promise.all([
-        fetch("/api/hotel-events", { cache: "no-store" }),
-        supabase.auth.getUser(),
-      ]);
+      const eventsResponse = await fetch("/api/hotel-events", { cache: "no-store" });
       const eventPayload = await eventsResponse.json().catch(() => null) as { events?: SpecialEvent[]; error?: string } | null;
       if (!eventsResponse.ok || !eventPayload?.events) throw new Error(eventPayload?.error || "Events are not available right now.");
-      await loadUserData(authData.user?.id || null);
       setEvents(eventPayload.events);
     } catch (error) {
       console.error("Unable to load special events", error);
@@ -1034,7 +1039,6 @@ const EventsPage: React.FC = () => {
         <div className="flex gap-2"><Button variant="outline" size="sm" onClick={() => { setSearchTerm(""); setSelectedCategory("All"); }}><Filter className="h-4 w-4 mr-2" />Filter</Button><select value={selectedCategory} onChange={(event) => setSelectedCategory(event.target.value)} className="px-3 py-2 border rounded-md">{eventCategories.map((category) => <option key={category} value={category}>{category}</option>)}</select></div>
       </div>
       {notice && <p role="status" className="rounded-md bg-sheraton-gold/20 p-3 text-sm text-sheraton-navy-text">{notice}</p>}
-      {isLoading && <div className="rounded-lg bg-card p-10 text-center text-muted-foreground">Loading events...</div>}
       {!isLoading && errorMessage && <div className="rounded-lg bg-card p-10 text-center text-red-700 dark:text-red-300">{errorMessage}</div>}
       {!isLoading && !errorMessage && !filteredEvents.length && <div className="rounded-lg bg-card p-10 text-center text-muted-foreground">No upcoming events match your search.</div>}
       {!isLoading && !errorMessage && featuredEvents.length > 0 && <div className="mb-8"><h3 className="text-xl font-semibold mb-4 text-sheraton-navy-text">Featured Events</h3><div className="grid md:grid-cols-2 gap-6">{featuredEvents.map((event) => renderEventCard(event, true))}</div></div>}
