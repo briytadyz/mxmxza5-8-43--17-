@@ -971,14 +971,14 @@ const EventsPage: React.FC = () => {
                 <span>Entry: {formatEntry(event.price, event.currency)}</span>
               </div>
               <div className="mt-5 flex flex-wrap gap-2">
-                {!invitation && <Button className="bg-sheraton-gold hover:bg-sheraton-gold/90 text-sheraton-gold-foreground" onClick={() => bookEvent(event)}>Reserve place</Button>}
+                {!invitation && <Button className="bg-sheraton-gold hover:bg-sheraton-gold/90 text-sheraton-gold-foreground" onClick={() => bookEvent(event)}>{event.price > 0 ? "Buy Ticket" : "Free Ticket"}</Button>}
                 {invitation?.invitation_status === "pending" && (
                   <>
                     <Button onClick={() => void respondToInvitation(invitation.id, true)} disabled={invitationLoading}>Accept invitation</Button>
                     <Button variant="outline" onClick={() => void respondToInvitation(invitation.id, false)} disabled={invitationLoading}>Decline</Button>
                   </>
                 )}
-                {invitation?.invitation_status === "accepted" && <Button className="bg-sheraton-gold hover:bg-sheraton-gold/90 text-sheraton-gold-foreground" onClick={() => bookEvent(event, invitation.id)}>Reserve place</Button>}
+                {invitation?.invitation_status === "accepted" && <Button className="bg-sheraton-gold hover:bg-sheraton-gold/90 text-sheraton-gold-foreground" onClick={() => bookEvent(event, invitation.id)}>{event.price > 0 ? "Buy Ticket" : "Free Ticket"}</Button>}
                 {invitation && !(["pending", "accepted"] as string[]).includes(invitation.invitation_status) && <p className="self-center text-sm text-muted-foreground">This invitation is no longer active.</p>}
                 {!event.is_private && <Button variant="outline" onClick={() => shareEvent(event)}><Share2 className="mr-2 h-4 w-4" />Share event</Button>}
               </div>
