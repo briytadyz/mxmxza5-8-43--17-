@@ -696,7 +696,7 @@ const NegotiationChat: React.FC<NegotiationChatProps> = ({
                   <div
                     className={`max-w-xs lg:max-w-md ${
                       message.sender_id === currentUserId
-                        ? "bg-sheraton-gold text-white rounded-br-none"
+                        ? "bg-sheraton-gold text-sheraton-navy rounded-br-none"
                         : "bg-white border border-gray-300 text-gray-900 rounded-bl-none"
                     } px-4 py-3 rounded-lg`}
                   >

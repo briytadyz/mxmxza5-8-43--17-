@@ -111,7 +111,7 @@ const ForgotPasswordPage: React.FC = () => {
               <Button
                 type="submit"
                 disabled={isLoading}
-                className="w-full bg-sheraton-gold hover:bg-sheraton-gold/90 text-white font-semibold py-3 rounded-md transition"
+                className="w-full bg-sheraton-gold hover:bg-sheraton-gold/90 text-sheraton-navy font-semibold py-3 rounded-md transition"
               >
                 {isLoading ? "Sending..." : "Send Reset Email"}
               </Button>
@@ -153,7 +153,7 @@ const ForgotPasswordPage: React.FC = () => {
               <div className="space-y-[clamp(0.5rem,1.5dvh,0.75rem)]">
                 <Button
                   onClick={() => navigate("/login")}
-                  className="w-full bg-sheraton-gold hover:bg-sheraton-gold/90 text-white font-semibold py-3 rounded-md transition"
+                  className="w-full bg-sheraton-gold hover:bg-sheraton-gold/90 text-sheraton-navy font-semibold py-3 rounded-md transition"
                 >
                   Back to Login
                 </Button>

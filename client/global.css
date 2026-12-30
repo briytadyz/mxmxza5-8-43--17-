@@ -153,6 +153,10 @@
     color: hsl(var(--sheraton-navy));
   }
 
+  .dark .bg-sheraton-gold.text-sheraton-navy {
+    color: hsl(var(--background));
+  }
+
   .text-shimmer {
     background: linear-gradient(
       45deg,
