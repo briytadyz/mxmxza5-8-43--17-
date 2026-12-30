@@ -993,7 +993,7 @@ const EventsPage: React.FC = () => {
     const isFavorite = favoriteIds.has(event.id);
     const remaining = Math.max(event.capacity - event.attendees_count, 0);
     return (
-      <div key={event.id} className={featured ? "relative flex flex-col bg-card rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow" : "flex flex-col bg-card rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow"}>
+      <div key={event.id} className={featured ? "relative flex flex-col bg-card rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow" : "relative flex flex-col bg-card rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow"}>
         {featured && <div className="absolute top-4 right-4 z-10"><Badge className="bg-sheraton-gold text-sheraton-gold-foreground">Featured</Badge></div>}
         {event.image_url ? (
           <div className={`relative overflow-hidden bg-muted ${featured ? "aspect-[4/3]" : "aspect-[4/5]"}`}>
@@ -1005,7 +1005,7 @@ const EventsPage: React.FC = () => {
           {featured ? (
             <div className="flex items-center gap-2 mb-2"><Star className="h-4 w-4 text-yellow-500 fill-current" /><span className="text-sm text-muted-foreground">{event.rating.toFixed(1)}</span><span className="text-sm text-muted-foreground">• {event.host_name || tenant?.name || "Hotel"}</span></div>
           ) : null}
-          <h4 className="font-semibold text-sheraton-navy-text mb-2 line-clamp-2 min-h-[3rem]">{event.title}</h4>
+          <h4 className="mb-2"><button type="button" className="line-clamp-2 text-left font-semibold text-sheraton-navy-text after:absolute after:inset-0 focus-visible:outline-none focus-visible:underline" onClick={() => openEventDetail(event)}>{event.title}</button></h4>
           {featured && <p className="text-muted-foreground text-sm mb-3 line-clamp-2 min-h-[2.5rem]">{event.description}</p>}
           <div className="space-y-2 mb-4">
             <div className="flex items-center text-sm text-muted-foreground"><Calendar className="h-4 w-4 mr-2 shrink-0 text-sheraton-gold-text" />{formatEventDate(event.starts_at, event.timezone)}</div>
@@ -1014,11 +1014,11 @@ const EventsPage: React.FC = () => {
           </div>
           <div className="mt-auto flex items-center justify-between">
             <span className={featured ? "text-lg font-semibold text-sheraton-navy-text" : "font-semibold text-sheraton-navy-text"}>{formatEntry(event.price, event.currency)}</span>
-            <div className="flex gap-2">
+            <div className="relative z-10 flex gap-2">
               {(canManageEvents || operationalEventIds.has(event.id)) && <Button variant="outline" size="sm" onClick={() => navigate(`/events/operations/${event.id}`)}>Operations</Button>}
               {!event.is_private && <Button variant="outline" size="sm" onClick={() => void shareEvent(event)} aria-label="Share event"><Share2 className="h-4 w-4" /></Button>}
               <Button variant="outline" size="sm" onClick={() => void toggleFavorite(event.id)} aria-label={isFavorite ? "Remove saved event" : "Save event"}><Heart className={`h-4 w-4 ${isFavorite ? "fill-sheraton-gold text-sheraton-gold-text" : ""}`} /></Button>
-              <Button variant={featured ? "default" : "outline"} size="sm" className={featured ? "bg-sheraton-gold hover:bg-sheraton-gold/90 text-sheraton-gold-foreground" : ""} onClick={() => openEventDetail(event)}>Details</Button>
+              <Button size="sm" className="bg-sheraton-gold hover:bg-sheraton-gold/90 text-sheraton-gold-foreground" onClick={() => bookEvent(event)}>{event.price > 0 ? "Buy Ticket" : "Free Ticket"}</Button>
             </div>
           </div>
           {featured && remaining > 0 && remaining <= 5 && <p className="mt-3 text-xs text-amber-700 dark:text-amber-300">Only {remaining} places remaining</p>}
