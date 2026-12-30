@@ -598,14 +598,17 @@ const EventsPage: React.FC = () => {
 
   const shareEvent = (event: { title: string; share_token?: string | null; is_private?: boolean }) => {
     if (event.is_private || !event.share_token) return;
-    if (navigator.share && window.matchMedia("(pointer: coarse)").matches) {
-      navigator.share({ title: event.title, text: `Join me at ${event.title}`, url: getEventShareUrl(event.share_token) }).catch((error: unknown) => {
-        if (error instanceof Error && error.name === "AbortError") return;
-        setNotice("We could not share this event link.");
-      });
+    const shareUrl = getEventShareUrl(event.share_token);
+    if (!navigator.share) {
+      setShareEventTarget(event);
       return;
     }
-    setShareEventTarget(event);
+    navigator
+      .share({ title: event.title, text: `Join me at ${event.title}`, url: shareUrl })
+      .catch((error: unknown) => {
+        if (error instanceof Error && error.name === "AbortError") return;
+        setShareEventTarget(event);
+      });
   };
 
   const eventShareUrl = shareEventTarget?.share_token && !shareEventTarget.is_private
